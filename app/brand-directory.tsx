@@ -1,4 +1,3 @@
-import asos from "./asos.json";
 import { useState } from "react";
 import source from "./directory.json";
 
@@ -34,12 +33,10 @@ export function Directory({names}:{names:string[]}) {
 }
 
 export function BrandPage({name,children}:{name?:string;children:React.ReactNode}) {
-  const matches=(asos as {name:string;brand:string;id:string}[]).filter(p=>p.brand.toLowerCase()===name?.toLowerCase());
   const entry=name ? directory[name] : undefined;
   return <section className="pad directory">
     <a href="/brands">← All brands</a>
     <div className="brandHeader">{name && <Mark name={name}/>}<h1>{name||"Brand unavailable"}</h1></div>
-    {matches.length>0 && <><h2>On ASOS</h2><div className="brandLinks">{matches.map(p=><a key={p.id} href={"https://www.asos.com/prd/"+p.id} target="_blank" rel="noopener noreferrer">{p.name} ↗</a>)}</div></>}
     {children || (entry ? <>
       <h2>Explore {name}</h2>
       <p>Opens the brand’s store. Check current prices, sizes and availability there.</p>
@@ -50,4 +47,3 @@ export function BrandPage({name,children}:{name?:string;children:React.ReactNode
     </> : <p>No verified collection link yet. <a href="/brands">Browse brands ↗</a></p>)}
   </section>
 }
-
