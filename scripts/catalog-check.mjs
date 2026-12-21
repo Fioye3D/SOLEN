@@ -1,0 +1,34 @@
+import {chromium} from "playwright";
+import assert from "node:assert/strict";
+const b=await chromium.launch({channel:"msedge"});
+try{
+ const p=await b.newPage({viewport:{width:1440,height:900}});
+ const go=path=>p.goto((process.env.SOLEN_URL||"http://127.0.0.1:3010")+path);
+ p.on("pageerror",err=>console.log(err.message));
+ await go("/studio?look=72");
+ await p.waitForSelector(".posebar button:enabled");
+ await p.locator(".pieces").getByText("Open Casual Shirt").click();
+ assert.equal(await p.locator('.shopLook a[href^="/material-lab"]').count(),0);
+ await p.locator('.details [aria-label="Black"]').click();
+ await p.waitForFunction(()=>performance.getEntriesByType("resource").some(e=>e.name.includes("73-1-Black.webp")&&e.responseEnd));
+ await p.evaluate(()=>document.fonts.ready);
+ await p.screenshot({path:"docs/preview/shirt.jpg",quality:95});
+ await p.locator(".pieces").getByText("Axis Trouser").click();
+ assert.equal(await p.locator('.shopLook .inspect').count(),1);
+ await go("/material-lab?id=24");
+ await p.waitForSelector(".lab canvas");
+ assert.equal(await p.locator(".details h2").innerText().then(s=>s.toLowerCase()),"orbit tee");
+ await go("/brands");
+ await p.waitForSelector(".brandTiles img");
+ await p.getByRole("button",{name:"Featured collections"}).click();
+ assert.ok(await p.locator(".brandTiles a").count()>=17);
+ await p.getByLabel("Find a brand").fill("Samba");
+ await p.locator(".brandTiles a").click();
+ await p.waitForSelector(".brandLinks");
+ assert.equal(await p.getByText("Samba",{exact:false}).first().getAttribute("href"),"https://www.adidas.com/us/samba");
+ await p.setViewportSize({width:390,height:844});
+ await go("/brands");
+ await p.waitForSelector(".brandTiles img");
+ assert.equal(await p.evaluate(()=>document.body.scrollWidth),390);
+ console.log("Studio, material restrictions, brand collection filters and mobile layout passed");
+}finally{await b.close()}

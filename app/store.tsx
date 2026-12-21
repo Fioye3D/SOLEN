@@ -24,6 +24,7 @@ import {
   outfit,
   texture,
 } from "./looks";
+import { Directory, BrandPage } from "./brand-directory";
 import { Fitting, Lab } from "./fitting";
 import { label } from "./data";
 const initial = {
@@ -73,7 +74,6 @@ function shot(id: number, P=defaults) {
 }
 export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
   const P = useMemo(() => catalog.products.map(row => ({...defaults[row.id], ...row})), [catalog.products]);
-  const [brandSearch,setBrandSearch] = useState("");
   const brandPath=(name:string)=>"/brands/"+encodeURIComponent(name);
   function total(a: Item[]) {
   return a.reduce((s, x) => s + x.q * P[x.id].price, 0);
@@ -100,6 +100,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
     lab = path === "/material-lab",
     home = path === "/",
     product = path.startsWith("/product/");
+  const ownDesign = p.brand === "SOLEN Designs";
   const twoPiece = studio && [22,23,83,84].includes(model);
   const bottom = twoPiece && editBottom;
   const chosenColor = bottom ? v.bottomColor || p.palette[0] : v.color;
@@ -123,9 +124,11 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
       params = new URLSearchParams(location.search);
     route(path);
     range(params.get("line") || "");
-    const id =
+    const requestedId =
       P.find((x) => path === "/product/" + x.slug)?.id ??
       Number(params.get("id") ?? a.look[0].id);
+    const id = path === "/material-lab" && P[requestedId]?.brand !== "SOLEN Designs"
+      ? P.findIndex(piece=>piece.brand==="SOLEN Designs") : requestedId;
     if (P[id]) {
       const x = params.has("color")
         ? {
@@ -264,14 +267,14 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
             className={"swatch " + (c === chosenColor ? "chosen" : "")}
             style={{ background: colors[c] }}
             onClick={() => {
-              select(bottom ? {...v,bottomColor:c} : { ...v, color: c, tinted: true });
+              select(bottom ? {...v,bottomColor:c} : { ...v, color: c });
               if (product && !view) mode(1);
             }}
           />
         ))}
         {chosenColor}
-        {studio && (bottom ? v.bottomColor : v.tinted || v.color !== p.palette[0]) && (
-          <button onClick={() => select(bottom ? {...v,bottomColor:undefined} : {...v, color:p.palette[0], tinted:false})}>Reset color</button>
+        {studio && (bottom ? v.bottomColor : v.color !== p.palette[0]) && (
+          <button onClick={() => select(bottom ? {...v,bottomColor:undefined} : {...v, color:p.palette[0]})}>Reset color</button>
         )}
       </div>
       <div className="options">
@@ -319,7 +322,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
           Try in Studio ↗
         </a>
       )}
-      {!lab && (
+      {!lab && !studio && ownDesign && (
         <a className="row" href={"/material-lab" + args}>
           Inspect {p.fabric}
           <ArrowUpRight size={16} />
@@ -477,7 +480,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
               </div>
               <h2>Material stories</h2>
               <div className="stories">
-                {[0, 7, 6, 10].map((i) => (
+                {[0, 7, 6, 10].filter(i=>P[i].brand==="SOLEN Designs").map((i) => (
                   <a key={i} href={"/material-lab?id=" + i}>
                     <img src={texture(P[i].fabric)} alt="" loading="lazy" />
                     {P[i].fabric} ↗
@@ -489,14 +492,11 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
             <Gallery />
           </>
         ) : path==="/brands" ? (
-          <section className="pad"><h1>Brands</h1>
-          <input aria-label="Find a brand" placeholder="Find a brand" value={brandSearch} onChange={e=>setBrandSearch(e.target.value)} style={{width:"100%",padding:"20px 0",borderBottom:"1px solid"}} />
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))",gap:24,marginTop:40}}>
-          {catalog.brands.filter(b=>b.toLowerCase().includes(brandSearch.toLowerCase())).map(b=><a key={b} href={brandPath(b)}>{b} ↗</a>)}</div></section>
+          <Directory names={catalog.brands}/>
         ) : path.startsWith("/brands/") ? (
-          <section className="pad"><a href="/brands">← All brands</a>
-          <h1>{catalog.brands.find(b=>brandPath(b)===path) || "Unknown brand"}</h1>
-          {P.some(x=>brandPath(x.brand)===path)?grid(P.filter(x=>brandPath(x.brand)===path).map(x=>x.id)):<p>No stock listed yet. <a href="/collection">Browse the collection ↗</a></p>}</section>
+          <BrandPage name={catalog.brands.find(b=>brandPath(b)===path)}>
+            {P.some(x=>brandPath(x.brand)===path) ? grid(P.filter(x=>brandPath(x.brand)===path).map(x=>x.id)) : null}
+          </BrandPage>
         ) : path==="/styles" ? <><Styles/><GroupStory/><Gallery/></> : section ? <><Styles current={section}/><Gallery style={section}/><section className="pad"><h2>Shop the pieces</h2>{grid(Array.from(new Set(categories[section].flatMap(n=>looks[n]))))}</section></> : path === "/collection" ? (
           <section className="pad">
             <h1>Collection</h1><Styles compact/>
@@ -550,7 +550,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
 <div className="primary">{view?scene:cover?<img src={editorial(index)} alt={p.name}/>:shot(p.id)}</div></div>
 <div>{details}
 <details className="info"><summary>Size and fit　+</summary><p>{v.size==="OS"?"One size.":label(v.size,uk)+" · "+v.length+" length."} The Studio shows illustrative proportions. UK womenswear equivalents are provisional. Final garment measurements are pending.</p></details>
-<details className="info"><summary>Fabric and care　+</summary><p>{p.fabric} · {['Leather','Suede','Wool'].includes(p.fabric)?'Specialist care suggested.':'Cool wash and air dry suggested.'} Confirm care against the final label.</p><a href={"/material-lab"+args}>Inspect fabric ↗</a></details></div>
+<details className="info"><summary>Fabric and care　+</summary><p>{p.fabric} · {['Leather','Suede','Wool'].includes(p.fabric)?'Specialist care suggested.':'Cool wash and air dry suggested.'} Confirm care against the final label.</p>{ownDesign && <a href={"/material-lab"+args}>Inspect fabric ↗</a>}</details></div>
 </div>
 <h2>Complete the look</h2>
 {grid(Array.from(new Set([...looks[index],...(p.slot==="Bottom"?[0,20,11]:[12,4,10])])).filter(i=>i!==p.id).slice(0,3))}
@@ -594,10 +594,10 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
                   ))}
                 </div>
                 {details}
-                <a className="inspect" href={"/material-lab" + args}>
+                {ownDesign && <a className="inspect" href={"/material-lab" + args}>
                   <img src={texture(p.fabric)} alt="" />
                   {p.fabric} · Inspect material ↗
-                </a>
+                </a>}
                 <button className="cta" onClick={() => add(look)}>
                   Add look　${total(look)}
                 </button>
@@ -629,14 +629,14 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
             </section>
             <Gallery open={open} />
           </>
-        ) : lab ? (
+        ) : lab && !ownDesign ? (<section className="pad">No SOLEN materials available.</section>) : lab ? (
           <section className="pad">
-            <h2>Material Lab</h2>
+            <small>SOLEN Designs only</small><h2>Material Lab</h2>
             <div className="split">
               <div>
                 <Lab selected={v} />
                 <div className="pieces">
-                  {[0, 7, 6, 10, 5, 36, 48].map((i) => (
+                  {[0, 7, 6, 10, 5, 36, 48].filter(i=>P[i].brand==="SOLEN Designs").map((i) => (
                     <button key={i} onClick={() => set(item(i))}>
                       {P[i].fabric}
                     </button>

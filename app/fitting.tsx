@@ -2,56 +2,41 @@ import { useState, useRef, useEffect } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { products as P, colors, Item, label } from "./data";
 import { sizes, photo, texture, looks } from "./looks";
-// Masks store a single owner per source pixel. Zero protects skin, shoes and scenery.
-export function renderGarments(
-  canvas: HTMLCanvasElement,
-  photo: HTMLImageElement,
-  mask: HTMLImageElement | null,
-  items: Item[],
-) {
-  const w = photo.naturalWidth, h = photo.naturalHeight;
-  canvas.width = w * 2;
-  canvas.height = h * 2;
-  const layer = document.createElement("canvas");
-  layer.width = w;
-  layer.height = h;
-  const g = layer.getContext("2d", {willReadFrequently:true})!;
-  const owners = new Uint8Array(w*h);
-  const counts = items.map(() => 0);
-  const totals = items.map(() => 0);
-  if (mask && mask.naturalWidth === w && mask.naturalHeight === h) {
-    g.drawImage(mask, 0, 0);
-    const labels = g.getImageData(0,0,w,h).data;
-    for (let i=0;i<owners.length;i++) owners[i] = Math.round(labels[4*i]/64);
+async function image(src:string) {
+  const img=new Image();
+  img.src=src;
+  await img.decode();
+  return img;
+}
+
+// Prepare the entire pose before swapping frames. No client-side dye filter.
+async function composePose(src:string, items:Item[]) {
+  const base=src.replace("/looks/","/variants/").replace(".webp","");
+  const [photo,mask]=await Promise.all([image(src),image(base+".png")]);
+  const w=photo.naturalWidth,h=photo.naturalHeight;
+  const frame=document.createElement("canvas");
+  frame.width=w;
+  frame.height=h;
+  const g=frame.getContext("2d",{willReadFrequently:true})!;
+  g.drawImage(mask,0,0);
+  const labels=g.getImageData(0,0,w,h).data;
+  const owners=new Uint8Array(w*h);
+  const counts=items.map(()=>0);
+  for(let i=0;i<owners.length;i++){
+    const owner=labels[i*4]/64;
+    owners[i]=owner;
+    if(owner) counts[owner-1]++;
   }
-  g.drawImage(photo, 0, 0);
-  const frame = g.getImageData(0,0,w,h), rgb = frame.data;
-  const light = (i:number) => .25*rgb[i]+.6*rgb[i+1]+.15*rgb[i+2];
-  for (let i=0;i<owners.length;i++) {
-    const slot = owners[i]-1;
-    if (!items[slot]) continue;
-    totals[slot] += light(i*4);
-    counts[slot]++;
-  }
-  const dyes = items.map(x => x.tinted || x.color !== P[x.id].palette[0]
-    ? colors[x.color].slice(1).match(/../g)!.map(c=>parseInt(c,16)) : null);
-  for (let i=0;i<owners.length;i++) {
-    const slot = owners[i]-1, dye = dyes[slot];
-    if (!dye) continue;
-    const mean = totals[slot]/counts[slot];
-    const contrast = (light(i*4)-mean)/(mean+32);
-    const edge = owners[i-1]!==owners[i] || owners[i+1]!==owners[i] ||
-      owners[i-w]!==owners[i] || owners[i+w]!==owners[i];
-    const alpha = edge ? .55 : 1;
-    for (let k=0;k<3;k++) {
-      const channel = dye[k];
-      const shaded = channel + contrast*(contrast<0 ? channel : Math.min(255-channel,channel+42));
-      rgb[4*i+k] = rgb[4*i+k]*(1-alpha) + alpha*shaded;
-    }
-  }
-  g.putImageData(frame,0,0);
-  canvas.getContext("2d")!.drawImage(layer,0,0,canvas.width,canvas.height);
-  return {w,h,owners,counts};
+  const layers=await Promise.all(items.map(async(x,i)=>{
+    const palette=P[x.id].palette;
+    if(!counts[i] || x.color===palette[0])return null;
+    if(!palette.includes(x.color))return null;
+    try { return await image(base+"-"+i+"-"+x.color+".webp"); }
+    catch { counts[i]=0; return null; }
+  }));
+  g.drawImage(photo,0,0);
+  for(const layer of layers) if(layer) g.drawImage(layer,0,0);
+  return {frame,w,h,owners,counts};
 }
 
 type Props = {
@@ -84,7 +69,7 @@ export function Fitting({
   const current=galleryPose|| (exists(pose)&&failed!==source(pose)?pose:"Front")
   const src=source(current)
   useEffect(()=>{fetch('/poses.json',{cache:'no-cache'}).then(r=>r.json()).then(available).catch(()=>{})},[])
-  const hit = useRef<ReturnType<typeof renderGarments> | null>(null);
+  const hit = useRef<Awaited<ReturnType<typeof composePose>> | null>(null);
   const [missing, setMissing] = useState<number[]>([]);
   const [height, H] = useState(174),
     [body, B] = useState("M"),
@@ -98,17 +83,16 @@ export function Fitting({
   }, [compact]);
   useEffect(() => {
     let active = true;
-    const img = new Image(), mask = new Image();
-    img.src = src;
-    mask.src = src.replace("/looks/", "/masks/").replace(".webp", ".png");
-    Promise.all([img.decode(), mask.decode().then(()=>mask).catch(()=>null)])
-      .then(([,labels]) => {
+    const first = items[0];
+    const layers = split ? [first, {
+      ...first, color:first.bottomColor || P[first.id].palette[0]
+    }] : items;
+    composePose(src,layers).then(result=>{
         if (!active || !canvas.current) return;
-        const first = items[0];
-        const layers = split ? [first, {
-          ...first, color:first.bottomColor || P[first.id].palette[0], tinted:!!first.bottomColor
-        }] : items;
-        const result = renderGarments(canvas.current,img,labels,layers);
+        const target=canvas.current;
+        target.width=result.w*2;
+        target.height=result.h*2;
+        target.getContext("2d")!.drawImage(result.frame,0,0,target.width,target.height);
         hit.current = result;
         setMissing(items.filter((_,i)=>!result.counts[i]).map(x=>x.id));
         R(true);

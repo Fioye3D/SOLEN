@@ -1,0 +1,798 @@
+{
+ "Nike": {
+  "domain": "nike.com",
+  "icon": "nike.com",
+  "collections": [
+   {
+    "title": "Air Force 1",
+    "url": "https://www.nike.com/w/air-force-1-shoes-416lqz4g797z5sj3yzy7ok"
+   },
+   {
+    "title": "Jordan",
+    "url": "https://www.nike.com/w/jordan-shoes-37eefzy7ok"
+   }
+  ]
+ },
+ "Adidas": {
+  "domain": "adidas.com",
+  "icon": "adidas.com",
+  "collections": [
+   {
+    "title": "Originals",
+    "url": "https://www.adidas.com/us/originals"
+   },
+   {
+    "title": "Samba",
+    "url": "https://www.adidas.com/us/samba"
+   }
+  ]
+ },
+ "ASICS": {
+  "domain": "asics.com",
+  "icon": "asics.com",
+  "collections": [
+   {
+    "title": "GEL-KAYANO 14",
+    "url": "https://www.asics.com/us/en-us/gel-kayano-14/c/aa50320000/"
+   },
+   {
+    "title": "GEL-1130",
+    "url": "https://www.asics.com/us/en-us/gel-1130/c/aa11059000/unisex/"
+   }
+  ]
+ },
+ "New Balance": {
+  "domain": "newbalance.com",
+  "icon": "newbalance.com",
+  "collections": [
+   {
+    "title": "990 · Men",
+    "url": "https://www.newbalance.com/990/990-for-men/"
+   },
+   {
+    "title": "Made in USA · Men",
+    "url": "https://www.newbalance.com/made/made-in-usa/mens-made-in-usa/"
+   }
+  ]
+ },
+ "Louis Vuitton": {
+  "domain": "louisvuitton.com",
+  "icon": "louisvuitton.com",
+  "collections": [
+   {
+    "title": "Men’s bags",
+    "url": "https://us.louisvuitton.com/eng-us/men/bags/all-bags/_/N-t1uezqf4"
+   },
+   {
+    "title": "Women’s handbags",
+    "url": "https://us.louisvuitton.com/eng-us/women/handbags/all-handbags/_/N-t1rrahxp-bl4xkjlf"
+   }
+  ]
+ },
+ "Puma": {
+  "domain": "puma.com",
+  "icon": "puma.com",
+  "collections": [
+   {
+    "title": "Speedcat OG",
+    "url": "https://us.puma.com/us/en/pd/speedcat-og-sneakers/403587"
+   }
+  ]
+ },
+ "Reebok": {
+  "domain": "reebok.com",
+  "icon": "reebok.com",
+  "collections": [
+   {
+    "title": "Club C",
+    "url": "https://www.reebok.com/collections/club-c-shoes"
+   }
+  ]
+ },
+ "On": {
+  "domain": "on.com",
+  "icon": "on.com"
+ },
+ "Hoka": {
+  "domain": "hoka.com",
+  "icon": "hoka.com"
+ },
+ "Salomon": {
+  "domain": "salomon.com",
+  "icon": "salomon.com",
+  "collections": [
+   {
+    "title": "XT-6",
+    "url": "https://www.salomon.com/en-us/c/collection/xt-6"
+   }
+  ]
+ },
+ "Vans": {
+  "domain": "vans.com",
+  "icon": "vans.com",
+  "collections": [
+   {
+    "title": "Old Skool",
+    "url": "https://www.vans.com/en-us/c/shoes/icons/old-skool-5205"
+   }
+  ]
+ },
+ "Converse": {
+  "domain": "converse.com",
+  "icon": "converse.com",
+  "collections": [
+   {
+    "title": "Chuck Taylor All Star",
+    "url": "https://www.converse.com/shop/chuck-taylor-all-star-shoes"
+   }
+  ]
+ },
+ "Fila": {
+  "domain": "fila.com",
+  "icon": "fila.com"
+ },
+ "Mizuno": {
+  "domain": "mizuno.com",
+  "icon": "mizuno.com"
+ },
+ "Saucony": {
+  "domain": "saucony.com",
+  "icon": "saucony.com"
+ },
+ "Under Armour": {
+  "domain": "underarmour.com",
+  "icon": "underarmour.com"
+ },
+ "Lululemon": {
+  "domain": "lululemon.com",
+  "icon": "lululemon.com"
+ },
+ "Alo Yoga": {
+  "domain": "aloyoga.com",
+  "icon": "aloyoga.com"
+ },
+ "Gymshark": {
+  "domain": "gymshark.com",
+  "icon": "gymshark.com"
+ },
+ "Champion": {
+  "domain": "champion.com",
+  "icon": "champion.com"
+ },
+ "Kappa": {
+  "domain": "kappa.com",
+  "icon": "kappa.com"
+ },
+ "Umbro": {
+  "domain": "umbro.com",
+  "icon": "umbro.com"
+ },
+ "Lacoste": {
+  "domain": "lacoste.com",
+  "icon": "lacoste.com"
+ },
+ "Fred Perry": {
+  "domain": "fredperry.com",
+  "icon": "fredperry.com"
+ },
+ "Ralph Lauren": {
+  "domain": "ralphlauren.com",
+  "icon": "ralphlauren.com"
+ },
+ "Tommy Hilfiger": {
+  "domain": "tommy.com",
+  "icon": "tommy.com"
+ },
+ "Calvin Klein": {
+  "domain": "calvinklein.com",
+  "icon": "calvinklein.com"
+ },
+ "Levi's": {
+  "domain": "levi.com",
+  "icon": "levi.com",
+  "collections": [
+   {
+    "title": "501 · Men",
+    "url": "https://www.levi.com/US/en_US/jeans-by-fit-number/men/jeans/501/c/levi_jeans_by_fit_number_men_jeans_501"
+   },
+   {
+    "title": "501 · Women",
+    "url": "https://www.levi.com/US/en_US/clothing/women/jeans/501/c/levi_jeans_by_fit_number_women_jeans_501"
+   }
+  ]
+ },
+ "Wrangler": {
+  "domain": "wrangler.com",
+  "icon": "wrangler.com"
+ },
+ "Lee": {
+  "domain": "lee.com",
+  "icon": "lee.com"
+ },
+ "Diesel": {
+  "domain": "diesel.com",
+  "icon": "diesel.com"
+ },
+ "G-Star RAW": {
+  "domain": "g-star.com",
+  "icon": "g-star.com"
+ },
+ "Carhartt WIP": {
+  "domain": "carhartt-wip.com",
+  "icon": "carhartt-wip.com"
+ },
+ "Dickies": {
+  "domain": "dickies.com",
+  "icon": "dickies.com"
+ },
+ "Stüssy": {
+  "domain": "stussy.com",
+  "icon": "stussy.com"
+ },
+ "Supreme": {
+  "domain": "supreme.com",
+  "icon": "supreme.com"
+ },
+ "Palace": {
+  "domain": "palaceskateboards.com",
+  "icon": "palaceskateboards.com"
+ },
+ "BAPE": {
+  "domain": "bape.com",
+  "icon": "bape.com"
+ },
+ "Fear of God": {
+  "domain": "fearofgod.com",
+  "icon": "fearofgod.com"
+ },
+ "Essentials": {
+  "domain": "fearofgod.com",
+  "icon": "fearofgod.com"
+ },
+ "Off-White": {
+  "domain": "off---white.com",
+  "icon": "off---white.com"
+ },
+ "Corteiz": {
+  "domain": "crtz.xyz",
+  "icon": "crtz.xyz"
+ },
+ "Represent": {
+  "domain": "representclo.com",
+  "icon": "representclo.com"
+ },
+ "Daily Paper": {
+  "domain": "dailypaperclothing.com",
+  "icon": "dailypaperclothing.com"
+ },
+ "Patta": {
+  "domain": "patta.nl",
+  "icon": "patta.nl"
+ },
+ "Kith": {
+  "domain": "kith.com",
+  "icon": "kith.com"
+ },
+ "Aimé Leon Dore": {
+  "domain": "aimeleondore.com",
+  "icon": "aimeleondore.com"
+ },
+ "Stone Island": {
+  "domain": "stoneisland.com",
+  "icon": "stoneisland.com"
+ },
+ "C.P. Company": {
+  "domain": "cpcompany.com",
+  "icon": "cpcompany.com"
+ },
+ "Acne Studios": {
+  "domain": "acnestudios.com",
+  "icon": "acnestudios.com"
+ },
+ "Our Legacy": {
+  "domain": "ourlegacy.com",
+  "icon": "ourlegacy.com"
+ },
+ "COS": {
+  "domain": "cos.com",
+  "icon": "cos.com"
+ },
+ "Weekday": {
+  "domain": "weekday.com",
+  "icon": "weekday.com"
+ },
+ "Zara": {
+  "domain": "zara.com",
+  "icon": "zara.com"
+ },
+ "Mango": {
+  "domain": "mango.com",
+  "icon": "mango.com"
+ },
+ "H&M": {
+  "domain": "hm.com",
+  "icon": "hm.com"
+ },
+ "Uniqlo": {
+  "domain": "uniqlo.com",
+  "icon": "uniqlo.com",
+  "collections": [
+   {
+    "title": "AIRism · Men",
+    "url": "https://www.uniqlo.com/us/en/men/airism"
+   }
+  ]
+ },
+ "Gap": {
+  "domain": "gap.com",
+  "icon": "gap.com"
+ },
+ "Old Navy": {
+  "domain": "oldnavy.gap.com",
+  "icon": "oldnavy.gap.com"
+ },
+ "Abercrombie & Fitch": {
+  "domain": "abercrombie.com",
+  "icon": "abercrombie.com"
+ },
+ "Hollister": {
+  "domain": "hollisterco.com",
+  "icon": "hollisterco.com"
+ },
+ "ASOS Design": {
+  "domain": "asos.com",
+  "icon": "asos.com"
+ },
+ "Bershka": {
+  "domain": "bershka.com",
+  "icon": "bershka.com"
+ },
+ "Pull&Bear": {
+  "domain": "pullandbear.com",
+  "icon": "pullandbear.com"
+ },
+ "Massimo Dutti": {
+  "domain": "massimodutti.com",
+  "icon": "massimodutti.com"
+ },
+ "Stradivarius": {
+  "domain": "stradivarius.com",
+  "icon": "stradivarius.com"
+ },
+ "Reserved": {
+  "domain": "reserved.com",
+  "icon": "reserved.com"
+ },
+ "AllSaints": {
+  "domain": "allsaints.com",
+  "icon": "allsaints.com"
+ },
+ "Reiss": {
+  "domain": "reiss.com",
+  "icon": "reiss.com"
+ },
+ "Next": {
+  "domain": "next.co.uk",
+  "icon": "next.co.uk"
+ },
+ "Marks & Spencer": {
+  "domain": "marksandspencer.com",
+  "icon": "marksandspencer.com"
+ },
+ "J.Crew": {
+  "domain": "jcrew.com",
+  "icon": "jcrew.com"
+ },
+ "Banana Republic": {
+  "domain": "bananarepublic.gap.com",
+  "icon": "bananarepublic.gap.com"
+ },
+ "Aritzia": {
+  "domain": "aritzia.com",
+  "icon": "aritzia.com"
+ },
+ "Everlane": {
+  "domain": "everlane.com",
+  "icon": "everlane.com"
+ },
+ "Madewell": {
+  "domain": "madewell.com",
+  "icon": "madewell.com"
+ },
+ "Free People": {
+  "domain": "freepeople.com",
+  "icon": "freepeople.com"
+ },
+ "Urban Outfitters": {
+  "domain": "urbanoutfitters.com",
+  "icon": "urbanoutfitters.com"
+ },
+ "Anthropologie": {
+  "domain": "anthropologie.com",
+  "icon": "anthropologie.com"
+ },
+ "Ganni": {
+  "domain": "ganni.com",
+  "icon": "ganni.com"
+ },
+ "Stine Goya": {
+  "domain": "stinegoya.com",
+  "icon": "stinegoya.com"
+ },
+ "Jacquemus": {
+  "domain": "jacquemus.com",
+  "icon": "jacquemus.com"
+ },
+ "Gucci": {
+  "domain": "gucci.com",
+  "icon": "gucci.com",
+  "collections": [
+   {
+    "title": "Women’s handbags",
+    "url": "https://www.gucci.com/us/en/ca/women/handbags-c-women-handbags"
+   }
+  ]
+ },
+ "Prada": {
+  "domain": "prada.com",
+  "icon": "prada.com"
+ },
+ "Miu Miu": {
+  "domain": "miumiu.com",
+  "icon": "miumiu.com"
+ },
+ "Chanel": {
+  "domain": "chanel.com",
+  "icon": "chanel.com"
+ },
+ "Dior": {
+  "domain": "dior.com",
+  "icon": "dior.com"
+ },
+ "Loewe": {
+  "domain": "loewe.com",
+  "icon": "loewe.com"
+ },
+ "Fendi": {
+  "domain": "fendi.com",
+  "icon": "fendi.com"
+ },
+ "Bottega Veneta": {
+  "domain": "bottegaveneta.com",
+  "icon": "bottegaveneta.com"
+ },
+ "Saint Laurent": {
+  "domain": "ysl.com",
+  "icon": "ysl.com"
+ },
+ "Balenciaga": {
+  "domain": "balenciaga.com",
+  "icon": "balenciaga.com"
+ },
+ "Celine": {
+  "domain": "celine.com",
+  "icon": "celine.com"
+ },
+ "Givenchy": {
+  "domain": "givenchy.com",
+  "icon": "givenchy.com"
+ },
+ "Burberry": {
+  "domain": "burberry.com",
+  "icon": "burberry.com",
+  "collections": [
+   {
+    "title": "Trench coats",
+    "url": "https://us.burberry.com/c/trench-coats/"
+   }
+  ]
+ },
+ "Versace": {
+  "domain": "versace.com",
+  "icon": "versace.com"
+ },
+ "Valentino": {
+  "domain": "valentino.com",
+  "icon": "valentino.com"
+ },
+ "Hermès": {
+  "domain": "hermes.com",
+  "icon": "hermes.com"
+ },
+ "Dolce & Gabbana": {
+  "domain": "dolcegabbana.com",
+  "icon": "dolcegabbana.com"
+ },
+ "Alexander McQueen": {
+  "domain": "alexandermcqueen.com",
+  "icon": "alexandermcqueen.com"
+ },
+ "Stella McCartney": {
+  "domain": "stellamccartney.com",
+  "icon": "stellamccartney.com"
+ },
+ "Vivienne Westwood": {
+  "domain": "viviennewestwood.com",
+  "icon": "viviennewestwood.com"
+ },
+ "Maison Margiela": {
+  "domain": "maisonmargiela.com",
+  "icon": "maisonmargiela.com"
+ },
+ "Marni": {
+  "domain": "marni.com",
+  "icon": "marni.com"
+ },
+ "Jil Sander": {
+  "domain": "jilsander.com",
+  "icon": "jilsander.com"
+ },
+ "Issey Miyake": {
+  "domain": "isseymiyake.com",
+  "icon": "isseymiyake.com"
+ },
+ "Yohji Yamamoto": {
+  "domain": "yohjiyamamoto.co.jp",
+  "icon": "yohjiyamamoto.co.jp"
+ },
+ "Kenzo": {
+  "domain": "kenzo.com",
+  "icon": "kenzo.com"
+ },
+ "Sacai": {
+  "domain": "sacai.jp",
+  "icon": "sacai.jp"
+ },
+ "The Row": {
+  "domain": "therow.com",
+  "icon": "therow.com"
+ },
+ "Toteme": {
+  "domain": "toteme.com",
+  "icon": "toteme.com"
+ },
+ "Max Mara": {
+  "domain": "maxmara.com",
+  "icon": "maxmara.com"
+ },
+ "Chloé": {
+  "domain": "chloe.com",
+  "icon": "chloe.com"
+ },
+ "Alaïa": {
+  "domain": "maison-alaia.com",
+  "icon": "maison-alaia.com"
+ },
+ "Balmain": {
+  "domain": "balmain.com",
+  "icon": "balmain.com"
+ },
+ "Tom Ford": {
+  "domain": "tomfordfashion.com",
+  "icon": "tomfordfashion.com"
+ },
+ "Hugo Boss": {
+  "domain": "hugoboss.com",
+  "icon": "hugoboss.com"
+ },
+ "Giorgio Armani": {
+  "domain": "armani.com",
+  "icon": "armani.com"
+ },
+ "Brunello Cucinelli": {
+  "domain": "brunellocucinelli.com",
+  "icon": "brunellocucinelli.com"
+ },
+ "Loro Piana": {
+  "domain": "loropiana.com",
+  "icon": "loropiana.com"
+ },
+ "Paul Smith": {
+  "domain": "paulsmith.com",
+  "icon": "paulsmith.com"
+ },
+ "Theory": {
+  "domain": "theory.com",
+  "icon": "theory.com"
+ },
+ "Suitsupply": {
+  "domain": "suitsupply.com",
+  "icon": "suitsupply.com"
+ },
+ "Dries Van Noten": {
+  "domain": "driesvannoten.com",
+  "icon": "driesvannoten.com"
+ },
+ "JW Anderson": {
+  "domain": "jwanderson.com",
+  "icon": "jwanderson.com"
+ },
+ "Telfar": {
+  "domain": "telfar.net",
+  "icon": "telfar.net"
+ },
+ "Wales Bonner": {
+  "domain": "walesbonner.com",
+  "icon": "walesbonner.com"
+ },
+ "Casablanca": {
+  "domain": "casablancaparis.com",
+  "icon": "casablancaparis.com"
+ },
+ "Orange Culture": {
+  "domain": "orangeculture.com.ng",
+  "icon": "orangeculture.com.ng"
+ },
+ "Lisa Folawiyo": {
+  "domain": "lisafolawiyo.com",
+  "icon": "lisafolawiyo.com"
+ },
+ "Andrea Iyamah": {
+  "domain": "andreaiyamah.com",
+  "icon": "andreaiyamah.com"
+ },
+ "Lagos Space Programme": {
+  "domain": "lagosspaceprogramme.com",
+  "icon": "lagosspaceprogramme.com"
+ },
+ "WAF": {
+  "domain": "wafflesncream.com",
+  "icon": "wafflesncream.com"
+ },
+ "Bubu Ogisi": {
+  "domain": "iamisigo.com",
+  "icon": "iamisigo.com"
+ },
+ "Thebe Magugu": {
+  "domain": "thebemagugu.com",
+  "icon": "thebemagugu.com"
+ },
+ "Maxhosa Africa": {
+  "domain": "maxhosa.africa",
+  "icon": "maxhosa.africa"
+ },
+ "Studio 189": {
+  "domain": "studiooneeightynine.com",
+  "icon": "studiooneeightynine.com"
+ },
+ "Osei-Duro": {
+  "domain": "oseiduro.com",
+  "icon": "oseiduro.com"
+ },
+ "The North Face": {
+  "domain": "thenorthface.com",
+  "icon": "thenorthface.com",
+  "collections": [
+   {
+    "title": "Nuptse",
+    "url": "https://www.thenorthface.com/en-us/c/shop-all/icons/nuptse-829805"
+   }
+  ]
+ },
+ "Patagonia": {
+  "domain": "patagonia.com",
+  "icon": "patagonia.com",
+  "collections": [
+   {
+    "title": "Jackets & vests · Men",
+    "url": "https://www.patagonia.com/shop/mens/jackets-vests"
+   }
+  ]
+ },
+ "Arc'teryx": {
+  "domain": "arcteryx.com",
+  "icon": "arcteryx.com"
+ },
+ "Columbia": {
+  "domain": "columbia.com",
+  "icon": "columbia.com"
+ },
+ "Timberland": {
+  "domain": "timberland.com",
+  "icon": "timberland.com"
+ },
+ "Moncler": {
+  "domain": "moncler.com",
+  "icon": "moncler.com"
+ },
+ "Canada Goose": {
+  "domain": "canadagoose.com",
+  "icon": "canadagoose.com"
+ },
+ "Barbour": {
+  "domain": "barbour.com",
+  "icon": "barbour.com"
+ },
+ "Napapijri": {
+  "domain": "napapijri.com",
+  "icon": "napapijri.com"
+ },
+ "Oakley": {
+  "domain": "oakley.com",
+  "icon": "oakley.com"
+ },
+ "Ray-Ban": {
+  "domain": "ray-ban.com",
+  "icon": "ray-ban.com"
+ },
+ "Clarks": {
+  "domain": "clarks.com",
+  "icon": "clarks.com"
+ },
+ "Dr. Martens": {
+  "domain": "drmartens.com",
+  "icon": "drmartens.com"
+ },
+ "Birkenstock": {
+  "domain": "birkenstock.com",
+  "icon": "birkenstock.com"
+ },
+ "Crocs": {
+  "domain": "crocs.com",
+  "icon": "crocs.com"
+ },
+ "UGG": {
+  "domain": "ugg.com",
+  "icon": "ugg.com"
+ },
+ "Skechers": {
+  "domain": "skechers.com",
+  "icon": "skechers.com"
+ },
+ "Veja": {
+  "domain": "veja-store.com",
+  "icon": "veja-store.com"
+ },
+ "Camper": {
+  "domain": "camper.com",
+  "icon": "camper.com"
+ },
+ "Steve Madden": {
+  "domain": "stevemadden.com",
+  "icon": "stevemadden.com"
+ },
+ "Coach": {
+  "domain": "coach.com",
+  "icon": "coach.com"
+ },
+ "Kate Spade": {
+  "domain": "katespade.com",
+  "icon": "katespade.com"
+ },
+ "Michael Kors": {
+  "domain": "michaelkors.com",
+  "icon": "michaelkors.com"
+ },
+ "Longchamp": {
+  "domain": "longchamp.com",
+  "icon": "longchamp.com"
+ },
+ "Marc Jacobs": {
+  "domain": "marcjacobs.com",
+  "icon": "marcjacobs.com"
+ },
+ "Tory Burch": {
+  "domain": "toryburch.com",
+  "icon": "toryburch.com"
+ },
+ "Jimmy Choo": {
+  "domain": "jimmychoo.com",
+  "icon": "jimmychoo.com"
+ },
+ "Christian Louboutin": {
+  "domain": "christianlouboutin.com",
+  "icon": "christianlouboutin.com"
+ },
+ "Manolo Blahnik": {
+  "domain": "manoloblahnik.com",
+  "icon": "manoloblahnik.com"
+ },
+ "Jordan": {
+  "collections": [
+   {
+    "title": "Footwear",
+    "url": "https://www.nike.com/w/jordan-shoes-37eefzy7ok"
+   }
+  ]
+ }
+}

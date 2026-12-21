@@ -10,6 +10,14 @@ The models are original AI fashion illustrations. Their styling is fixed per ens
 
 Every public/looks WebP has a matching grayscale PNG in public/masks. The masks were initialized locally with [SegFormer clothes](https://huggingface.co/Xenova/segformer_b2_clothes) and refined per outfit. No inference or external image uploads happen in the browser. Use the source image dimensions and hard grayscale values 64, 128 and 192 for the first, second and third garment. Zero leaves the original pixels alone. For looks 23, 24, 84 and 85 the second mask identifies the bottom of a single two-piece product. Hidden pieces may have no visible pixels. Review new photos in all three views before release.
 
+The first swatch always restores the photographed layer. The Studio composes separate prepared WebP garment variants over the existing photograph. Other colors are digital samples derived from the photograph, not supplier photographs. Run `node --experimental-strip-types scripts/variants.mjs` on Node 24 to regenerate public/variants after replacing a source or mask. Append a look number to generate just that look. The generator refines boundaries and includes manual registration for the three cape poses in look 73. Update that registration if replacing the photos. Keep the overlay dimensions and position identical to the corresponding WebP photo. Check the garment hem, cuffs, collar and edges manually after changing the images. Run `node --experimental-strip-types scripts/validate-variants.mjs` to check all overlays against the selection maps.
+
+The Material Lab is limited to pieces with the SOLEN Designs brand in the catalog. Other product pages retain fabric information and fitting previews.
+
+## Brand directory
+
+The brands table supplies names. app/directory.json maps names to site icons and selected external links. Brand site icons in public/brands were retrieved through the Google favicon service for the corresponding domains. They identify external brands and remain subject to their owners’ rights. Use initials when no suitable mark is available. Review domain ownership, target country and permission to use assets before launch. Featured collections link to external stores. These links do not populate SOLEN inventory. Run node scripts/catalog-check.mjs against the local server to exercise these pages, the material restriction and the black shirt preview.
+
 Run node scripts/layers.mjs with the site running on port 3010 to check click selection, color isolation and reset. The script refreshes the Studio screenshot.
 
 ## Editing the shop

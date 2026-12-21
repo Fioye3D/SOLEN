@@ -121,7 +121,7 @@ export const products = [
     "Bottom",
     "Denim",
     "Blue Black",
-    "Curved back pockets and an extra-wide leg. Finished with the SOLEN arc.",
+    "Curved back pockets and an extra-wide leg.",
   ],
   [
     "Solar Flare Pants",
@@ -129,7 +129,7 @@ export const products = [
     "Bottom",
     "Cotton",
     "Black Bone",
-    "A narrow knee opens into a split flare. Finished with the SOLEN arc.",
+    "A narrow knee opens into a split flare.",
   ],
   [
     "Loop Joggers",
@@ -137,7 +137,7 @@ export const products = [
     "Bottom",
     "Cotton",
     "Olive Black",
-    "Gathered cuffs and curved side pockets. Finished with the SOLEN arc.",
+    "Gathered cuffs and curved side pockets.",
   ],
   [
     "Line Sweatpants",
@@ -145,7 +145,7 @@ export const products = [
     "Bottom",
     "Cotton",
     "Grey Black",
-    "Straight fleece legs with a pressed seam. Finished with the SOLEN arc.",
+    "Straight fleece legs with a pressed seam.",
   ],
   [
     "Drift Denim Shorts",
@@ -153,7 +153,7 @@ export const products = [
     "Bottom",
     "Denim",
     "Blue Black",
-    "Longline cut and a curved coin pocket. Finished with the SOLEN arc.",
+    "Longline cut and a curved coin pocket.",
   ],
   [
     "Air Mesh Shorts",
@@ -161,7 +161,7 @@ export const products = [
     "Bottom",
     "Nylon",
     "Black Bone",
-    "Double mesh with a bound side vent. Finished with the SOLEN arc.",
+    "Double mesh with a bound side vent.",
   ],
   [
     "Day Oversized Tee",
@@ -169,7 +169,7 @@ export const products = [
     "Top",
     "Cotton",
     "Bone Black",
-    "Boxy body with a dropped shoulder. Finished with the SOLEN arc.",
+    "Boxy body with a dropped shoulder.",
   ],
   [
     "Contour Fitted Tee",
@@ -177,7 +177,7 @@ export const products = [
     "Top",
     "Cotton",
     "Black Bone",
-    "Compact jersey with a close neckline. Finished with the SOLEN arc.",
+    "Compact jersey with a close neckline.",
   ],
   [
     "Transit Zip Hoodie",
@@ -185,7 +185,7 @@ export const products = [
     "Top",
     "Cotton",
     "Olive Black",
-    "Two-way zip and a deep hood. Finished with the SOLEN arc.",
+    "Two-way zip and a deep hood.",
   ],
   [
     "Core Crewneck",
@@ -193,7 +193,7 @@ export const products = [
     "Top",
     "Cotton",
     "Grey Black",
-    "Loopback fleece with a ribbed hem. Finished with the SOLEN arc.",
+    "Loopback fleece with a ribbed hem.",
   ],
   [
     "Court Polo",
@@ -201,7 +201,7 @@ export const products = [
     "Top",
     "Knit",
     "Bone Black",
-    "Open placket and sculpted collar. Finished with the SOLEN arc.",
+    "Open placket and sculpted collar.",
   ],
   [
     "Base Tank",
@@ -209,7 +209,7 @@ export const products = [
     "Top",
     "Knit",
     "Black Bone",
-    "Fine rib with reinforced edges. Finished with the SOLEN arc.",
+    "Fine rib with reinforced edges.",
   ],
   [
     "Open Casual Shirt",
@@ -217,7 +217,7 @@ export const products = [
     "Top",
     "Cotton",
     "Bone Black",
-    "Relaxed collar and curved shirttail. Finished with the SOLEN arc.",
+    "Relaxed collar and curved shirttail.",
   ],
   [
     "Relay Tracksuit",
@@ -225,7 +225,7 @@ export const products = [
     "Set",
     "Nylon",
     "Olive Black",
-    "Track jacket and matching relaxed pants. Finished with the SOLEN arc.",
+    "Track jacket and matching relaxed pants.",
   ],
   [
     "Noon Matching Set",
@@ -233,7 +233,7 @@ export const products = [
     "Set",
     "Cotton",
     "Bone Black",
-    "Short sleeve shirt and easy shorts. Finished with the SOLEN arc.",
+    "Short sleeve shirt and easy shorts.",
   ],
   [
     "Day Cap",
@@ -241,7 +241,7 @@ export const products = [
     "Cap",
     "Denim",
     "Blue Black",
-    "Washed crown and a brushed clasp. Finished with the SOLEN arc.",
+    "Washed crown and a brushed clasp.",
   ],
   [
     "Rise Crew Socks",
@@ -249,7 +249,7 @@ export const products = [
     "Socks",
     "Knit",
     "Bone Black",
-    "Ribbed pair with a small arc motif. Finished with the SOLEN arc.",
+    "Ribbed pair with a small arc motif.",
   ],
   [
     "Orbit Shoulder Bag",
@@ -257,7 +257,7 @@ export const products = [
     "Bag",
     "Nylon",
     "Black Bone",
-    "Compact body with an adjustable strap. Finished with the SOLEN arc.",
+    "Compact body with an adjustable strap.",
   ],
   [
     "Rest Sweat Shorts",
@@ -265,7 +265,7 @@ export const products = [
     "Bottom",
     "Cotton",
     "Grey Black",
-    "Soft drawcord and curved hem. Finished with the SOLEN arc.",
+    "Soft drawcord and curved hem.",
   ],
   [
     "Relay Track Pants",
@@ -273,7 +273,7 @@ export const products = [
     "Bottom",
     "Nylon",
     "Black Bone",
-    "Piped side panels and ankle zips. Finished with the SOLEN arc.",
+    "Piped side panels and ankle zips.",
   ],
   [
     "Day Long Sleeve Tee",
@@ -281,7 +281,7 @@ export const products = [
     "Top",
     "Cotton",
     "Bone Black",
-    "Dropped sleeve with narrow cuffs. Finished with the SOLEN arc.",
+    "Dropped sleeve with narrow cuffs.",
   ],
   [
     "Field Work Jacket",
@@ -289,7 +289,7 @@ export const products = [
     "Outer",
     "Canvas",
     "Olive Black",
-    "Rounded patch pockets and metal snaps. Finished with the SOLEN arc.",
+    "Rounded patch pockets and metal snaps.",
   ],
   [
     "Drift Denim Jacket",
@@ -297,7 +297,7 @@ export const products = [
     "Outer",
     "Denim",
     "Blue Black",
-    "Boxy cut with a shaped yoke. Finished with the SOLEN arc.",
+    "Boxy cut with a shaped yoke.",
   ],
   [
     "Dusk Beanie",
@@ -305,7 +305,7 @@ export const products = [
     "Cap",
     "Knit",
     "Black Bone",
-    "Folded brim and dense rib. Finished with the SOLEN arc.",
+    "Folded brim and dense rib.",
   ],
   [
     "Kuro Wrap Kimono",
@@ -725,7 +725,6 @@ export const products = [
 export type Item = {
   id: number;
   color: string;
-  tinted?: boolean;
   bottomColor?: string;
   size: string;
   length?: string;
