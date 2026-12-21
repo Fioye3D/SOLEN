@@ -189,7 +189,8 @@ export function Fitting({
     <>
       <div className="profile">
         <small>SOLEN / Fitting room</small>
-        <h2>Your profile</h2>
+        <details className="measurements">
+        <summary>Your profile · {height} cm / {label(body,uk)}</summary>
         <label className="row">
           Height{" "}
           <span>
@@ -244,6 +245,7 @@ export function Fitting({
           are saved with your download. The model stays in the original pose.
           UK sizes are approximate.
         </p>
+        </details>
         {missing.includes(selected.id) && <p role="status">This piece has no separate color preview in this view. Try another pose.</p>}
         <button className="row" disabled={!ready} onClick={() => C(compare ? "" : file())}>
           {compare ? "Clear comparison" : "Pin left half"} +

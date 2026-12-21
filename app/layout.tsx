@@ -1,8 +1,9 @@
 import "@fontsource/manrope/500.css";
 import "./style.css";
+import "./shop.css";
 export const metadata = {
   title: "SOLEN — Form / Light",
-  description: "Collection 001 • Shaped by light",
+  description: "Explore SOLEN’s fashion edit, from everyday layers and tailoring to shoes, bags and accessories. Shop complete looks in Studio.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

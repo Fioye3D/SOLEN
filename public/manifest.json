@@ -70,6 +70,20 @@
     ]
   },
   {
+    "name": "journal",
+    "path": "public/journal.webp",
+    "author": "SOLEN concept via OpenAI image generation",
+    "url": null,
+    "license": "Generated content",
+    "licenseURL": "https://openai.com/policies/terms-of-use/",
+    "commercial": "review before launch",
+    "distribution": "local demo",
+    "status": "generated",
+    "changes": [
+      "WebP conversion"
+    ]
+  },
+  {
     "name": "crew",
     "path": "public/crew.webp",
     "author": "SOLEN concept via OpenAI image generation",

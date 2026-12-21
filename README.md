@@ -8,6 +8,14 @@
 
 ## Explore the store
 
+The homepage pairs two rotating campaigns with a curated edit, a style guide and shoppable outfits. Use the **+** on a product card to choose a size in its default colour. Open the product for other colours, zoom and fit details. The weekly edit is hand-picked and New in sorts by descending catalogue ID.
+
+![Collection grid with quick add and filters](docs/preview/collection.jpg)
+
+### Storefront checks
+
+With the local server running on port 3010 and Microsoft Edge installed, run `node scripts/storefront.mjs` to check mobile and desktop shopping, filters, bag persistence, zoom and Studio. Run `node scripts/slideshow.mjs` for playback and reduced motion. After changing standalone garment photography, run `node scripts/frames.mjs` to refresh the backdrop colours used around each uncropped image.
+
 | Fitting Studio | Material Lab |
 | --- | --- |
 | [![Studio with a model and fit controls](docs/preview/studio.jpg)](docs/preview/studio.jpg) | [![Fabric viewer with lighting and zoom controls](docs/preview/fabric.jpg)](docs/preview/fabric.jpg) |

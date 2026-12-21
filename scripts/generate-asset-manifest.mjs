@@ -1,5 +1,5 @@
 import fs from "node:fs";
-const list = [...fs.readdirSync("public").filter(f=>f.startsWith("editorial-")).map(f=>f.slice(0,-5)),"crew","hero", "campaign", "daily", "more", "form"].map((name) => ({
+const list = [...fs.readdirSync("public").filter(f=>f.startsWith("editorial-")).map(f=>f.slice(0,-5)),"journal","crew","hero", "campaign", "daily", "more", "form"].map((name) => ({
   name,
   path: "public/" + name + ".webp",
   author: "SOLEN concept via OpenAI image generation",

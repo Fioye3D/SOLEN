@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import {
-  Heart,
+  SlidersHorizontal, ZoomIn, Heart,
   ShoppingBag,
   Menu,
   X,
@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { products as defaults, item, colors, Item } from "./data";
 import { create } from "zustand";
+import frames from "./frames.json";
 import gsap from "gsap";
 import {
   Gallery, Styles, categories, 
@@ -41,7 +42,7 @@ const initial = {
 const shop = create<typeof initial>(() => initial);
 function update(v: Partial<typeof initial>) {
   shop.setState(v);
-  localStorage.setItem("solen1", JSON.stringify(shop.getState()));
+  try { localStorage.setItem("solen1", JSON.stringify(shop.getState())); } catch { /* Storage disabled. Keep session state. */ }
 }
 const departments = [
   ["/menswear","Men’s wear"],["/bags","Bags"],["/shoes","Shoes"],["/accessories","Accessories"]
@@ -54,7 +55,11 @@ const nav = links.map((l) => (
   </a>
 ));
 function shot(id:number,color=defaults[id].palette[0]) {
-  return <img className="piecePhoto" loading="lazy" src={"/pieces/"+id+"-"+color+".webp"} alt={defaults[id].name+" in "+color}/>
+  const file = id+"-"+color+".webp";
+  const backdrop = (frames as Record<string,string[]>)[file];
+  return <img className="piecePhoto" loading="lazy" src={"/pieces/"+file}
+    style={backdrop ? {backgroundImage:"linear-gradient("+backdrop.join(",")+")"} : undefined}
+    alt={defaults[id].name+" in "+color}/>
 }
 export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
   const P = useMemo(() => catalog.products.map(row => ({...defaults[row.id], ...row})), [catalog.products]);
@@ -66,6 +71,9 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
   const { bag, look, wish, recent, model, saved, uk } = shop();
   const [ready, loaded] = useState(false);
 
+  const filters = useRef<HTMLDialogElement>(null);
+  const zoom = useRef<HTMLDialogElement>(null);
+  const [quick, setQuick] = useState<number | null>(null);
   const [sort,order]=useState("")
   const [path, route] = useState(""),
     [menu, toggle] = useState(false),
@@ -118,13 +126,25 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
   }
   useEffect(() => {
     try {
-      shop.setState(JSON.parse(localStorage.getItem("solen1") || "{}"));
+      const stored = JSON.parse(localStorage.getItem("solen1") || "{}");
+      const valid = (x:Item) => x && P[x.id]?.sizes.includes(x.size) &&
+        P[x.id].palette.includes(x.color) && Number.isSafeInteger(x.q) && x.q>0;
+      const ids = (list:unknown) => Array.isArray(list) ? list.filter(i=>Number.isInteger(i) && P[i]) : [];
+      shop.setState({
+        bag:Array.isArray(stored.bag)?stored.bag.filter(valid):[],
+        recent:ids(stored.recent).slice(0,6), wish:ids(stored.wish),
+        look:Array.isArray(stored.look) && stored.look.length && stored.look.every(valid)?stored.look:initial.look,
+        saved:Array.isArray(stored.saved)?stored.saved.filter((l:Item[])=>Array.isArray(l)&&l.length&&l.every(valid)):[],
+        uk:stored.uk===true, model:Number.isInteger(stored.model)&&looks[stored.model]?stored.model:0
+      });
     } catch {}
     const a = shop.getState(),
       path = location.pathname,
       params = new URLSearchParams(location.search);
     route(path);
     range(params.get("line") || "");
+    if(params.get("sort")==="new") order("new");
+
     const requestedId =
       P.find((x) => path === "/product/" + x.slug)?.id ??
       Number(params.get("id") ?? a.look[0].id);
@@ -173,6 +193,24 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
       return () => clearTimeout(t);
     }
   }, [note]);
+  useEffect(() => {
+    if (location.search.includes("search") && path==="/collection") filters.current?.showModal();
+    const outside = (event:PointerEvent) => {
+      if(!(event.target instanceof Element)) return;
+      if(!event.target.closest(".depart")) document.querySelector("details.depart")?.removeAttribute("open");
+      if(!event.target.closest("article")) setQuick(null);
+    };
+    document.addEventListener("pointerdown",outside);
+    const close = (e:KeyboardEvent) => {
+      if(e.key==="Escape") {
+        toggle(false);
+        setQuick(null);
+        document.querySelector("details.depart")?.removeAttribute("open");
+      }
+    };
+    document.addEventListener("keydown",close);
+    return ()=>{document.removeEventListener("keydown",close);document.removeEventListener("pointerdown",outside)};
+  },[path]);
   function add(items: Item[]) {
     const next = bag.map((x) => ({ ...x }));
     for (const x of items) {
@@ -193,7 +231,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
   function heart(i: number) {
     return (
       <button
-        aria-label="Wishlist"
+        aria-label={"Wishlist "+P[i].name} aria-pressed={wish.includes(i)}
         onClick={() =>
           update({
             wish: wish.includes(i) ? wish.filter((n) => i !== n) : [...wish, i],
@@ -210,13 +248,23 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
         {ids.map((i) => (
           <article key={i}>
             <a href={"/product/" + P[i].slug}>
-              {shot(i)}
+              <div className="cardPhoto">{shot(i)}
+                {i<103 && looks[findLook(i)]?.includes(i) && <img loading="lazy" className="onBody" alt="" src={photo(findLook(i))}/>}
+              </div>
               <div className="row">
                 <span><small>{P[i].brand}</small><br/>{P[i].name}</span>
                 <span>${P[i].price}</span>
               </div>
             </a>
             {heart(i)}
+            <button className="quick" aria-label={"Quick add "+P[i].name} aria-expanded={quick===i}
+              onClick={()=>setQuick(quick===i?null:i)}>{quick===i?<X/>:<Plus/>}</button>
+            {quick===i && <div className="quickPanel">
+              <small>{P[i].palette[0]} · Select size</small>
+              <div>{P[i].sizes.map(size=><button key={size} onClick={()=>{
+                add([{...item(i),size}]); setQuick(null)
+              }}>{size==="OS"?"One size":size}</button>)}</div>
+            </div>}
           </article>
         ))}
       </div>
@@ -333,7 +381,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
   );
   const campaign = (
     <div className="campaign">
-      <img src="/campaign.webp" alt="Form / Light campaign" />
+      <img loading="lazy" src="/campaign.webp" alt="Form / Light campaign" />
       {[0, 2, 1, 7].map((id, i) => (
         <a
           aria-label={P[id].name}
@@ -376,7 +424,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
             : line === "New forms"
               ? x.id >= 36 && x.id < 57
               : line==="Colour studies"?x.id>=57&&x.id<84:line==="Experimental"?x.id>=84&&x.id<93:x.id>=93&&x.id<103)) &&
-      [x.name, x.fabric, x.slot]
+      [x.name, x.fabric, x.slot, x.brand]
         .join(" ")
         .toLowerCase()
         .includes(search.trim().toLowerCase()),
@@ -387,7 +435,18 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
         <a href="/">
           <img src="/mark.svg" alt="Solen" />
         </a>
-        <nav><details className="depart"><summary>Shop ⌄</summary><div>{shopLinks}</div></details>{nav}</nav>
+        <nav>
+          <details className="depart" onBlur={e=>{if(e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))e.currentTarget.open=false}}>
+            <summary>Shop ⌄</summary>
+            <div>
+              <section><small>Shop by category</small><a href="/collection">All pieces</a>{shopLinks}</section>
+              <section><small>Shop by style</small>{Object.keys(categories).map(c=><a key={c} href={"/styles/"+c.toLowerCase()}>{c}</a>)}</section>
+              <a href="/lookbook"><img src="/campaign.webp" alt=""/>The lookbook ↗</a>
+            </div>
+          </details>
+          <a href="/collection?sort=new">New in</a>
+          <a href="/brands">Brands</a><a href="/lookbook">Lookbook</a><a href="/studio">Studio</a>
+        </nav>
         <div className="options">
           <a aria-label="Search" href="/collection?search">
             <Search />
@@ -400,14 +459,14 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
           </a>
           <button
             className="mobile"
-            aria-label="Menu"
+            aria-label="Menu" aria-expanded={menu}
             onClick={() => toggle(!menu)}
           >
             {menu ? <X /> : <Menu />}
           </button>
         </div>
       </header>
-      {menu && <aside>{shopLinks}{nav}</aside>}
+      {menu && <aside><a href="/collection?sort=new">New in</a>{shopLinks}{nav}</aside>}
       <main>
         {!path ? null : home ? (
           <>
@@ -419,7 +478,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
                 </div>
               )}
               <img
-                className="photo"
+                fetchPriority="high" className="photo"
                 onLoad={() => loaded(true)}
                 onError={() => loaded(true)}
                 key={slide}
@@ -428,12 +487,12 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
               />
               <div className="heroText">
                 <div className="eyebrow">
-                  <i /> Multi-brand store　 —　 SOLEN Designs
+                  <i /> {slide ? "Campaign 02 / Everyday" : "Campaign 01 / Form and light"}
                 </div>
                 <h1>
                   <img src="/mark.svg" alt="SOLEN" />
                 </h1>
-                <div className="tag">Shaped by light.</div>
+                <div className="tag">{slide ? "In good company." : "Shaped by light."}</div>
                 <div className="actions">
                   <a href="/collection">
                     Explore collection <ArrowUpRight />
@@ -467,39 +526,38 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
                 </div>
               </div>
             </section>
-            <div className="shopStrip">{shopLinks}</div><section id="edit"><Styles/></section><section className="pad">
-              <div className="row">
-                <h2>Form / Light</h2>
-                <a href="/collection">All pieces ↗</a>
+            <section id="edit" className="edit">
+              <div className="row"><h2>The weekly edit</h2><a href="/collection">Shop all <ArrowUpRight/></a></div>
+              {grid([0, 2, 103, 107])}
+            </section>
+            <a className="feature" href="/styles">
+              <img loading="lazy" src="/journal.webp" alt=""/>
+              <div><small>Style guide / 01</small><h2>Personal style</h2><span>Explore five ways to dress <ArrowUpRight/></span></div>
+            </a>
+            <section className="edit">
+              <div className="row"><h2>New in</h2><a href="/collection?sort=new">View latest <ArrowUpRight/></a></div>
+              {grid([109, 106, 108, 110])}
+              <div className="departments">{shopLinks}</div>
+            </section>
+            <section className="shopStory">
+              {campaign}
+              <div><small>SOLEN Studio</small><h2>Shop the look</h2>
+                <p>Select a piece in the photograph to see it on its own, or explore complete outfits in the fitting room.</p>
+                <a href="/studio">Enter Studio <ArrowUpRight/></a>
               </div>
-              {grid([0, 1, 2])}
-              <div className="row">
-                <h2>Everyday</h2>
-                <a href="/collection?line=Everyday">Shop Everyday ↗</a>
-              </div>
-              {grid([12, 20, 17])}
-              <div className="split">
-                <a href="/studio">
-                  <img loading="lazy" src={photo(0)} alt="Orbit Tee on model" />
-                </a>
-                <div>
-                  <a href={brandPath(p.brand)}>{p.brand} ↗</a><h2>{p.name}</h2>
-                  <p>{p.detail}</p>
-                  <a href="/studio">Enter Studio ↗</a>
-                </div>
-              </div>
-              <h2>Material stories</h2>
+            </section>
+            <section className="edit">
+              <div className="row"><h2>Material studies</h2><a href="/material-lab">Visit the lab <ArrowUpRight/></a></div>
               <div className="stories">
-                {[0, 7, 6, 10].filter(i=>P[i].brand==="SOLEN Designs").map((i) => (
-                  <a key={i} href={"/material-lab?id=" + i}>
+                {[0, 7, 6, 10].filter(i=>P[i].brand==="SOLEN Designs").map(i=>(
+                  <a key={i} href={"/material-lab?id="+i}>
                     <img src={texture(P[i].fabric)} alt="" loading="lazy" />
                     {P[i].fabric} ↗
                   </a>
                 ))}
               </div>
+              {recent.length>0 && <><h2>Recently viewed</h2>{grid(recent.slice(0,4))}</>}
             </section>
-            <GroupStory />
-            <Gallery />
           </>
         ) : path==="/brands" ? (
           <Directory names={catalog.brands}/>
@@ -508,12 +566,20 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
             {P.some(x=>brandPath(x.brand)===path) ? grid(P.filter(x=>brandPath(x.brand)===path).map(x=>x.id)) : null}
           </BrandPage>
         ) : path==="/styles" ? <><Styles/><GroupStory/><Gallery/></> : section ? <><Styles current={section}/><Gallery style={section}/><section className="pad"><h2>Shop the pieces</h2>{grid(Array.from(new Set(categories[section].flatMap(n=>looks[n]))))}</section></> : (path === "/collection" || department) ? (
-          <section className="pad">
-            <h1>{department||"Collection"}</h1><div className="shopStrip"><a href="/collection">All pieces</a>{shopLinks}</div>{!department && <Styles compact/>}
-            <div className="options filters">
+          <section className="pad catalogue">
+            <h1>{department||(sort==="new"?"New in":"Collection")}</h1>
+            <div className="shopStrip"><a href="/collection">All pieces</a>{shopLinks}</div>
+            <div className="toolbar">
+              <button onClick={()=>filters.current?.showModal()}><SlidersHorizontal/> Filters {[cat,line,tone,search].filter(Boolean).length||""}</button>
+              <span aria-live="polite">{filtered.length} pieces</span>
+              <select aria-label="Sort" value={sort} onChange={e=>order(e.target.value)}><option value="">Featured</option><option value="new">Newest</option><option value="low">Price ↑</option><option value="high">Price ↓</option></select>
+            </div>
+            <dialog ref={filters} className="filterDrawer" aria-label="Search and filter">
+              <div className="row"><h2>Search & filter</h2><button aria-label="Close filters" onClick={()=>filters.current?.close()}><X/></button></div>
+              <div className="filters">
               <input
-                autoFocus={location.search.includes("search")}
-                placeholder="Search pieces"
+                aria-label="Search pieces"
+                placeholder="Search pieces, brands or materials"
                 value={search}
                 onChange={(e) => query(e.target.value)}
               />
@@ -544,9 +610,10 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
                   ))}
                 </select>
               ))}
-              <select aria-label="Sort" value={sort} onChange={e=>order(e.target.value)}><option value="">Featured</option><option value="new">Newest</option><option value="low">Price · Low to high</option><option value="high">Price · High to low</option></select>
-              {filtered.length} pieces
-            </div>
+              </div>
+              <button onClick={()=>{query("");range("");tint("");filter("")}}>Clear all</button>
+              <button className="cta" onClick={()=>filters.current?.close()}>Show {filtered.length} pieces <ArrowRight/></button>
+            </dialog>
             {grid(filtered.map((x) => x.id))}
           </section>
         ) : product ? (
@@ -557,12 +624,17 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
 <button aria-label="Item only" aria-pressed={!view} onClick={()=>mode(0)}>{shot(p.id,v.color)}Item only</button>
 {p.id<103 && ["Front","Stride","Back"].map((name,i)=><button key={name} aria-label={name} aria-pressed={view===i+1} onClick={()=>mode(i+1)}><img src={photo(index).replace('/looks/',i===0?'/looks/':i===1?'/looks/turn-':'/looks/back-')} alt=""/></button>)}
 </div>
-<div className="primary">{view?scene:shot(p.id,v.color)}</div></div>
+<div className="primary">{view?scene:<button className="zoomButton" aria-label="Enlarge product photo" onClick={()=>zoom.current?.showModal()}>
+  {shot(p.id,v.color)}<ZoomIn/></button>}</div></div>
+<dialog className="zoomPhoto" aria-label={p.name} ref={zoom}>
+  <button aria-label="Close enlarged photo" onClick={()=>zoom.current?.close()}><X/></button>
+  {shot(p.id,v.color)}
+</dialog>
 <div>{details}
 <details className="info"><summary>Size and fit　+</summary><p>{v.size==="OS"?"One size.":label(v.size,uk)+" · "+v.length+" length."} The Studio shows illustrative proportions. UK womenswear equivalents are provisional. Final garment measurements are pending.</p></details>
 <details className="info"><summary>Fabric and care　+</summary><p>{p.fabric} · {['Leather','Suede','Wool'].includes(p.fabric)?'Specialist care suggested.':'Cool wash and air dry suggested.'} Confirm care against the final label.</p>{ownDesign && <a href={"/material-lab"+args}>Inspect fabric ↗</a>}</details></div>
 </div>
-<h2>Complete the look</h2>
+<h2>{p.id>=103?"Similar pieces":"Complete the look"}</h2>
 {p.id>=103 ? grid(P.filter(x=>x.id!==p.id && x.slot===p.slot).map(x=>x.id).slice(0,3)) : grid(Array.from(new Set([...looks[index],...(p.slot==="Bottom"?[0,20,11]:[12,4,10])])).filter(i=>i!==p.id).slice(0,3))}
             {recent.length > 1 && (
               <>
@@ -753,8 +825,10 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
         )}
       </main>
       <footer>
-        <img src="/mark.svg" alt="Solen" />
-        {nav}
+        <a href="/"><img src="/mark.svg" alt="Solen" /></a>
+        <section><small>Shop</small>{shopLinks}</section>
+        <section><small>Discover</small>{nav}</section>
+        <section><small>Support</small><a href="/wishlist">Wishlist</a><a href="/cart">Shopping bag</a>
         <details>
           <summary>Customer care</summary>
           <p>
@@ -762,15 +836,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
             illustrative.
           </p>
         </details>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            msg("Demo only · No email sent");
-          }}
-        >
-          <input required type="email" placeholder="Newsletter email" />
-          <button>Join ↗</button>
-        </form>
+        </section>
       </footer>
       {note && (
         <a

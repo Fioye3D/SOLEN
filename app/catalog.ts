@@ -21,7 +21,11 @@ export async function catalog():Promise<Catalog> {
     read("brands?select=name&order=name"),
     read("products?select=id,name,price,brand&order=id")
   ]);
-  if(rows.length!==baseline.length || rows.some((r:{id:number},i:number)=>r.id!==i))
+  if (!Array.isArray(directory) || directory.some(b => !b || typeof b.name !== "string" || !b.name.trim()))
+    throw Error("Invalid brand directory");
+  if(!Array.isArray(rows) || rows.length!==baseline.length || rows.some((r,i)=>
+    !r || r.id!==i || typeof r.name!=="string" || !r.name.trim() ||
+    typeof r.brand!=="string" || !r.brand.trim() || !Number.isFinite(r.price) || r.price<0))
     throw Error("Studio and catalog versions differ");
   return {brands:directory.map((r:{name:string})=>r.name),products:rows,source:"supabase"};
 }
