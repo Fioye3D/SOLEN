@@ -11,6 +11,8 @@ import {
   Plus,
   ArrowLeft,
   ArrowRight,
+  Pause,
+  Play,
 } from "lucide-react";
 import { products as defaults, item, colors, Item } from "./data";
 import { create } from "zustand";
@@ -75,6 +77,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
     [note, msg] = useState(""),
     [view, mode] = useState(0),
     [slide, change] = useState(0),
+    [paused, setPaused] = useState(false),
     [done, finish] = useState(false);
   const [editBottom, chooseBottom] = useState(false);
   const p = P[v.id],
@@ -82,6 +85,22 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
     lab = path === "/material-lab",
     home = path === "/",
     product = path.startsWith("/product/");
+  useEffect(() => {
+    if (!home) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setPaused(motion.matches);
+    syncMotion();
+    motion.addEventListener("change", syncMotion);
+    const nextPhoto = new Image();
+    nextPhoto.src = "/campaign.webp";
+    return () => motion.removeEventListener("change", syncMotion);
+  }, [home]);
+
+  useEffect(() => {
+    if (!home || !ready || paused) return;
+    const timer = window.setTimeout(() => change(1 - slide), 4000);
+    return () => window.clearTimeout(timer);
+  }, [home, ready, paused, slide]);
   const ownDesign = p.id<103 && p.brand === "SOLEN Designs";
   const twoPiece = studio && [22,23,83,84].includes(model);
   const bottom = twoPiece && editBottom;
@@ -430,6 +449,12 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
                 </a>
                 <div className="options">
                   0{slide + 1} <b /> 02{" "}
+                  <button
+                    aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+                    onClick={() => setPaused(value => !value)}
+                  >
+                    {paused ? <Play /> : <Pause />}
+                  </button>
                   <button
                     aria-label="Previous"
                     onClick={() => change(1 - slide)}
