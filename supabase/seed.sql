@@ -285,3 +285,14 @@ insert into public.products(id,brand,name,price,published) values
 (100,'SOLEN Designs','Sandstone Trouser',155,true),
 (101,'SOLEN Designs','Boardroom Oxford',115,true),
 (102,'SOLEN Designs','Meridian Shirt Dress',210,true) on conflict do nothing;
+
+insert into public.products(id,brand,name,price,published) values
+(103,'SOLEN Designs','Court Low',125,true),
+(104,'SOLEN Designs','Mesh Runner',145,true),
+(105,'SOLEN Designs','Lug Penny Loafer',175,true),
+(106,'SOLEN Designs','Dune Ankle Boot',195,true),
+(107,'SOLEN Designs','Weekender Duffle',225,true),
+(108,'SOLEN Designs','Transit Messenger',85,true),
+(109,'SOLEN Designs','Frame 01 Sunglasses',75,true),
+(110,'SOLEN Designs','Arc Link Bracelet',65,true),
+(111,'SOLEN Designs','Slim Card Holder',45,true) on conflict do nothing;

@@ -41,6 +41,10 @@ function update(v: Partial<typeof initial>) {
   shop.setState(v);
   localStorage.setItem("solen1", JSON.stringify(shop.getState()));
 }
+const departments = [
+  ["/menswear","Men’s wear"],["/bags","Bags"],["/shoes","Shoes"],["/accessories","Accessories"]
+];
+const shopLinks = departments.map(([url,title])=><a key={url} href={url}>{title}</a>);
 const links = ["Collection", "Brands", "Styles", "Studio", "Lookbook", "Material Lab", "About"];
 const nav = links.map((l) => (
   <a href={"/" + l.toLowerCase().replace(" ", "-")} key={l}>
@@ -78,7 +82,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
     lab = path === "/material-lab",
     home = path === "/",
     product = path.startsWith("/product/");
-  const ownDesign = p.brand === "SOLEN Designs";
+  const ownDesign = p.id<103 && p.brand === "SOLEN Designs";
   const twoPiece = studio && [22,23,83,84].includes(model);
   const bottom = twoPiece && editBottom;
   const chosenColor = bottom ? v.bottomColor || p.palette[0] : v.color;
@@ -105,7 +109,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
     const requestedId =
       P.find((x) => path === "/product/" + x.slug)?.id ??
       Number(params.get("id") ?? a.look[0].id);
-    const id = path === "/material-lab" && P[requestedId]?.brand !== "SOLEN Designs"
+    const id = path === "/material-lab" && (requestedId>=103 || P[requestedId]?.brand !== "SOLEN Designs")
       ? P.findIndex(piece=>piece.brand==="SOLEN Designs") : requestedId;
     if (P[id]) {
       const x = params.has("color")
@@ -228,7 +232,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
             ? "Everyday"
             : v.id < 57
               ? "New forms"
-              : v.id<84?"Colour studies":v.id<93?"Experimental":"Corporate"}
+              : v.id<84?"Colour studies":v.id<93?"Experimental":v.id<103?"Corporate":p.slot}
         　/　
         {String(v.id + 1).padStart(3, "0")}
       </small>
@@ -270,7 +274,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
           </button>
         ))}
       </div>
-      {v.size !== "OS" && (
+      {p.slot!=="Shoes" && v.size !== "OS" && (
         <div className="row">
           <label>
             Length{" "}
@@ -295,7 +299,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
       <button className="cta" onClick={() => add([v])}>
         Add to bag <Plus size={15} />
       </button>
-      {!studio && (
+      {!studio && p.id<103 && (
         <a href={"/studio" + args} className="cta outline">
           Try in Studio ↗
         </a>
@@ -337,8 +341,12 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
     />
   );
   const section=Object.keys(categories).find(k=>path==="/styles/"+k.toLowerCase());
+  const department=departments.find(([url])=>url===path)?.[1];
+  const mens=[0,1,2,3,4,5,6,7,8,9,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,30,31,32,33,36,38,39,40,41,42,43,44,47,48,49,50,52,53,54,55,57,58,60,61,62,63,64,65,67,68,69,70,71,74,75,76,77,78,79,80,83,90,93,95,100,101];
   const filtered = P.filter(
     (x) =>
+      (path==="/menswear" ? mens.includes(x.id) : path==="/bags" ? x.slot==="Bag" :
+        path==="/shoes" ? x.slot==="Shoes" : path==="/accessories" ? ["Accessories","Cap","Socks"].includes(x.slot) : true) &&
       (!cat || cat === x.slot) &&
       (!tone || x.palette.includes(tone)) &&
       (!line ||
@@ -348,7 +356,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
             ? x.id < 12
             : line === "New forms"
               ? x.id >= 36 && x.id < 57
-              : line==="Colour studies"?x.id>=57&&x.id<84:line==="Experimental"?x.id>=84&&x.id<93:x.id>=93)) &&
+              : line==="Colour studies"?x.id>=57&&x.id<84:line==="Experimental"?x.id>=84&&x.id<93:x.id>=93&&x.id<103)) &&
       [x.name, x.fabric, x.slot]
         .join(" ")
         .toLowerCase()
@@ -360,7 +368,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
         <a href="/">
           <img src="/mark.svg" alt="Solen" />
         </a>
-        <nav>{nav}</nav>
+        <nav><details className="depart"><summary>Shop ⌄</summary><div>{shopLinks}</div></details>{nav}</nav>
         <div className="options">
           <a aria-label="Search" href="/collection?search">
             <Search />
@@ -380,7 +388,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
           </button>
         </div>
       </header>
-      {menu && <aside>{nav}</aside>}
+      {menu && <aside>{shopLinks}{nav}</aside>}
       <main>
         {!path ? null : home ? (
           <>
@@ -434,7 +442,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
                 </div>
               </div>
             </section>
-            <section id="edit"><Styles/></section><section className="pad">
+            <div className="shopStrip">{shopLinks}</div><section id="edit"><Styles/></section><section className="pad">
               <div className="row">
                 <h2>Form / Light</h2>
                 <a href="/collection">All pieces ↗</a>
@@ -474,9 +482,9 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
           <BrandPage name={catalog.brands.find(b=>brandPath(b)===path)}>
             {P.some(x=>brandPath(x.brand)===path) ? grid(P.filter(x=>brandPath(x.brand)===path).map(x=>x.id)) : null}
           </BrandPage>
-        ) : path==="/styles" ? <><Styles/><GroupStory/><Gallery/></> : section ? <><Styles current={section}/><Gallery style={section}/><section className="pad"><h2>Shop the pieces</h2>{grid(Array.from(new Set(categories[section].flatMap(n=>looks[n]))))}</section></> : path === "/collection" ? (
+        ) : path==="/styles" ? <><Styles/><GroupStory/><Gallery/></> : section ? <><Styles current={section}/><Gallery style={section}/><section className="pad"><h2>Shop the pieces</h2>{grid(Array.from(new Set(categories[section].flatMap(n=>looks[n]))))}</section></> : (path === "/collection" || department) ? (
           <section className="pad">
-            <h1>Collection</h1><Styles compact/>
+            <h1>{department||"Collection"}</h1><div className="shopStrip"><a href="/collection">All pieces</a>{shopLinks}</div>{!department && <Styles compact/>}
             <div className="options filters">
               <input
                 autoFocus={location.search.includes("search")}
@@ -522,7 +530,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
 <div className="productLayout"><div className="galleryPane">
 <div className="imageRail">
 <button aria-label="Item only" aria-pressed={!view} onClick={()=>mode(0)}>{shot(p.id,v.color)}Item only</button>
-{["Front","Stride","Back"].map((name,i)=><button key={name} aria-label={name} aria-pressed={view===i+1} onClick={()=>mode(i+1)}><img src={photo(index).replace('/looks/',i===0?'/looks/':i===1?'/looks/turn-':'/looks/back-')} alt=""/></button>)}
+{p.id<103 && ["Front","Stride","Back"].map((name,i)=><button key={name} aria-label={name} aria-pressed={view===i+1} onClick={()=>mode(i+1)}><img src={photo(index).replace('/looks/',i===0?'/looks/':i===1?'/looks/turn-':'/looks/back-')} alt=""/></button>)}
 </div>
 <div className="primary">{view?scene:shot(p.id,v.color)}</div></div>
 <div>{details}
@@ -530,7 +538,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
 <details className="info"><summary>Fabric and care　+</summary><p>{p.fabric} · {['Leather','Suede','Wool'].includes(p.fabric)?'Specialist care suggested.':'Cool wash and air dry suggested.'} Confirm care against the final label.</p>{ownDesign && <a href={"/material-lab"+args}>Inspect fabric ↗</a>}</details></div>
 </div>
 <h2>Complete the look</h2>
-{grid(Array.from(new Set([...looks[index],...(p.slot==="Bottom"?[0,20,11]:[12,4,10])])).filter(i=>i!==p.id).slice(0,3))}
+{p.id>=103 ? grid(P.filter(x=>x.id!==p.id && x.slot===p.slot).map(x=>x.id).slice(0,3)) : grid(Array.from(new Set([...looks[index],...(p.slot==="Bottom"?[0,20,11]:[12,4,10])])).filter(i=>i!==p.id).slice(0,3))}
             {recent.length > 1 && (
               <>
                 <h2>Recently viewed</h2>

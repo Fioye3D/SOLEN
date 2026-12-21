@@ -31,6 +31,6 @@ for(const [width,height] of [[1376,646],[390,844]]){
 await go('collection')
 await page.waitForSelector('article')
 const count=await page.locator('article .piecePhoto').evaluateAll(async imgs=>{for(const img of imgs){img.loading='eager';await img.decode()}return imgs.length})
-assert.equal(count,103)
+assert.equal(count,112)
 console.log(count,'products loaded')
 }finally{await browser.close()}

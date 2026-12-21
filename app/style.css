@@ -946,3 +946,8 @@ main {
 .hero.slide1:after{background:linear-gradient(#0003,transparent 35%,#0007)}
 }
 @media(max-width:650px){.hero.slide0 .photo{top:60px;height:calc(100% - 60px)}}
+
+.shopStrip{display:flex;flex-wrap:wrap;gap:16px 4vw;justify-content:center;padding:26px 4%;border-block:1px solid #9995;font-size:11px}
+.depart{position:relative}.depart summary{list-style:none}.depart div{position:absolute;top:28px;left:-20px;background:#f8f6f1;color:#111;padding:20px;min-width:190px;display:grid;gap:20px}
+@media(min-width:1001px){header nav{gap:1.55vw}}
+aside{overflow:auto}

@@ -1,4 +1,5 @@
 export const colors: Record<string, string> = {
+  Silver: "#bab9b5",
   Cherry: "#a81f33",
   Ice: "#adcee6",
   Mocha: "#573628",
@@ -709,6 +710,15 @@ export const products = [
 ["Sandstone Trouser",155,"Bottom","Linen","Umber Bone","Soft wide legs and a single pleat."],
 ["Boardroom Oxford",115,"Top","Cotton","Bone Ice","Sharp collar and a clean cuff."],
 ["Meridian Shirt Dress",210,"Dress","Cotton","Navy Black","A long button front with a narrow tie belt."],
+["Court Low",125,"Shoes","Leather","Bone","A low-profile trainer with a stitched cupsole."],
+["Mesh Runner",145,"Shoes","Mesh","Grey","Layered mesh panels with a sculpted sole."],
+["Lug Penny Loafer",175,"Shoes","Leather","Black","A polished penny strap and a chunky tread."],
+["Dune Ankle Boot",195,"Shoes","Suede","Mocha","A pull tab and a stacked heel."],
+["Weekender Duffle",225,"Bag","Leather","Black","Twin handles and a double zip."],
+["Transit Messenger",85,"Bag","Nylon","Olive","A curved flap and an adjustable webbing strap."],
+["Frame 01 Sunglasses",75,"Accessories","Acetate","Black","A rectangular frame with tapered arms."],
+["Arc Link Bracelet",65,"Accessories","Metal","Silver","Oval links with a curved clasp."],
+["Slim Card Holder",45,"Accessories","Leather","Mocha","A slim profile with stepped card slots."],
 ].map(([name, price, slot, fabric, palette, detail], id) => ({
   id,
   name: String(name),
@@ -718,7 +728,7 @@ export const products = [
   fabric: String(fabric),
   palette: String(palette).split(" "),
   detail: String(detail),
-  sizes: ["Bag", "Cap", "Socks"].includes(String(slot))
+  sizes: slot==="Shoes" ? ["UK 5","UK 6","UK 7","UK 8","UK 9","UK 10","UK 11","UK 12"] : ["Accessories","Bag", "Cap", "Socks"].includes(String(slot))
     ? ["OS"]
     : ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
 }));
@@ -742,7 +752,7 @@ export function item(id: number): Item {
 }
 
 export function label(s: string, uk: boolean) {
-  return !uk || s === "OS"
+  return s.startsWith("UK ") || !uk || s === "OS"
     ? s
     : "UK " +
         (["6", "8", "10–12", "14", "16", "18", "20"][
