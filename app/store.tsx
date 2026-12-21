@@ -16,7 +16,7 @@ import { products as defaults, item, colors, Item } from "./data";
 import { create } from "zustand";
 import gsap from "gsap";
 import {
-  Gallery, Styles, categories, editorials,editorial,
+  Gallery, Styles, categories, 
   GroupStory,
   findLook,
   looks,
@@ -47,30 +47,8 @@ const nav = links.map((l) => (
     {l}
   </a>
 ));
-function shot(id: number, P=defaults) {
-  if (id >= 36)
-    return (
-      <img
-        className="worn"
-        loading="lazy"
-        src={photo(findLook(id))}
-        alt={P[id].name}
-      />
-    );
-  return (
-    <div
-      role="img"
-      aria-label={P[id].name}
-      className="shot"
-      style={{
-        backgroundImage:
-          "url(/" + ["form", "daily", "more"][Math.floor(id / 12)] + ".webp)",
-        backgroundPosition:
-          (id % 3) * 50 + "% " + (Math.floor((id % 12) / 3) * 100) / 3 + "%",
-        aspectRatio: id >= 12 && id < 24 ? "1" : "4/3",
-      }}
-    />
-  );
+function shot(id:number,color=defaults[id].palette[0]) {
+  return <img className="piecePhoto" loading="lazy" src={"/pieces/"+id+"-"+color+".webp"} alt={defaults[id].name+" in "+color}/>
 }
 export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
   const P = useMemo(() => catalog.products.map(row => ({...defaults[row.id], ...row})), [catalog.products]);
@@ -268,7 +246,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
             style={{ background: colors[c] }}
             onClick={() => {
               select(bottom ? {...v,bottomColor:c} : { ...v, color: c });
-              if (product && !view) mode(1);
+
             }}
           />
         ))}
@@ -285,7 +263,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
             className={v.size === s ? "active" : ""}
             onClick={() => {
               select({ ...v, size: s });
-              if (product && !view) mode(1);
+
             }}
           >
             {label(s, uk)}
@@ -301,7 +279,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
               value={v.length || "Regular"}
               onChange={(e) => {
                 select({ ...v, length: e.target.value });
-                if (product && !view) mode(1);
+
               }}
             >
               {["Short", "Regular", "Long"].map((l) => (
@@ -346,7 +324,6 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
     </div>
   );
   const index=findLook(v.id)
-  const cover=editorials[index]!==undefined && looks[index][0]===v.id
   const scene = (
     <Fitting
       compact galleryPose={view===2?"Stride":view===3?"Back":"Front"}
@@ -407,7 +384,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
       <main>
         {!path ? null : home ? (
           <>
-            <section className="hero">
+            <section className={"hero slide"+slide}>
               {!ready && (
                 <div className="loader">
                   <img src="/mark.svg" alt="SOLEN" />
@@ -544,10 +521,10 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
 <div className="crumbs"><a href="/collection">Collection</a> / {p.slot} / {p.name}</div>
 <div className="productLayout"><div className="galleryPane">
 <div className="imageRail">
-{(cover||p.id<36)&&<button aria-label="Primary photo" aria-pressed={!view} onClick={()=>mode(0)}>{cover?<img alt="" src={editorial(index)}/>:shot(p.id)}</button>}
-{["Front","Stride","Back"].map((name,i)=><button key={name} aria-label={name} aria-pressed={view===i+1||(!view&&p.id>=36&&!cover&&i===0)} onClick={()=>mode(i+1)}><img src={photo(index).replace('/looks/',i===0?'/looks/':i===1?'/looks/turn-':'/looks/back-')} alt=""/></button>)}
+<button aria-label="Item only" aria-pressed={!view} onClick={()=>mode(0)}>{shot(p.id,v.color)}Item only</button>
+{["Front","Stride","Back"].map((name,i)=><button key={name} aria-label={name} aria-pressed={view===i+1} onClick={()=>mode(i+1)}><img src={photo(index).replace('/looks/',i===0?'/looks/':i===1?'/looks/turn-':'/looks/back-')} alt=""/></button>)}
 </div>
-<div className="primary">{view?scene:cover?<img src={editorial(index)} alt={p.name}/>:shot(p.id)}</div></div>
+<div className="primary">{view?scene:shot(p.id,v.color)}</div></div>
 <div>{details}
 <details className="info"><summary>Size and fit　+</summary><p>{v.size==="OS"?"One size.":label(v.size,uk)+" · "+v.length+" length."} The Studio shows illustrative proportions. UK womenswear equivalents are provisional. Final garment measurements are pending.</p></details>
 <details className="info"><summary>Fabric and care　+</summary><p>{p.fabric} · {['Leather','Suede','Wool'].includes(p.fabric)?'Specialist care suggested.':'Cool wash and air dry suggested.'} Confirm care against the final label.</p>{ownDesign && <a href={"/material-lab"+args}>Inspect fabric ↗</a>}</details></div>
@@ -593,6 +570,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
                     </button>
                   ))}
                 </div>
+                <a className="row" href={"/product/"+p.slug+args}>View item only ↗</a>
                 {details}
                 {ownDesign && <a className="inspect" href={"/material-lab" + args}>
                   <img src={texture(p.fabric)} alt="" />
@@ -682,7 +660,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
             {bag.map((x, i) => (
               <div key={i} className="row">
                 <a href={"/product/" + P[x.id].slug}>
-                  {shot(x.id)}
+                  {shot(x.id,x.color)}
                   {P[x.id].name}
                 </a>
                 {x.color}{x.bottomColor && " + " + x.bottomColor} / {label(x.size, uk)} {x.length}

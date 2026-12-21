@@ -35,3 +35,16 @@ Use pnpm lint, pnpm exec tsc --noEmit and pnpm build. With the dev server on por
 ## Creative references
 
 The styling research used Pinterest's [summer report](https://newsroom.pinterest.com/news/summer-trend-report-2026/), [men’s trend report](https://newsroom.pinterest.com/en-us/news/men-trend-report-2026/) and [palette](https://newsroom.pinterest.com/news/from-cool-blue-to-persimmon-meet-the-2026-pinterest-palette/). All campaign visuals were generated for the concept. No Pinterest photos were copied. Texture credits and source links are in public/manifest.json.
+## Individual product images
+
+The product gallery starts with the item alone. Color changes keep the active view. The original campaign slides use top-aligned framing to leave space for the navigation.
+
+To rebuild the catalog imagery with Node 24, run these in order.
+
+```sh
+node --experimental-strip-types scripts/pieces.mjs --extract
+node scripts/enhance.cjs
+node --experimental-strip-types scripts/pieces.mjs
+```
+
+The larger images use 2× Lanczos resampling with sharpening. The standalone product images and alternate colors are digital illustrations. Verify the designs and shades against physical samples before sale. Run node scripts/framing.mjs with the server on port 3010 to check the carousel, product color selection and collection image loading.

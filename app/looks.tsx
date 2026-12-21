@@ -206,7 +206,7 @@ export function Gallery({open,style}:{open?:(i:number)=>void;style?:string}) {
           >
             <img
               loading="lazy"
-              src={photo(n)}
+              src={photo(n).replace("/looks/","/hd/")}
               alt={looks[n].map((id) => P[id].name).join(" with ")}
             />
             <div className="row">

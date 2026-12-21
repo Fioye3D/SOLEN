@@ -12,13 +12,13 @@ async function image(src:string) {
 // Prepare the entire pose before swapping frames. No client-side dye filter.
 async function composePose(src:string, items:Item[]) {
   const base=src.replace("/looks/","/variants/").replace(".webp","");
-  const [photo,mask]=await Promise.all([image(src),image(base+".png")]);
+  const [photo,mask]=await Promise.all([image(src.replace("/looks/","/hd/")),image(base+".png")]);
   const w=photo.naturalWidth,h=photo.naturalHeight;
   const frame=document.createElement("canvas");
   frame.width=w;
   frame.height=h;
   const g=frame.getContext("2d",{willReadFrequently:true})!;
-  g.drawImage(mask,0,0);
+  g.imageSmoothingEnabled=false; g.drawImage(mask,0,0,w,h); g.imageSmoothingEnabled=true;
   const labels=g.getImageData(0,0,w,h).data;
   const owners=new Uint8Array(w*h);
   const counts=items.map(()=>0);
@@ -35,7 +35,7 @@ async function composePose(src:string, items:Item[]) {
     catch { counts[i]=0; return null; }
   }));
   g.drawImage(photo,0,0);
-  for(const layer of layers) if(layer) g.drawImage(layer,0,0);
+  for(const layer of layers) if(layer) g.drawImage(layer,0,0,w,h);
   return {frame,w,h,owners,counts};
 }
 
@@ -90,8 +90,8 @@ export function Fitting({
     composePose(src,layers).then(result=>{
         if (!active || !canvas.current) return;
         const target=canvas.current;
-        target.width=result.w*2;
-        target.height=result.h*2;
+        target.width=result.w;
+        target.height=result.h;
         target.getContext("2d")!.drawImage(result.frame,0,0,target.width,target.height);
         hit.current = result;
         setMissing(items.filter((_,i)=>!result.counts[i]).map(x=>x.id));

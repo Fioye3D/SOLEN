@@ -918,3 +918,31 @@ main {
 .brandLinks{margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .brandLinks a{min-height:112px;font-size:15px}
 @media(max-width:600px){.brandFilter{gap:16px}.brandFilter input{flex-basis:100%}.brandTiles{grid-template-columns:1fr 1fr}.brandTiles a{padding:10px;min-height:145px;font-size:10px}.brandTiles img{height:54px}.brandHeader{gap:12px}}
+.piecePhoto{aspect-ratio:4/5;object-fit:contain;background:#faf9f6;mix-blend-mode:multiply}
+.checkout .piecePhoto{width:80px}
+.productLayout .primary{height:clamp(260px,calc(100svh - 210px),860px);aspect-ratio:auto;display:block;background:#eeeae4}
+.productLayout .primary>.piecePhoto,.imageRail img,.styles img,.sectionLead img,.posebar img{object-fit:contain}
+.primary .portrait{max-width:calc((100svh - 210px)*.75)}
+.imageRail button{font-size:10px}
+.imageRail img{max-height:15svh}
+
+.hero .photo{object-fit:cover;object-position:60% top;animation:none}
+.hero.slide1 .photo{object-position:50% top}
+@media(max-aspect-ratio: 6/5){
+  .hero.slide0 .photo{object-position:82% top}
+  .hero.slide1 .photo{height:auto;min-height:0;object-fit:contain;top:66px}
+  .hero.slide1{background:linear-gradient(#3f3026,#251d17)}
+  .hero.slide1:after{background:linear-gradient(transparent 48%,#251d17 74%)}
+  .hero.slide1 .heroText{top:auto;bottom:13%;transform:none}
+}
+@media(max-width:780px){.productLayout .primary{height:min(100vw,55svh)}.imageRail img{max-height:10svh}.primary .portrait{max-width:41svh}}
+.hero.slide0,.hero.slide1{background-position:center;background-size:cover}
+.hero.slide0{background-image:url(/hero.webp)}
+.hero.slide1{background-image:url(/campaign.webp)}
+.hero:before{content:"";position:absolute;inset:0;backdrop-filter:blur(32px) brightness(.62)}
+.hero .photo{top:72px;height:calc(100% - 72px);mask-image:linear-gradient(transparent,#000 12px)}
+@media(max-aspect-ratio:6/5){
+.hero.slide1 .photo{top:66px;height:max(46%,66.66vw);object-fit:cover;mask-image:linear-gradient(transparent,#000 8px,#000 75%,transparent)}
+.hero.slide1:after{background:linear-gradient(#0003,transparent 35%,#0007)}
+}
+@media(max-width:650px){.hero.slide0 .photo{top:60px;height:calc(100% - 60px)}}
