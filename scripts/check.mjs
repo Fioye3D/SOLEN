@@ -48,9 +48,8 @@ try {
   console.log("checkout OK");
   await go("studio");
   await shot("fitting");
-  await p.locator(".dot").last().click();
+  await p.locator(".pieces button").last().click();
   console.log("clicked", await p.locator(".details h2").innerText());
-  await p.getByLabel("Body width").press("ArrowRight");
   await p.getByLabel("Height", { exact: true }).press("Home");
   await p
     .locator(".profile")

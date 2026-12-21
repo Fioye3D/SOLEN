@@ -725,6 +725,8 @@ export const products = [
 export type Item = {
   id: number;
   color: string;
+  tinted?: boolean;
+  bottomColor?: string;
   size: string;
   length?: string;
   q: number;

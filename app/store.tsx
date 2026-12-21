@@ -94,12 +94,17 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
     [view, mode] = useState(0),
     [slide, change] = useState(0),
     [done, finish] = useState(false);
+  const [editBottom, chooseBottom] = useState(false);
   const p = P[v.id],
     studio = path === "/studio",
     lab = path === "/material-lab",
     home = path === "/",
     product = path.startsWith("/product/");
+  const twoPiece = studio && [22,23,83,84].includes(model);
+  const bottom = twoPiece && editBottom;
+  const chosenColor = bottom ? v.bottomColor || p.palette[0] : v.color;
   function open(n: number, selected?: Item) {
+    chooseBottom(false);
     const current = shop.getState();
     const pieces = outfit(n, selected).map((y) =>
       selected && n === current.model && y.id !== selected.id
@@ -172,6 +177,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
           z.id === x.id &&
           z.size === x.size &&
           z.color === x.color &&
+          z.bottomColor === x.bottomColor &&
           z.length === x.length,
       );
       if (y) y.q += x.q;
@@ -255,15 +261,18 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
           <button
             key={c}
             aria-label={c}
-            className={"swatch " + (c === v.color ? "chosen" : "")}
+            className={"swatch " + (c === chosenColor ? "chosen" : "")}
             style={{ background: colors[c] }}
             onClick={() => {
-              select({ ...v, color: c });
+              select(bottom ? {...v,bottomColor:c} : { ...v, color: c, tinted: true });
               if (product && !view) mode(1);
             }}
           />
         ))}
-        {v.color}
+        {chosenColor}
+        {studio && (bottom ? v.bottomColor : v.tinted || v.color !== p.palette[0]) && (
+          <button onClick={() => select(bottom ? {...v,bottomColor:undefined} : {...v, color:p.palette[0], tinted:false})}>Reset color</button>
+        )}
       </div>
       <div className="options">
         {p.sizes.map((s) => (
@@ -559,7 +568,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
                 n={model}
                 items={look}
                 selected={v}
-                pick={set}
+                pick={(piece,lower)=>{set(piece);chooseBottom(!!lower)}}
                 open={open}
                 uk={uk}
                 toggleUK={() => update({ uk: !uk })}
@@ -570,7 +579,11 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
                   <a href="#looks">All {looks.length} ↓</a>
                 </div>
                 <div className="pieces">
-                  {look.map((x) => (
+                  {twoPiece ? ["Top", model===23 ? "Shorts" : "Trousers"].map((part,i)=>(
+                    <button key={part} aria-pressed={Number(bottom)===i}
+                      className={Number(bottom)===i ? "active" : ""}
+                      onClick={()=>chooseBottom(i===1)}>{part}</button>
+                  )) : look.map((x) => (
                     <button
                       key={x.id}
                       className={v.id === x.id ? "active" : ""}
@@ -672,7 +685,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
                   {shot(x.id)}
                   {P[x.id].name}
                 </a>
-                {x.color} / {label(x.size, uk)} {x.length}
+                {x.color}{x.bottomColor && " + " + x.bottomColor} / {label(x.size, uk)} {x.length}
                 <div className="options">
                   {[-1, 0, 1].map((d) =>
                     d ? (

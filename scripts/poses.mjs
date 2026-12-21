@@ -17,7 +17,6 @@ return p.locator('canvas').evaluate(c=>c.toDataURL().slice(-3400))
 }
 await visit(0)
 await p.getByLabel('Height',{exact:true}).press('ArrowUp')
-await p.getByLabel('Body width').press('ArrowUp')
 await p.locator('.details').getByText('L',{exact:true}).click()
 await p.getByLabel('Garment length').selectOption('Long')
 const before=await p.evaluate(()=>localStorage.getItem('solen1'))

@@ -11,7 +11,7 @@
 | Fitting Studio | Material Lab |
 | --- | --- |
 | [![Studio with a model and fit controls](docs/preview/studio.jpg)](docs/preview/studio.jpg) | [![Fabric viewer with lighting and zoom controls](docs/preview/fabric.jpg)](docs/preview/fabric.jpg) |
-| Change height, width, garment size, length and color. Pin a comparison and save the preview. | Zoom into a textile and rotate the light to see its weave and surface detail. |
+| Select pieces directly, compare colors and save height, size and length. Pin a comparison and save the preview. | Zoom into a textile and rotate the light to see its weave and surface detail. |
 
 The sample catalog includes **103 pieces**, **90 looks** and **270 pose images** across Corporate, Casual, Streetwear, Sport and Experimental. The searchable directory has 182 entries including SOLEN Designs and Unbranded.
 
