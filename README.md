@@ -2,7 +2,7 @@
 
 **A multi-brand fashion store with a photographic fitting room.** Start with a complete outfit, select a piece, compare its fit across three poses, then look closely at the fabric under adjustable light.
 
-[Quick start](#quick-start) · [Database](#database) · [Architecture](#architecture) · [Contributing](CONTRIBUTING.md) · [Creative credits](docs/maintenance.md#creative-references)
+[Tech stack](#tech-stack) · [Quick start](#quick-start) · [Database](#database) · [Architecture](#architecture) · [Contributing](CONTRIBUTING.md) · [Creative credits](docs/maintenance.md#creative-references)
 
 ![SOLEN storefront with collection and studio links](docs/preview/store.jpg)
 
@@ -17,6 +17,19 @@ The sample catalog includes **103 pieces**, **90 looks** and **270 pose images**
 
 > [!IMPORTANT]
 > This is a working prototype. Third-party directory entries do not imply stock or retail partnerships. Checkout is simulated. Sizing and recoloring are visual estimates based on generated photographs. Confirm measurements, materials and supplier rights before selling.
+
+## Tech stack
+
+SOLEN uses **TypeScript** for both the web interface and the server. **SQL** defines the database tables and access rules.
+
+| Part | Technology | What it does |
+| --- | --- | --- |
+| Storefront | React 19 and Next.js 16 | Render pages and interactive shopping controls |
+| Styling | Custom CSS and Tailwind CSS 4 | Tailwind loads through PostCSS. Most layout, typography and responsive styling lives in [style.css](app/style.css). |
+| Fitting room | HTML Canvas | Draws garment previews and fabric comparisons |
+| Interactions | Zustand and GSAP | Manage shopping state and animate transitions |
+| Backend | Next.js on Node.js | Serves the catalog API |
+| Database | PostgreSQL on Supabase | Stores brands, products and access policies |
 
 ## Quick start
 
