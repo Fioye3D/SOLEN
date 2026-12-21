@@ -10,7 +10,8 @@
     "validate": "node scripts/validate-assets.mjs",
     "manifest": "node scripts/generate-asset-manifest.mjs",
     "optimize": "node scripts/optimize-assets.mjs",
-    "photos": "node scripts/photos.mjs"
+    "photos": "node scripts/photos.mjs",
+    "verify": "pnpm lint && pnpm validate && pnpm build"
   },
   "dependencies": {
     "@fontsource/manrope": "^5.3.2",

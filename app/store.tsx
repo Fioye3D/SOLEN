@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Heart,
   ShoppingBag,
@@ -72,7 +72,7 @@ function shot(id: number, P=defaults) {
   );
 }
 export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
-  const P = catalog.products.map(row=>({...defaults[row.id],...row}));
+  const P = useMemo(() => catalog.products.map(row => ({...defaults[row.id], ...row})), [catalog.products]);
   const [brandSearch,setBrandSearch] = useState("");
   const brandPath=(name:string)=>"/brands/"+encodeURIComponent(name);
   function total(a: Item[]) {
@@ -157,7 +157,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
     }
     if (!matchMedia("(prefers-reduced-motion:reduce)").matches)
       gsap.fromTo("main", { opacity: 0 }, { opacity: 1, duration: 0.55 });
-  }, []);
+  }, [P]);
   useEffect(() => {
     if (note) {
       const t = setTimeout(() => msg(""), 2800);
@@ -759,4 +759,3 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
     </>
   );
 }
-

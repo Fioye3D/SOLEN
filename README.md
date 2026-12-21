@@ -1,39 +1,74 @@
-# SOLEN · Form / Light
+# SOLEN
 
-Local Next.js storefront with a photographic fitting room, a Material Lab and a simulated checkout. No payment credentials or image service keys are needed. No customer data leaves the local demo through an order or newsletter endpoint.
+**A multi-brand fashion store with a photographic fitting room.** Start with a complete outfit, select a piece, compare its fit across three poses, then look closely at the fabric under adjustable light.
 
-## Run locally
+[Quick start](#quick-start) · [Database](#database) · [Architecture](#architecture) · [Contributing](CONTRIBUTING.md) · [Creative credits](docs/maintenance.md#creative-references)
 
-Use Node 24 and pnpm 11. The optimized images are already in public. No image processing is needed to run the store.
+![SOLEN storefront with collection and studio links](docs/preview/store.jpg)
 
-The Next.js frontend and backend share one server. GET /api/catalog returns the brand directory and product records. Without credentials it serves the bundled demo. For a new Supabase instance, run supabase/migrations/20261219000100_catalog.sql followed by supabase/seed.sql in the SQL editor. Copy .env.example to .env.local and set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY. Never use an admin key. Restart after configuration. The existing SOLEN database is already seeded. Public roles can only read published records. The studio needs a complete sequence of product IDs matching app/data.ts. Update the seed and the local fallback together. Other brands are directory entries pending supplier access.
+## Explore the store
 
-```powershell
+| Fitting Studio | Material Lab |
+| --- | --- |
+| [![Studio with a model and fit controls](docs/preview/studio.jpg)](docs/preview/studio.jpg) | [![Fabric viewer with lighting and zoom controls](docs/preview/fabric.jpg)](docs/preview/fabric.jpg) |
+| Change height, width, garment size, length and color. Pin a comparison and save the preview. | Zoom into a textile and rotate the light to see its weave and surface detail. |
+
+The sample catalog includes **103 pieces**, **90 looks** and **270 pose images** across Corporate, Casual, Streetwear, Sport and Experimental. The searchable directory has 182 entries including SOLEN Designs and Unbranded.
+
+> [!IMPORTANT]
+> This is a working prototype. Third-party directory entries do not imply stock or retail partnerships. Checkout is simulated. Sizing and recoloring are visual estimates based on generated photographs. Confirm measurements, materials and supplier rights before selling.
+
+## Quick start
+
+Use Node.js 24 and pnpm 11. The repository includes optimized images and a demo catalog. You can run it without a Supabase account.
+
+```sh
+git clone https://github.com/Fioye3D/SOLEN.git
+cd SOLEN
 pnpm install --frozen-lockfile
 pnpm dev --hostname 127.0.0.1 --port 3010
 ```
 
-Visit [SOLEN](http://127.0.0.1:3010), [Shop by style](http://127.0.0.1:3010/styles) or the [Studio](http://127.0.0.1:3010/studio). Use pnpm build and pnpm start for a local production preview. Publication is separate.
+Open [the store](http://127.0.0.1:3010) or jump to [Brands](http://127.0.0.1:3010/brands), [Styles](http://127.0.0.1:3010/styles), [Studio](http://127.0.0.1:3010/studio?look=72) or [Material Lab](http://127.0.0.1:3010/material-lab).
 
-## Using the Studio
+For a production preview, stop the dev server and run `pnpm build` followed by `pnpm start`. The server defaults to port 3000.
 
-Pick a look in the gallery, click a garment marker or name and adjust size, length or color. Use the pose thumbnails to examine a front view, a walking pose and a back view. Pin the left half to compare against a different setting. Download includes the selected pose, body profile and garment variants. Browser storage retains preferences, looks, recent items, favorites and bag. Changing browser profiles or clearing site data resets them.
+## Architecture
 
-The models are original AI fashion illustrations. Their styling is fixed per ensemble. Height changes the depicted proportions and width changes the silhouette relative to each source model. Size and length are regional image adjustments. There are no body scans, pattern measurements, garment physics or guaranteed size recommendations. The provisional UK womenswear mapping must be approved and replaced with product-specific size charts before sale. Colors may spill into nearby fabric, and alternate views may vary in construction or appearance.
+```mermaid
+flowchart LR
+  Browser --> Next[Next.js storefront]
+  Browser --> API[GET /api/catalog]
+  Next --> Catalog[Server catalog loader]
+  API --> Catalog
+  Catalog -->|configured| DB[(Supabase Postgres)]
+  Catalog -->|no credentials| Demo[Bundled catalog]
+  Browser --> Local[Browser storage]
+```
 
-## Editing the shop
+| Area | Entry point | Responsibility |
+| --- | --- | --- |
+| Frontend | [Store](app/store.tsx) · [Looks](app/looks.tsx) | Browsing, wardrobe, bag and checkout demo |
+| Studio | [Fitting](app/fitting.tsx) | Canvas previews, textile lighting and image export |
+| Backend | [Catalog loader](app/catalog.ts) · [HTTP route](app/api/catalog/route.ts) | Server-side reads and studio compatibility checks |
+| Database | [Migration](supabase/migrations/20261219000100_catalog.sql) · [Seed](supabase/seed.sql) | Brands, products, access policies and sample records |
+| Assets | [Manifest](public/manifest.json) · [Maintenance](docs/maintenance.md) | Image sources, texture credits and processing instructions |
 
-- Append a row in app/data.ts with name, USD price, slot, textile, color list and description. The index is the stored ID. Keep existing order stable. Add colors and sizing conventions there.
-- Add the product ID to an outfit in app/looks.tsx. The first item is the lead product. Each group uses zero-based look indices. Update categories, style thumbnails and the gallery order for an editorial change.
-- Provide matching 3-column by 3-row portrait contact sheets in assets-source, numbered from zero. Use looks-N.png for the front, turn-N.png for walking and back-N.png for rear. Update the batch count in scripts/photos.mjs if adding sheets. All three sheets must have the same order. Confirm the extracted cells and marker positions in app/fitting.tsx. The filename numbers in public/looks start at 01.
-- Run pnpm photos to crop and compress new sheets and regenerate public/poses.json. Run pnpm optimize for other PNG originals. Run pnpm manifest then pnpm validate to refresh and check asset records. pnpm download attempts the public Poly Haven texture refresh. Review unavailable entries and compare downloaded maps before replacing sample mappings.
-- app/store.tsx owns the local shopping flows. app/fitting.tsx renders the photo previews and fabric views. The Lab uses diffuse, normal and roughness maps. Nylon and canvas use clearly disclosed substitute samples. Product details are concept data. Confirm photos, textile samples, pricing, inventory, production measurements, licenses and care before commercial launch.
+The frontend and API run in one Next.js application. Saved outfits, preferences and bag contents stay in the browser. A server-capable host is needed to run the API.
 
-## Tests
+## Database
 
-Use pnpm lint, pnpm exec tsc --noEmit and pnpm build. With the dev server on port 3010, run node scripts/check.mjs for commerce and sizing, node scripts/inspect.mjs for styles and filtering, and node scripts/poses.mjs --all for pose selection and image decoding. These use installed Microsoft Edge in headless mode. Browser screenshots go into docs.
+The shared SOLEN project is already seeded. To create a separate development database, run the migration and then the seed linked above in a fresh Supabase SQL editor. Copy [.env.example](.env.example) to `.env.local` and fill in both settings.
 
-## Creative references
+| Setting | Value |
+| --- | --- |
+| `SUPABASE_URL` | Your project's HTTPS URL |
+| `SUPABASE_PUBLISHABLE_KEY` | Its publishable API key |
 
-The styling research used Pinterest's [summer report](https://newsroom.pinterest.com/news/summer-trend-report-2026/), [men’s trend report](https://newsroom.pinterest.com/en-us/news/men-trend-report-2026/) and [palette](https://newsroom.pinterest.com/news/from-cool-blue-to-persimmon-meet-the-2026-pinterest-palette/). All campaign visuals were generated for the concept. No Pinterest photos were copied. Texture credits and source links are in public/manifest.json.
+Restart the server and open [GET /api/catalog](http://127.0.0.1:3010/api/catalog). Check that `source` is `supabase`. If either variable is missing, it reads `demo`. The response includes a list of brand names and products with ID, name, brand and USD price.
 
+Row-level security restricts visitors to published rows. The studio uses stable product IDs to match images and variants. A missing ID or failed database request returns HTTP 503. Check the environment, published rows and seed alignment before changing policies.
+
+## Checks
+
+Run `pnpm verify` for linting, asset validation and the production build. See [Contributing](CONTRIBUTING.md) for browser checks and [Security](SECURITY.md) for handling sensitive reports.
