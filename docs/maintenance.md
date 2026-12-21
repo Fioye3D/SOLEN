@@ -48,3 +48,9 @@ node --experimental-strip-types scripts/pieces.mjs
 ```
 
 The larger images use 2× Lanczos resampling with sharpening. The standalone product images and alternate colors are digital illustrations. Verify the designs and shades against physical samples before sale. Run node scripts/framing.mjs with the server on port 3010 to check the carousel, product color selection and collection image loading.
+
+## Optional ASOS directory links
+
+With Node 24, use `node scripts/asos.mjs export.json` to stage an existing Apify dataset in ignored asos-review.json. Review links, permissions and brand names. Only exact case-insensitive matches to existing directory brands appear. Run `node scripts/asos.mjs asos-review.json --publish-links` to replace app/asos.json for the next build. No SOLEN stock, checkout or Lab entries are created.
+
+A live run can incur subscription and usage fees. Check the [Actor pricing](https://apify.com/epctex/asos-scraper) and scripts/asos-input.json first. Only after approving costs, configure APIFY_TOKEN in .env.local and use `node scripts/asos.mjs --run-paid`. Check run history after a timeout before retrying. No runs are scheduled.

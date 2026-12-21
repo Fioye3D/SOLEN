@@ -1,0 +1,11 @@
+{
+  "search": "women dress",
+  "startUrls": [
+    "https://www.asos.com/search/?q=women%27s+dress",
+    "https://www.asos.com/asos-design/asos-design-barbie-necklace-in-gold-tone/prd/202940265?clr=gold&colourWayId=202940268&cid=27869",
+    "https://www.asos.com/women/a-to-z-of-brands/aldo/cat/?cid=11476&refine=attribute_10992:61388&nlid=ww|shoes|shop+by+brand|aldo"
+  ],
+  "maxItems": 20,
+  "endPage": 1,
+  "proxy": {"useApifyProxy": true}
+}
