@@ -1,0 +1,762 @@
+"use client";
+import { useEffect, useState } from "react";
+import {
+  Heart,
+  ShoppingBag,
+  Menu,
+  X,
+  ArrowDown,
+  ArrowUpRight,
+  Search,
+  Plus,
+  ArrowLeft,
+  ArrowRight,
+} from "lucide-react";
+import { products as defaults, item, colors, Item } from "./data";
+import { create } from "zustand";
+import gsap from "gsap";
+import {
+  Gallery, Styles, categories, editorials,editorial,
+  GroupStory,
+  findLook,
+  looks,
+  photo,
+  outfit,
+  texture,
+} from "./looks";
+import { Fitting, Lab } from "./fitting";
+import { label } from "./data";
+const initial = {
+  bag: [] as Item[],
+  wish: [] as number[],
+  recent: [] as number[],
+  look: outfit(0),
+  saved: [] as Item[][],
+  model: 0,
+  uk: false,
+};
+const shop = create<typeof initial>(() => initial);
+function update(v: Partial<typeof initial>) {
+  shop.setState(v);
+  localStorage.setItem("solen1", JSON.stringify(shop.getState()));
+}
+const links = ["Collection", "Brands", "Styles", "Studio", "Lookbook", "Material Lab", "About"];
+const nav = links.map((l) => (
+  <a href={"/" + l.toLowerCase().replace(" ", "-")} key={l}>
+    {l}
+  </a>
+));
+function shot(id: number, P=defaults) {
+  if (id >= 36)
+    return (
+      <img
+        className="worn"
+        loading="lazy"
+        src={photo(findLook(id))}
+        alt={P[id].name}
+      />
+    );
+  return (
+    <div
+      role="img"
+      aria-label={P[id].name}
+      className="shot"
+      style={{
+        backgroundImage:
+          "url(/" + ["form", "daily", "more"][Math.floor(id / 12)] + ".webp)",
+        backgroundPosition:
+          (id % 3) * 50 + "% " + (Math.floor((id % 12) / 3) * 100) / 3 + "%",
+        aspectRatio: id >= 12 && id < 24 ? "1" : "4/3",
+      }}
+    />
+  );
+}
+export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
+  const P = catalog.products.map(row=>({...defaults[row.id],...row}));
+  const [brandSearch,setBrandSearch] = useState("");
+  const brandPath=(name:string)=>"/brands/"+encodeURIComponent(name);
+  function total(a: Item[]) {
+  return a.reduce((s, x) => s + x.q * P[x.id].price, 0);
+}
+
+  const { bag, look, wish, recent, model, saved, uk } = shop();
+  const [ready, loaded] = useState(false);
+
+  const [sort,order]=useState("")
+  const [path, route] = useState(""),
+    [menu, toggle] = useState(false),
+    [search, query] = useState(""),
+    [cat, filter] = useState(""),
+    [tone, tint] = useState(""),
+    [line, range] = useState(""),
+    [v, set] = useState(item(0)),
+    [note, msg] = useState(""),
+    [view, mode] = useState(0),
+    [slide, change] = useState(0),
+    [done, finish] = useState(false);
+  const p = P[v.id],
+    studio = path === "/studio",
+    lab = path === "/material-lab",
+    home = path === "/",
+    product = path.startsWith("/product/");
+  function open(n: number, selected?: Item) {
+    const current = shop.getState();
+    const pieces = outfit(n, selected).map((y) =>
+      selected && n === current.model && y.id !== selected.id
+        ? current.look.find((z) => z.id === y.id) || y
+        : y,
+    );
+    update({ model: n, look: pieces });
+    set(selected || pieces[0]);
+  }
+  useEffect(() => {
+    try {
+      shop.setState(JSON.parse(localStorage.getItem("solen1") || "{}"));
+    } catch {}
+    const a = shop.getState(),
+      path = location.pathname,
+      params = new URLSearchParams(location.search);
+    route(path);
+    range(params.get("line") || "");
+    const id =
+      P.find((x) => path === "/product/" + x.slug)?.id ??
+      Number(params.get("id") ?? a.look[0].id);
+    if (P[id]) {
+      const x = params.has("color")
+        ? {
+            ...item(id),
+            length: params.get("length") || "Regular",
+            color:
+              P[id].palette.find((c) => c === params.get("color")) ||
+              item(id).color,
+            size:
+              P[id].sizes.find((c) => c === params.get("size")) ||
+              item(id).size,
+          }
+        : a.look.find((y) => y.id === id) || item(id);
+      if (
+        path === "/studio" &&
+        params.has("look") &&
+        looks[Number(params.get("look"))]
+      )
+        open(Number(params.get("look")));
+      else if (path === "/studio" && params.has("id"))
+        open(looks[a.model]?.includes(id) ? a.model : findLook(id), x);
+      else if (
+        path === "/studio" &&
+        (!looks[a.model] ||
+          a.look.map((y) => y.id).join() !== looks[a.model].join())
+      )
+        open(0);
+      else if (path === "/") set(item(0));
+      else set(x);
+      if (path.startsWith("/product/"))
+        update({
+          recent: [id, ...a.recent.filter((i) => i !== id)].slice(0, 6),
+        });
+    }
+    if (!matchMedia("(prefers-reduced-motion:reduce)").matches)
+      gsap.fromTo("main", { opacity: 0 }, { opacity: 1, duration: 0.55 });
+  }, []);
+  useEffect(() => {
+    if (note) {
+      const t = setTimeout(() => msg(""), 2800);
+      return () => clearTimeout(t);
+    }
+  }, [note]);
+  function add(items: Item[]) {
+    const next = bag.map((x) => ({ ...x }));
+    for (const x of items) {
+      const y = next.find(
+        (z) =>
+          z.id === x.id &&
+          z.size === x.size &&
+          z.color === x.color &&
+          z.length === x.length,
+      );
+      if (y) y.q += x.q;
+      else next.push({ ...x });
+    }
+    update({ bag: next });
+    msg("Added to bag · View bag ↗");
+  }
+  function heart(i: number) {
+    return (
+      <button
+        aria-label="Wishlist"
+        onClick={() =>
+          update({
+            wish: wish.includes(i) ? wish.filter((n) => i !== n) : [...wish, i],
+          })
+        }
+      >
+        <Heart size={19} fill={wish.includes(i) ? "currentColor" : "none"} />
+      </button>
+    );
+  }
+  function grid(ids: number[]) {
+    return ids.length ? (
+      <div className="gridshop">
+        {ids.map((i) => (
+          <article key={i}>
+            <a href={"/product/" + P[i].slug}>
+              {shot(i)}
+              <div className="row">
+                <span><small>{P[i].brand}</small><br/>{P[i].name}</span>
+                <span>${P[i].price}</span>
+              </div>
+            </a>
+            {heart(i)}
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p>
+        No pieces here. <a href="/collection">View all ↗</a>
+      </p>
+    );
+  }
+  const args =
+    "?id=" +
+    v.id +
+    "&color=" +
+    v.color +
+    "&size=" +
+    v.size +
+    "&length=" +
+    (v.length || "Regular");
+  function select(x: Item) {
+    if (studio && !look.some((y) => y.id === x.id)) open(findLook(x.id), x);
+    else if ((studio || lab) && look.some((y) => y.id === x.id)) {
+      update({ look: look.map((y) => (y.id === x.id ? x : y)) });
+      set(x);
+    } else set(x);
+  }
+  const details = (
+    <div className="details">
+      <small>
+        {v.id < 12
+          ? "Form / Light"
+          : v.id < 36
+            ? "Everyday"
+            : v.id < 57
+              ? "New forms"
+              : v.id<84?"Colour studies":v.id<93?"Experimental":"Corporate"}
+        　/　
+        {String(v.id + 1).padStart(3, "0")}
+      </small>
+      <div className="row">
+        <a href={brandPath(p.brand)}>{p.brand} ↗</a><h2>{p.name}</h2>
+        {heart(v.id)}
+      </div>
+      ${p.price} USD<p>{p.detail}</p>
+      <div className="options">
+        {p.palette.map((c) => (
+          <button
+            key={c}
+            aria-label={c}
+            className={"swatch " + (c === v.color ? "chosen" : "")}
+            style={{ background: colors[c] }}
+            onClick={() => {
+              select({ ...v, color: c });
+              if (product && !view) mode(1);
+            }}
+          />
+        ))}
+        {v.color}
+      </div>
+      <div className="options">
+        {p.sizes.map((s) => (
+          <button
+            key={s}
+            aria-pressed={v.size === s}
+            className={v.size === s ? "active" : ""}
+            onClick={() => {
+              select({ ...v, size: s });
+              if (product && !view) mode(1);
+            }}
+          >
+            {label(s, uk)}
+          </button>
+        ))}
+      </div>
+      {v.size !== "OS" && (
+        <div className="row">
+          <label>
+            Length{" "}
+            <select
+              aria-label="Garment length"
+              value={v.length || "Regular"}
+              onChange={(e) => {
+                select({ ...v, length: e.target.value });
+                if (product && !view) mode(1);
+              }}
+            >
+              {["Short", "Regular", "Long"].map((l) => (
+                <option key={l}>{l}</option>
+              ))}
+            </select>
+          </label>
+          <button onClick={() => update({ uk: !uk })}>
+            {uk ? "Show standard" : "Show UK sizes"}
+          </button>
+        </div>
+      )}
+      <button className="cta" onClick={() => add([v])}>
+        Add to bag <Plus size={15} />
+      </button>
+      {!studio && (
+        <a href={"/studio" + args} className="cta outline">
+          Try in Studio ↗
+        </a>
+      )}
+      {!lab && (
+        <a className="row" href={"/material-lab" + args}>
+          Inspect {p.fabric}
+          <ArrowUpRight size={16} />
+        </a>
+      )}
+    </div>
+  );
+  const campaign = (
+    <div className="campaign">
+      <img src="/campaign.webp" alt="Form / Light campaign" />
+      {[0, 2, 1, 7].map((id, i) => (
+        <a
+          aria-label={P[id].name}
+          key={id}
+          href={"/product/" + P[id].slug}
+          style={{ left: i < 2 ? "32%" : "66%", top: i % 2 ? "67%" : "27%" }}
+        >
+          <Plus size={17} />
+        </a>
+      ))}
+    </div>
+  );
+  const index=findLook(v.id)
+  const cover=editorials[index]!==undefined && looks[index][0]===v.id
+  const scene = (
+    <Fitting
+      compact galleryPose={view===2?"Stride":view===3?"Back":"Front"}
+      n={findLook(v.id)}
+      items={outfit(findLook(v.id), v)}
+      selected={v}
+      pick={() => {}}
+      open={open}
+      uk={uk}
+      toggleUK={() => update({ uk: !uk })}
+    />
+  );
+  const section=Object.keys(categories).find(k=>path==="/styles/"+k.toLowerCase());
+  const filtered = P.filter(
+    (x) =>
+      (!cat || cat === x.slot) &&
+      (!tone || x.palette.includes(tone)) &&
+      (!line ||
+        (line === "Everyday"
+          ? x.id >= 12 && x.id < 36
+          : line === "Form / Light"
+            ? x.id < 12
+            : line === "New forms"
+              ? x.id >= 36 && x.id < 57
+              : line==="Colour studies"?x.id>=57&&x.id<84:line==="Experimental"?x.id>=84&&x.id<93:x.id>=93)) &&
+      [x.name, x.fabric, x.slot]
+        .join(" ")
+        .toLowerCase()
+        .includes(search.trim().toLowerCase()),
+  ).sort((a,b)=>sort==="low"?a.price-b.price:sort==="high"?b.price-a.price:sort==="new"?b.id-a.id:0);
+  return (
+    <>
+      <header className={home ? "overlay" : ""}>
+        <a href="/">
+          <img src="/mark.svg" alt="Solen" />
+        </a>
+        <nav>{nav}</nav>
+        <div className="options">
+          <a aria-label="Search" href="/collection?search">
+            <Search />
+          </a>
+          <a aria-label="Wishlist" href="/wishlist">
+            <Heart />
+          </a>
+          <a href="/cart" aria-label="Bag">
+            <ShoppingBag /> ({bag.reduce((n, x) => n + x.q, 0)})
+          </a>
+          <button
+            className="mobile"
+            aria-label="Menu"
+            onClick={() => toggle(!menu)}
+          >
+            {menu ? <X /> : <Menu />}
+          </button>
+        </div>
+      </header>
+      {menu && <aside>{nav}</aside>}
+      <main>
+        {!path ? null : home ? (
+          <>
+            <section className="hero">
+              {!ready && (
+                <div className="loader">
+                  <img src="/mark.svg" alt="SOLEN" />
+                  <progress aria-label="Loading campaign" />
+                </div>
+              )}
+              <img
+                className="photo"
+                onLoad={() => loaded(true)}
+                onError={() => loaded(true)}
+                key={slide}
+                src={slide ? "/campaign.webp" : "/hero.webp"}
+                alt=""
+              />
+              <div className="heroText">
+                <div className="eyebrow">
+                  <i /> Multi-brand store　 —　 SOLEN Designs
+                </div>
+                <h1>
+                  <img src="/mark.svg" alt="SOLEN" />
+                </h1>
+                <div className="tag">Shaped by light.</div>
+                <div className="actions">
+                  <a href="/collection">
+                    Explore collection <ArrowUpRight />
+                  </a>
+                  <a href="/studio">
+                    Enter Studio <ArrowUpRight />
+                  </a>
+                </div>
+              </div>
+              <div className="base">
+                <a href="#edit">
+                  <ArrowDown /> Scroll to explore
+                </a>
+                <div className="options">
+                  0{slide + 1} <b /> 02{" "}
+                  <button
+                    aria-label="Previous"
+                    onClick={() => change(1 - slide)}
+                  >
+                    <ArrowLeft />
+                  </button>
+                  <button aria-label="Next" onClick={() => change(1 - slide)}>
+                    <ArrowRight />
+                  </button>
+                </div>
+              </div>
+            </section>
+            <section id="edit"><Styles/></section><section className="pad">
+              <div className="row">
+                <h2>Form / Light</h2>
+                <a href="/collection">All pieces ↗</a>
+              </div>
+              {grid([0, 1, 2])}
+              <div className="row">
+                <h2>Everyday</h2>
+                <a href="/collection?line=Everyday">Shop Everyday ↗</a>
+              </div>
+              {grid([12, 20, 17])}
+              <div className="split">
+                <a href="/studio">
+                  <img loading="lazy" src={photo(0)} alt="Orbit Tee on model" />
+                </a>
+                <div>
+                  <a href={brandPath(p.brand)}>{p.brand} ↗</a><h2>{p.name}</h2>
+                  <p>{p.detail}</p>
+                  <a href="/studio">Enter Studio ↗</a>
+                </div>
+              </div>
+              <h2>Material stories</h2>
+              <div className="stories">
+                {[0, 7, 6, 10].map((i) => (
+                  <a key={i} href={"/material-lab?id=" + i}>
+                    <img src={texture(P[i].fabric)} alt="" loading="lazy" />
+                    {P[i].fabric} ↗
+                  </a>
+                ))}
+              </div>
+            </section>
+            <GroupStory />
+            <Gallery />
+          </>
+        ) : path==="/brands" ? (
+          <section className="pad"><h1>Brands</h1>
+          <input aria-label="Find a brand" placeholder="Find a brand" value={brandSearch} onChange={e=>setBrandSearch(e.target.value)} style={{width:"100%",padding:"20px 0",borderBottom:"1px solid"}} />
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))",gap:24,marginTop:40}}>
+          {catalog.brands.filter(b=>b.toLowerCase().includes(brandSearch.toLowerCase())).map(b=><a key={b} href={brandPath(b)}>{b} ↗</a>)}</div></section>
+        ) : path.startsWith("/brands/") ? (
+          <section className="pad"><a href="/brands">← All brands</a>
+          <h1>{catalog.brands.find(b=>brandPath(b)===path) || "Unknown brand"}</h1>
+          {P.some(x=>brandPath(x.brand)===path)?grid(P.filter(x=>brandPath(x.brand)===path).map(x=>x.id)):<p>No stock listed yet. <a href="/collection">Browse the collection ↗</a></p>}</section>
+        ) : path==="/styles" ? <><Styles/><GroupStory/><Gallery/></> : section ? <><Styles current={section}/><Gallery style={section}/><section className="pad"><h2>Shop the pieces</h2>{grid(Array.from(new Set(categories[section].flatMap(n=>looks[n]))))}</section></> : path === "/collection" ? (
+          <section className="pad">
+            <h1>Collection</h1><Styles compact/>
+            <div className="options filters">
+              <input
+                autoFocus={location.search.includes("search")}
+                placeholder="Search pieces"
+                value={search}
+                onChange={(e) => query(e.target.value)}
+              />
+              {[
+                [
+                  line,
+                  range,
+                  ["Everyday", "Form / Light", "New forms", "Colour studies","Experimental","Corporate"],
+                  "All lines",
+                ],
+                [
+                  cat,
+                  filter,
+                  Array.from(new Set(P.map((x) => x.slot))),
+                  "Category",
+                ],
+                [tone, tint, Object.keys(colors), "Color"],
+              ].map(([val, fn, arr, label]) => (
+                <select
+                  key={String(label)}
+                  aria-label={String(label)}
+                  value={String(val)}
+                  onChange={(e) => (fn as typeof range)(e.target.value)}
+                >
+                  <option value="">{String(label)}</option>
+                  {(arr as string[]).map((s) => (
+                    <option key={s}>{s}</option>
+                  ))}
+                </select>
+              ))}
+              <select aria-label="Sort" value={sort} onChange={e=>order(e.target.value)}><option value="">Featured</option><option value="new">Newest</option><option value="low">Price · Low to high</option><option value="high">Price · High to low</option></select>
+              {filtered.length} pieces
+            </div>
+            {grid(filtered.map((x) => x.id))}
+          </section>
+        ) : product ? (
+          <section className="pad">
+<div className="crumbs"><a href="/collection">Collection</a> / {p.slot} / {p.name}</div>
+<div className="productLayout"><div className="galleryPane">
+<div className="imageRail">
+{(cover||p.id<36)&&<button aria-label="Primary photo" aria-pressed={!view} onClick={()=>mode(0)}>{cover?<img alt="" src={editorial(index)}/>:shot(p.id)}</button>}
+{["Front","Stride","Back"].map((name,i)=><button key={name} aria-label={name} aria-pressed={view===i+1||(!view&&p.id>=36&&!cover&&i===0)} onClick={()=>mode(i+1)}><img src={photo(index).replace('/looks/',i===0?'/looks/':i===1?'/looks/turn-':'/looks/back-')} alt=""/></button>)}
+</div>
+<div className="primary">{view?scene:cover?<img src={editorial(index)} alt={p.name}/>:shot(p.id)}</div></div>
+<div>{details}
+<details className="info"><summary>Size and fit　+</summary><p>{v.size==="OS"?"One size.":label(v.size,uk)+" · "+v.length+" length."} The Studio shows illustrative proportions. UK womenswear equivalents are provisional. Final garment measurements are pending.</p></details>
+<details className="info"><summary>Fabric and care　+</summary><p>{p.fabric} · {['Leather','Suede','Wool'].includes(p.fabric)?'Specialist care suggested.':'Cool wash and air dry suggested.'} Confirm care against the final label.</p><a href={"/material-lab"+args}>Inspect fabric ↗</a></details></div>
+</div>
+<h2>Complete the look</h2>
+{grid(Array.from(new Set([...looks[index],...(p.slot==="Bottom"?[0,20,11]:[12,4,10])])).filter(i=>i!==p.id).slice(0,3))}
+            {recent.length > 1 && (
+              <>
+                <h2>Recently viewed</h2>
+                {grid(recent.slice(1))}
+              </>
+            )}
+          </section>
+        ) : studio ? (
+          <>
+            <section className="fitting">
+              <Fitting
+                n={model}
+                items={look}
+                selected={v}
+                pick={set}
+                open={open}
+                uk={uk}
+                toggleUK={() => update({ uk: !uk })}
+              />
+              <div className="shopLook">
+                <div className="row">
+                  <small>Shop this look</small>
+                  <a href="#looks">All {looks.length} ↓</a>
+                </div>
+                <div className="pieces">
+                  {look.map((x) => (
+                    <button
+                      key={x.id}
+                      className={v.id === x.id ? "active" : ""}
+                      onClick={() => set(x)}
+                    >
+                      {P[x.id].name}
+                    </button>
+                  ))}
+                </div>
+                {details}
+                <a className="inspect" href={"/material-lab" + args}>
+                  <img src={texture(p.fabric)} alt="" />
+                  {p.fabric} · Inspect material ↗
+                </a>
+                <button className="cta" onClick={() => add(look)}>
+                  Add look　${total(look)}
+                </button>
+                <button
+                  onClick={() => {
+                    update({ saved: [look, ...saved].slice(0, 8) });
+                    msg("Look saved");
+                  }}
+                >
+                  Save look +
+                </button>
+                {saved.map((a, i) => (
+                  <button
+                    key={i}
+                    onClick={() => {
+                      const index = looks.findIndex(
+                        (ids) => ids.join() === a.map((y) => y.id).join(),
+                      );
+                      if (index >= 0) {
+                        update({ model: index, look: a });
+                        set(a[0]);
+                      }
+                    }}
+                  >
+                    　Restore {i + 1}
+                  </button>
+                ))}
+              </div>
+            </section>
+            <Gallery open={open} />
+          </>
+        ) : lab ? (
+          <section className="pad">
+            <h2>Material Lab</h2>
+            <div className="split">
+              <div>
+                <Lab selected={v} />
+                <div className="pieces">
+                  {[0, 7, 6, 10, 5, 36, 48].map((i) => (
+                    <button key={i} onClick={() => set(item(i))}>
+                      {P[i].fabric}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              {details}
+            </div>
+          </section>
+        ) : path === "/lookbook" ? (
+          <>
+            <GroupStory />
+            <Gallery />
+            {campaign}
+            <a href="/product/halo-jacket">
+              <img src="/hero.webp" alt="Shop Halo Jacket" />
+            </a>
+          </>
+        ) : path === "/about" ? (
+          <section className="pad">
+            <h1>Shaped by light.</h1>
+            <p>
+              SOLEN is a multi-brand fashion store. Explore independent labels, unbranded staples and our own SOLEN Designs. Our first collection follows the arc of a shadow across cloth. Collection
+              001 traces it through curved seams, asymmetric panels and brushed
+              metal. Everyday brings that same line to familiar cuts.
+            </p>
+            {campaign}
+          </section>
+        ) : path === "/wishlist" ? (
+          <section className="pad">
+            <h1>Wishlist</h1>
+            {grid(wish)}
+          </section>
+        ) : (
+          <section className="pad checkout">
+            <h1>
+              {done
+                ? "Demo complete"
+                : path === "/cart"
+                  ? "Shopping bag"
+                  : "Demo checkout"}
+            </h1>
+            {bag.map((x, i) => (
+              <div key={i} className="row">
+                <a href={"/product/" + P[x.id].slug}>
+                  {shot(x.id)}
+                  {P[x.id].name}
+                </a>
+                {x.color} / {label(x.size, uk)} {x.length}
+                <div className="options">
+                  {[-1, 0, 1].map((d) =>
+                    d ? (
+                      <button
+                        key={d}
+                        onClick={() =>
+                          update({
+                            bag: bag
+                              .map((b, j) =>
+                                j === i ? { ...b, q: b.q + d } : b,
+                              )
+                              .filter((b) => b.q),
+                          })
+                        }
+                      >
+                        {d < 0 ? "−" : "+"}
+                      </button>
+                    ) : (
+                      <span key={d}>{x.q}</span>
+                    ),
+                  )}
+                </div>
+                ${x.q * P[x.id].price}
+              </div>
+            ))}
+            {bag.length ? (
+              <>
+                <h2>Total　${total(bag)}</h2>
+                {path === "/cart" ? (
+                  <a className="cta" href="/checkout">
+                    Checkout ↗
+                  </a>
+                ) : (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      update({ bag: [] });
+                      finish(true);
+                    }}
+                  >
+                    <p>Use sample details. No payment or shipment.</p>
+                    <input required type="email" placeholder="Email" />
+                    <input required placeholder="Delivery address" />
+                    <button className="cta">Place demo order</button>
+                  </form>
+                )}
+              </>
+            ) : (
+              <a href="/collection">
+                {done ? "No payment taken. " : ""}Explore collection ↗
+              </a>
+            )}
+          </section>
+        )}
+      </main>
+      <footer>
+        <img src="/mark.svg" alt="Solen" />
+        {nav}
+        <details>
+          <summary>Customer care</summary>
+          <p>
+            Concept store · Demo checkout only. Sizing and materials are
+            illustrative.
+          </p>
+        </details>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            msg("Demo only · No email sent");
+          }}
+        >
+          <input required type="email" placeholder="Newsletter email" />
+          <button>Join ↗</button>
+        </form>
+      </footer>
+      {note && (
+        <a
+          className="toast"
+          href={note.startsWith("Added") ? "/cart" : undefined}
+        >
+          {note}
+        </a>
+      )}
+    </>
+  );
+}
+

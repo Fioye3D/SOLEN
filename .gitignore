@@ -1,0 +1,14 @@
+node_modules/
+.next/
+*.log
+*.tsbuildinfo
+tools/*.part
+.env*
+!.env.example
+
+.pnpm-store/
+tools/
+docs/*.jpg
+docs/*.png
+PROGRESS.md
+supabase/.temp/

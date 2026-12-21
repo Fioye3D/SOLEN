@@ -1,0 +1,11 @@
+create table public.brands (name text primary key, published boolean not null default false);
+create table public.products (id integer primary key, brand text not null references public.brands(name), name text not null, price numeric(10,2) not null check(price>=0), published boolean not null default false);
+alter table public.brands enable row level security;
+revoke all on public.brands from public,anon,authenticated;
+grant select on public.brands to anon,authenticated;
+create policy published_only on public.brands for select to anon,authenticated using (published);
+alter table public.products enable row level security;
+revoke all on public.products from public,anon,authenticated;
+grant select on public.products to anon,authenticated;
+create policy published_only on public.products for select to anon,authenticated using (published);
+create index products_brand_idx on public.products(brand);
