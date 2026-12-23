@@ -20,4 +20,11 @@ for (const file of fs.readdirSync("public/looks"))
     path: "public/looks/" + file,
     changes: ["Grid extraction", "WebP conversion"],
   });
+for (const folder of ["pieces","editorial"]) {
+  for (const file of fs.readdirSync("public/"+folder).sort()) {
+    if (!file.endsWith(".webp")) continue;
+    list.push({...list[0], name:file, path:"public/"+folder+"/"+file,
+      changes:["Generated from SOLEN catalogue references", "Sheet extraction", "WebP conversion"]});
+  }
+}
 fs.writeFileSync("public/manifest.json", JSON.stringify(list, null, 2));

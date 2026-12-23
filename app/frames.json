@@ -1,199 +1,199 @@
 {
   "0-Black.webp": [
-    "#d5d6da",
-    "#d6d7db"
+    "#e1dad8",
+    "#e2dcd9"
   ],
   "0-Bone.webp": [
-    "#d5d6da",
-    "#d6d7db"
+    "#e1dad8",
+    "#e2dcd9"
   ],
   "0-Umber.webp": [
-    "#d5d6da",
-    "#d6d7db"
+    "#e1dad8",
+    "#e2dcd9"
   ],
   "1-Black.webp": [
-    "#d3d5d9",
-    "#d4d5d9"
+    "#e2dcd9",
+    "#e2dcd9"
   ],
   "1-Bone.webp": [
-    "#d3d5d9",
-    "#d5d6da"
+    "#e3ddda",
+    "#e2dcd9"
   ],
   "1-Grey.webp": [
-    "#d3d5d9",
-    "#d4d5d9"
+    "#e3ddda",
+    "#e2dcd9"
   ],
   "10-Black.webp": [
-    "#d6d5da",
-    "#d6d6da"
+    "#d8d4d3",
+    "#dbd4d4"
   ],
   "10-Umber.webp": [
-    "#d6d5da",
-    "#d6d6da"
+    "#e3ddd8",
+    "#e3ddd8"
   ],
   "100-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#dedad7",
+    "#e1dad8"
   ],
   "100-Umber.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#dedad7",
+    "#dedad7"
   ],
   "101-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#dedad7",
+    "#dedad7"
   ],
   "101-Ice.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e7e3e0",
+    "#e7e3e0"
   ],
   "102-Black.webp": [
-    "#fdfdfd",
-    "#fefefe"
+    "#e7e3e0",
+    "#e7e4de"
   ],
   "102-Navy.webp": [
-    "#fdfdfd",
-    "#fefefe"
+    "#e7e3e0",
+    "#e7e4de"
   ],
   "103-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e9e3de",
+    "#e7e3e0"
   ],
   "104-Grey.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e7e4de",
+    "#e7e4de"
   ],
   "105-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e7e3e0",
+    "#e7e4de"
   ],
   "106-Mocha.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6e2df",
+    "#e5e1de"
   ],
   "107-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6e2df",
+    "#e6e2df"
   ],
   "108-Olive.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6e2df",
+    "#e6e2df"
   ],
   "109-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6e2df",
+    "#e7e3e0"
   ],
   "11-Black.webp": [
-    "#d6d5da",
-    "#d6d5da"
+    "#e3ddd8",
+    "#e4deda"
   ],
   "11-Bone.webp": [
-    "#d6d5da",
-    "#d6d5da"
+    "#e2dcd7",
+    "#e4deda"
   ],
   "110-Silver.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e7e3e0",
+    "#e9e5e1"
   ],
   "111-Mocha.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6e2df",
+    "#e7e3e0"
   ],
   "12-Black.webp": [
-    "#e0dad5",
-    "#e0dad5"
+    "#e4deda",
+    "#e6dfdb"
   ],
   "12-Blue.webp": [
-    "#e0dad5",
-    "#e0dad5"
+    "#e4deda",
+    "#e6dfdb"
   ],
   "13-Black.webp": [
-    "#e0dad5",
-    "#e0dad5"
+    "#e4deda",
+    "#e6dfdb"
   ],
   "13-Bone.webp": [
-    "#e0dad5",
+    "#e1dbd6",
     "#e0dad5"
   ],
   "14-Black.webp": [
     "#e0dad5",
-    "#e0dad5"
+    "#e1dbd6"
   ],
   "14-Olive.webp": [
-    "#e0dad5",
-    "#e0dad5"
+    "#e1dbd6",
+    "#e1dbd6"
   ],
   "15-Black.webp": [
-    "#e0dad5",
-    "#e0dad5"
+    "#e1dbd6",
+    "#e2dcd9"
   ],
   "15-Grey.webp": [
-    "#e0dad5",
-    "#e0dad5"
+    "#e1dbd6",
+    "#e1dbd6"
   ],
   "16-Black.webp": [
-    "#e0dad5",
-    "#e0dad5"
+    "#e2dcd7",
+    "#e1dbd6"
   ],
   "16-Blue.webp": [
-    "#e0dad5",
-    "#e0dad5"
+    "#e4deda",
+    "#e4deda"
   ],
   "17-Black.webp": [
-    "#e0dad5",
-    "#e0dad5"
+    "#e4deda",
+    "#e4deda"
   ],
   "17-Bone.webp": [
-    "#e0dad5",
-    "#e0dad5"
+    "#e4deda",
+    "#e4deda"
   ],
   "18-Black.webp": [
-    "#e0dad5",
-    "#e0dad5"
+    "#e4deda",
+    "#e6dfdb"
   ],
   "18-Bone.webp": [
-    "#e0dad5",
-    "#e0dad5"
+    "#e4deda",
+    "#e4deda"
   ],
   "19-Black.webp": [
-    "#e1dbd6",
-    "#e1dbd6"
+    "#e4deda",
+    "#e4deda"
   ],
   "19-Bone.webp": [
-    "#e1dbd6",
-    "#e1dbd6"
+    "#e4deda",
+    "#e6ddda"
   ],
   "2-Black.webp": [
-    "#d6d7db",
-    "#d6d7db"
+    "#dcd8d5",
+    "#dcd8d5"
   ],
   "2-Grey.webp": [
-    "#d6d7db",
-    "#d6d7db"
+    "#ddd9d6",
+    "#ddd9d6"
   ],
   "2-Olive.webp": [
-    "#d6d7db",
-    "#d6d7db"
+    "#ddd9d6",
+    "#ddd9d6"
   ],
   "20-Black.webp": [
-    "#e0dad5",
-    "#e0dad5"
+    "#e4deda",
+    "#e4deda"
   ],
   "20-Olive.webp": [
-    "#e0dad5",
-    "#e0dad5"
+    "#e4deda",
+    "#e4deda"
   ],
   "21-Black.webp": [
-    "#e0dad5",
-    "#e0dad5"
+    "#e4deda",
+    "#e4deda"
   ],
   "21-Grey.webp": [
-    "#e0dad5",
-    "#e0dad5"
+    "#e4deda",
+    "#e4deda"
   ],
   "22-Black.webp": [
-    "#e0dad5",
-    "#e0dad5"
+    "#e4deda",
+    "#e4deda"
   ],
   "22-Bone.webp": [
     "#e0dad5",
@@ -201,738 +201,738 @@
   ],
   "23-Black.webp": [
     "#e0dad5",
-    "#e0dad5"
+    "#e1dbd6"
   ],
   "23-Bone.webp": [
     "#e0dad5",
-    "#e0dad5"
+    "#e1dbd6"
   ],
   "24-Black.webp": [
-    "#dbd5d0",
-    "#dbd5d0"
+    "#e1dbd6",
+    "#e1dbd6"
   ],
   "24-Bone.webp": [
-    "#dbd5d0",
-    "#dbd5d0"
+    "#e1dbd6",
+    "#e1dbd6"
   ],
   "25-Black.webp": [
-    "#d9d2ce",
-    "#d9d2ce"
+    "#e1dbd6",
+    "#e1dbd6"
   ],
   "25-Olive.webp": [
-    "#dbd5d0",
-    "#dbd5d0"
+    "#e1d9d5",
+    "#e2dad4"
   ],
   "26-Black.webp": [
-    "#dbd5d0",
-    "#dbd5d0"
+    "#e1d9d3",
+    "#e2dad4"
   ],
   "26-Bone.webp": [
-    "#dbd5d0",
-    "#dbd5d0"
+    "#e1d9d3",
+    "#e2dad4"
   ],
   "27-Black.webp": [
-    "#dad4cd",
-    "#d9d3cb"
+    "#e2dad4",
+    "#e4dbd7"
   ],
   "27-Blue.webp": [
-    "#dad4cd",
-    "#dad4cd"
+    "#e2dad4",
+    "#e4dbd7"
   ],
   "28-Black.webp": [
-    "#dad4cf",
-    "#d5ceca"
+    "#e4dbd7",
+    "#e4dbd7"
   ],
   "28-Bone.webp": [
-    "#dcd6d1",
-    "#dbd5d0"
+    "#dfd8d6",
+    "#e0d9d7"
   ],
   "29-Black.webp": [
-    "#dad4cf",
-    "#dad4cf"
+    "#dfd8d6",
+    "#e0d9d7"
   ],
   "29-Bone.webp": [
-    "#dad4cf",
-    "#dad4cf"
+    "#dfd8d6",
+    "#e1dad8"
   ],
   "3-Black.webp": [
-    "#dad9de",
-    "#dad9de"
+    "#ddd9d6",
+    "#ddd9d6"
   ],
   "3-Olive.webp": [
-    "#d8d7db",
-    "#dad9de"
+    "#ddd9d6",
+    "#ddd9d6"
   ],
   "30-Black.webp": [
-    "#dad4cf",
-    "#d9d3ce"
+    "#e0d9d7",
+    "#e1dad8"
   ],
   "30-Grey.webp": [
-    "#dad4cf",
-    "#dad4cf"
+    "#e0d9d7",
+    "#e1dad8"
   ],
   "31-Black.webp": [
-    "#d9d3ce",
-    "#d9d3ce"
+    "#e0d9d7",
+    "#e1dad8"
   ],
   "31-Bone.webp": [
-    "#dad4cf",
-    "#dad4cf"
+    "#ded6cf",
+    "#ded6cf"
   ],
   "32-Black.webp": [
-    "#dcd6d1",
-    "#dbd5d0"
+    "#ded6cf",
+    "#ded6cf"
   ],
   "32-Bone.webp": [
-    "#dcd6d1",
-    "#dcd6d1"
+    "#ded6cf",
+    "#ded6cf"
   ],
   "33-Black.webp": [
-    "#dad4cf",
-    "#dad4cf"
+    "#ded6cf",
+    "#ded6cf"
   ],
   "33-Olive.webp": [
-    "#dad4cf",
-    "#dad4cf"
+    "#ded6cf",
+    "#ded6cf"
   ],
   "34-Black.webp": [
-    "#d9d3ce",
-    "#dad4cf"
+    "#ded6cf",
+    "#ded6cf"
   ],
   "34-Blue.webp": [
-    "#dbd5d0",
-    "#dbd5d0"
+    "#e0d9d7",
+    "#e0d9d7"
   ],
   "35-Black.webp": [
-    "#dbd5d0",
-    "#dbd5d0"
+    "#e0d9d7",
+    "#e1dad8"
   ],
   "35-Bone.webp": [
-    "#dbd5d0",
-    "#dbd5d0"
+    "#e0d9d7",
+    "#e1dad8"
   ],
   "36-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#dedad7",
+    "#e0dcd9"
   ],
   "36-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e1dad8",
+    "#e1dad8"
   ],
   "36-Olive.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e1dad8",
+    "#e2dcd9"
   ],
   "37-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e1dad8",
+    "#dfdbd8"
   ],
   "37-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e0dcd9",
+    "#e0dcd9"
   ],
   "38-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e2dcd9",
+    "#e0dcd9"
   ],
   "38-Blue.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e0dcd9",
+    "#e2deda"
   ],
   "38-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e0dcd9",
+    "#e2deda"
   ],
   "39-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e2dcd9",
+    "#e3dfdc"
   ],
   "39-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e5e1de",
+    "#e5e1de"
   ],
   "39-Olive.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e5e1de",
+    "#e6e2df"
   ],
   "4-Black.webp": [
-    "#d0d1d5",
-    "#d7d9dd"
+    "#ddd9d6",
+    "#ddd9d6"
   ],
   "4-Olive.webp": [
-    "#d7d8dc",
-    "#d7d9dd"
+    "#d6d0cc",
+    "#dad3d1"
   ],
   "40-Black.webp": [
-    "#fdfdfd",
-    "#fdfdfd"
+    "#e5e1de",
+    "#e5e1de"
   ],
   "40-Bone.webp": [
-    "#fdfdfd",
-    "#fdfdfd"
+    "#e6e2df",
+    "#e6e2df"
   ],
   "40-Umber.webp": [
-    "#fdfdfd",
-    "#fdfdfd"
+    "#e6e2df",
+    "#e6e2df"
   ],
   "41-Black.webp": [
-    "#ffffff",
-    "#ffffff"
+    "#e6e2df",
+    "#e6e2df"
   ],
   "41-Bone.webp": [
-    "#ffffff",
-    "#ffffff"
+    "#e9e5e1",
+    "#e9e5e1"
   ],
   "41-Grey.webp": [
-    "#ffffff",
-    "#ffffff"
+    "#e9e5e1",
+    "#eae6e3"
   ],
   "42-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e9e5e1",
+    "#eae6e3"
   ],
   "42-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e9e5e1",
+    "#eae6e3"
   ],
   "42-Grey.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#eae6e3",
+    "#eae6e3"
   ],
   "43-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#eae6e3",
+    "#eae6e3"
   ],
   "43-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e3dfdc",
+    "#e5e1de"
   ],
   "43-Olive.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e3dfdc",
+    "#e4e0dd"
   ],
   "44-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e4e0dd",
+    "#e5e1de"
   ],
   "44-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e5e1de",
+    "#e6e2df"
   ],
   "45-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e5e1de",
+    "#e6e2df"
   ],
   "45-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e5e1de",
+    "#e6e2df"
   ],
   "45-Olive.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e5e1dc",
+    "#e5e1de"
   ],
   "46-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e4e0db",
+    "#e5e1de"
   ],
   "46-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e5e1de",
+    "#e5e1de"
   ],
   "47-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e5e1de",
+    "#e5e1de"
   ],
   "47-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e5e1de",
+    "#e5e1de"
   ],
   "47-Olive.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e5e1de",
+    "#e5e1de"
   ],
   "48-Black.webp": [
-    "#fefefe",
-    "#fcfcfc"
+    "#e7e1dc",
+    "#e7e1dc"
   ],
   "48-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e7e1dc",
+    "#e7e1dc"
   ],
   "48-Umber.webp": [
-    "#fefefe",
-    "#fdfcfc"
+    "#e7e1dc",
+    "#e7e1dc"
   ],
   "49-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e7e1dc",
+    "#e8e2dd"
   ],
   "49-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e7e1dc",
+    "#e7e1dc"
   ],
   "49-Olive.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e7e1dc",
+    "#e7e1dc"
   ],
   "5-Bone.webp": [
-    "#d8dadc",
-    "#d9dbdc"
+    "#d6d0ce",
+    "#dad3d1"
   ],
   "5-Umber.webp": [
-    "#d5d5d7",
-    "#d9dbdd"
+    "#d9d3ce",
+    "#dbd5d2"
   ],
   "50-Black.webp": [
-    "#fefefe",
-    "#ffffff"
+    "#e4e0db",
+    "#e4e0db"
   ],
   "50-Bone.webp": [
-    "#fefefe",
-    "#fefeff"
+    "#e4e0db",
+    "#e4e0db"
   ],
   "50-Grey.webp": [
-    "#fefefe",
-    "#ffffff"
+    "#e4e0db",
+    "#e4e0db"
   ],
   "51-Black.webp": [
-    "#fefefe",
-    "#ffffff"
+    "#e4e0db",
+    "#e4e0db"
   ],
   "51-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e4e0db",
+    "#e4e0db"
   ],
   "51-Grey.webp": [
-    "#fefefe",
-    "#ffffff"
+    "#e4e0db",
+    "#e4e0db"
   ],
   "52-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e4deda",
+    "#e4deda"
   ],
   "52-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e4deda",
+    "#e4deda"
   ],
   "53-Black.webp": [
-    "#fefefe",
-    "#f2f2f2"
+    "#e4deda",
+    "#e4deda"
   ],
   "53-Bone.webp": [
-    "#fefefe",
-    "#fcfcfb"
+    "#e4deda",
+    "#e4deda"
   ],
   "53-Umber.webp": [
-    "#fefefe",
-    "#f5f4f4"
+    "#e4deda",
+    "#e4deda"
   ],
   "54-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e4deda",
+    "#e4deda"
   ],
   "54-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e8e2dd",
+    "#e8e2dd"
   ],
   "55-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e8e2dd",
+    "#e9e3de"
   ],
   "55-Blue.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e8e2dd",
+    "#e9e3de"
   ],
   "55-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e8e2dd",
+    "#e8e2dd"
   ],
   "56-Black.webp": [
-    "#ffffff",
-    "#ffffff"
+    "#e8e2dd",
+    "#e8e2dd"
   ],
   "56-Bone.webp": [
-    "#ffffff",
-    "#ffffff"
+    "#e9e3de",
+    "#e8e2dd"
   ],
   "56-Olive.webp": [
-    "#ffffff",
-    "#ffffff"
+    "#e7e0de",
+    "#e6dfdd"
   ],
   "57-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6dfdd",
+    "#e6dfdd"
   ],
   "57-Cherry.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6dfdb",
+    "#e6dfdd"
   ],
   "58-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e7e0de",
+    "#e8e1df"
   ],
   "58-Ice.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6dfdd",
+    "#e7e0de"
   ],
   "59-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6dfdd",
+    "#e7e0de"
   ],
   "59-Mocha.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e7e1dc",
+    "#e6dfdb"
   ],
   "6-Black.webp": [
-    "#d7d6db",
-    "#d9d8dd"
+    "#dbd5d2",
+    "#dcd6d3"
   ],
   "6-Grey.webp": [
-    "#d3d2d7",
-    "#d7d6db"
+    "#dad4cf",
+    "#dcd6d3"
   ],
   "60-Bone.webp": [
-    "#ffffff",
-    "#ffffff"
+    "#e6dfdb",
+    "#e6dfdb"
   ],
   "60-Butter.webp": [
-    "#ffffff",
-    "#ffffff"
+    "#e6dfdb",
+    "#e6dfdb"
   ],
   "61-Pink.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6dfdb",
+    "#e6dfdb"
   ],
   "61-Plum.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6dfdb",
+    "#e6dfdb"
   ],
   "62-Black.webp": [
-    "#fefefe",
-    "#fdfdfd"
+    "#e6dfdb",
+    "#e4deda"
   ],
   "62-Wine.webp": [
-    "#fefefe",
-    "#fdfdfd"
+    "#e2dcd5",
+    "#e2dcd7"
   ],
   "63-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e2dcd5",
+    "#e2dcd5"
   ],
   "63-Grey.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e2dcd7",
+    "#e2dcd7"
   ],
   "64-Jade.webp": [
-    "#fefefe",
-    "#ffffff"
+    "#e3ddd8",
+    "#e2dcd7"
   ],
   "64-Olive.webp": [
-    "#fefefe",
-    "#ffffff"
+    "#e2dcd7",
+    "#e2dcd7"
   ],
   "65-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e3ddd8",
+    "#e2dcd7"
   ],
   "65-Lime.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#ebe7e4",
+    "#ebe7e4"
   ],
   "66-Grey.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#ebe7e4",
+    "#ebe7e4"
   ],
   "66-Plum.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#ebe7e4",
+    "#ebe7e4"
   ],
   "67-Grey.webp": [
-    "#fdfdfd",
-    "#fdfdfd"
+    "#ebe7e4",
+    "#ebe7e4"
   ],
   "67-Orange.webp": [
-    "#fdfdfd",
-    "#fdfdfd"
+    "#ebe7e4",
+    "#ebe7e4"
   ],
   "68-Mocha.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#ebe7e4",
+    "#ebe7e4"
   ],
   "68-Olive.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e3ddd8",
+    "#e3ddd8"
   ],
   "69-Blue.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e3ddd8",
+    "#e3ddd8"
   ],
   "69-Wine.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e4deda",
+    "#e3ddd8"
   ],
   "7-Black.webp": [
-    "#cecdd2",
-    "#d3d2d7"
+    "#dad4cf",
+    "#ddd7d5"
   ],
   "7-Blue.webp": [
-    "#d5d4d9",
-    "#d7d7db"
+    "#d5d0d0",
+    "#dad3d3"
   ],
   "70-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e3ddd8",
+    "#e4dedc"
   ],
   "70-Navy.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e3ddd8",
+    "#e3ddd8"
   ],
   "71-Bone.webp": [
-    "#ffffff",
-    "#ffffff"
+    "#e3ddd8",
+    "#e3ddd8"
   ],
   "71-Navy.webp": [
-    "#ffffff",
-    "#ffffff"
+    "#e2dcd7",
+    "#e3ddd8"
   ],
   "72-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e2dcd7",
+    "#e3ddd8"
   ],
   "72-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e1dbd6",
+    "#e3ddd8"
   ],
   "73-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e3ddd8",
+    "#e3ddd8"
   ],
   "73-Wine.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e2dcd7",
+    "#e3ddd8"
   ],
   "74-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e3ddd8",
+    "#e3ddd8"
   ],
   "74-Grey.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e4dfd7",
+    "#e6dfdb"
   ],
   "75-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6e0d9",
+    "#e6e0d9"
   ],
   "75-Grey.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6e0d9",
+    "#e6e0d9"
   ],
   "76-Grey.webp": [
-    "#fdfdfd",
-    "#fdfdfd"
+    "#e6e0d9",
+    "#e6e0d9"
   ],
   "76-Olive.webp": [
-    "#fdfdfd",
-    "#fdfdfd"
+    "#e6e0d9",
+    "#e6e0d9"
   ],
   "77-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6e0d9",
+    "#e6e0d9"
   ],
   "77-Mocha.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e7e1dc",
+    "#e7e1dc"
   ],
   "78-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6e3dd",
+    "#e8e2dd"
   ],
   "78-Mocha.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e7e1dc",
+    "#e6e3dd"
   ],
   "79-Black.webp": [
-    "#fefefe",
-    "#fdfdfd"
+    "#e7e1dc",
+    "#e7e1dc"
   ],
   "79-Cobalt.webp": [
-    "#fefefe",
-    "#fdfdfe"
+    "#e8e2dd",
+    "#e5e1dc"
   ],
   "8-Bone.webp": [
-    "#d6d5dc",
-    "#d7d6dc"
+    "#d6d2d1",
+    "#dbd4d4"
   ],
   "8-Grey.webp": [
-    "#cfced5",
-    "#d5d4da"
+    "#d9d2d2",
+    "#dbd4d4"
   ],
   "80-Black.webp": [
-    "#ffffff",
-    "#ffffff"
+    "#e6e3dd",
+    "#e5e1dc"
   ],
   "80-Navy.webp": [
-    "#ffffff",
-    "#ffffff"
+    "#e4dedc",
+    "#e7e1dc"
   ],
   "81-Grey.webp": [
-    "#ffffff",
-    "#ffffff"
+    "#e6dfdb",
+    "#e7e1dc"
   ],
   "81-Ice.webp": [
-    "#ffffff",
-    "#ffffff"
+    "#e6dfdb",
+    "#e7e1dc"
   ],
   "82-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e7e1dc",
+    "#e7e1dc"
   ],
   "82-Pink.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e7e1dc",
+    "#e7e1dc"
   ],
   "83-Grey.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e7e1dc",
+    "#e7e1dc"
   ],
   "83-Mocha.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e2dcd7",
+    "#e3ddd8"
   ],
   "84-Black.webp": [
-    "#ffffff",
-    "#ffffff"
+    "#e2dcd7",
+    "#e3ddd8"
   ],
   "84-Bone.webp": [
-    "#ffffff",
-    "#ffffff"
+    "#e3ddd8",
+    "#e3ddd8"
   ],
   "85-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e3ddd8",
+    "#e3ddd8"
   ],
   "85-Grey.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e3ddd8",
+    "#e3ddd8"
   ],
   "86-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e3ddd8",
+    "#e3ddd8"
   ],
   "86-Cobalt.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6dfdd",
+    "#e6dfdd"
   ],
   "87-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6dfdd",
+    "#e5e1de"
   ],
   "87-Plum.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6dfdd",
+    "#e7e0de"
   ],
   "88-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e5e1de",
+    "#e5e1de"
   ],
   "88-Orange.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e7e0de",
+    "#e5e1de"
   ],
   "89-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e7e0de",
+    "#e6e2df"
   ],
   "89-Olive.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e2dcd7",
+    "#e4deda"
   ],
   "9-Black.webp": [
-    "#d7d9dd",
-    "#d7d9dd"
+    "#d8d4d3",
+    "#dbd6d5"
   ],
   "9-Olive.webp": [
-    "#d7d9dd",
-    "#d7d9dd"
+    "#dbd4d4",
+    "#d9d5d4"
   ],
   "90-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e4deda",
+    "#e6dfdb"
   ],
   "90-Blue.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e3ddd8",
+    "#e6dfdb"
   ],
   "91-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e4deda",
+    "#e4deda"
   ],
   "91-Lime.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6dfdb",
+    "#e4deda"
   ],
   "92-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e6dfdb",
+    "#e6dfdb"
   ],
   "92-Wine.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e0d9d7",
+    "#e2dcd9"
   ],
   "93-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e1dad8",
+    "#e2dcd9"
   ],
   "93-Grey.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e1dad8",
+    "#e2dcd9"
   ],
   "94-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e2dcd9",
+    "#e2deda"
   ],
   "94-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e2dcd9",
+    "#e2deda"
   ],
   "95-Grey.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e2dcd9",
+    "#e3dfdc"
   ],
   "95-Navy.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e3dfdc",
+    "#e3dfdc"
   ],
   "96-Grey.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e3dfdc",
+    "#e4e0dd"
   ],
   "96-Mocha.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e3dfdc",
+    "#e3dfdc"
   ],
   "97-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e3dfdc",
+    "#e3dfdc"
   ],
   "97-Grey.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e4e0dd",
+    "#e4e0dd"
   ],
   "98-Black.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#e4e0dd",
+    "#e4e0dd"
   ],
   "98-Grey.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#ddd9d6",
+    "#dedad7"
   ],
   "99-Bone.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#ddd9d6",
+    "#dfdbd8"
   ],
   "99-Ice.webp": [
-    "#fefefe",
-    "#fefefe"
+    "#ddd9d6",
+    "#dedad7"
   ]
 }

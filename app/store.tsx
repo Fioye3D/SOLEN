@@ -24,6 +24,7 @@ import {
   findLook,
   looks,
   photo,
+  campaignShot,
   outfit,
   texture,
 } from "./looks";
@@ -249,7 +250,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
           <article key={i}>
             <a href={"/product/" + P[i].slug}>
               <div className="cardPhoto">{shot(i)}
-                {i<103 && looks[findLook(i)]?.includes(i) && <img loading="lazy" className="onBody" alt="" src={photo(findLook(i))}/>}
+                {i<103 && looks[findLook(i)]?.includes(i) && <img loading="lazy" className="onBody" alt="" src={campaignShot(findLook(i))}/>}
               </div>
               <div className="row">
                 <span><small>{P[i].brand}</small><br/>{P[i].name}</span>
@@ -284,6 +285,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
     "&length=" +
     (v.length || "Regular");
   function select(x: Item) {
+    if (product && view === 4 && x.color !== v.color) mode(0);
     if (studio && !look.some((y) => y.id === x.id)) open(findLook(x.id), x);
     else if ((studio || lab) && look.some((y) => y.id === x.id)) {
       update({ look: look.map((y) => (y.id === x.id ? x : y)) });
@@ -622,9 +624,10 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
 <div className="productLayout"><div className="galleryPane">
 <div className="imageRail">
 <button aria-label="Item only" aria-pressed={!view} onClick={()=>mode(0)}>{shot(p.id,v.color)}Item only</button>
+{p.id<103 && looks[index].includes(p.id) && <button aria-label="Editorial" aria-pressed={view===4} onClick={()=>mode(4)}><img src={campaignShot(index)} alt=""/>Editorial</button>}
 {p.id<103 && ["Front","Stride","Back"].map((name,i)=><button key={name} aria-label={name} aria-pressed={view===i+1} onClick={()=>mode(i+1)}><img src={photo(index).replace('/looks/',i===0?'/looks/':i===1?'/looks/turn-':'/looks/back-')} alt=""/></button>)}
 </div>
-<div className="primary">{view?scene:<button className="zoomButton" aria-label="Enlarge product photo" onClick={()=>zoom.current?.showModal()}>
+<div className="primary">{view===4?<img className="campaignPortrait" src={campaignShot(index)} alt={"Editorial styling for "+p.name}/>:view?scene:<button className="zoomButton" aria-label="Enlarge product photo" onClick={()=>zoom.current?.showModal()}>
   {shot(p.id,v.color)}<ZoomIn/></button>}</div></div>
 <dialog className="zoomPhoto" aria-label={p.name} ref={zoom}>
   <button aria-label="Close enlarged photo" onClick={()=>zoom.current?.close()}><X/></button>

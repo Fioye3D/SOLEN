@@ -45,6 +45,9 @@ try {
     await page.locator(".zoomButton").click();
     await page.waitForSelector(".zoomPhoto[open]");
     await page.keyboard.press("Escape");
+    await page.getByLabel("Editorial",{exact:true}).click();
+    await page.locator(".campaignPortrait").evaluate(img=>img.decode());
+    await page.getByLabel("Item only",{exact:true}).click();
     await visit("/studio?look=72",".measurements");
     await capture("fit");
     await page.locator(".measurements summary").click();

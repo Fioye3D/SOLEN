@@ -87,6 +87,9 @@ export function findLook(id: number) {
 export function outfit(n: number, selected?: Item) {
   return looks[n].map((id) => (selected?.id === id ? selected : item(id)));
 }
+export function campaignShot(n: number) {
+  return photo(n).replace("/looks/", "/editorial/");
+}
 export function photo(n: number) {
   return "/looks/" + String(n + 1).padStart(2, "0") + ".webp";
 }
@@ -206,7 +209,7 @@ export function Gallery({open,style}:{open?:(i:number)=>void;style?:string}) {
           >
             <img
               loading="lazy"
-              src={photo(n).replace("/looks/","/hd/")}
+              src={campaignShot(n)}
               alt={looks[n].map((id) => P[id].name).join(" with ")}
             />
             <div className="row">
@@ -237,6 +240,6 @@ const sections=[
 ] as const
 export function Styles({current,compact}:{current?:string;compact?:boolean}){
 const active=sections.find(x=>x[0]===current)
-if(compact||current)return <section className={current?'pad styleTitle':'styleTitle'}>{active&&<><div className="sectionLead"><a href={"/studio?look="+active[1]}><img src={editorial(active[1])} alt={active[0]}/></a><div><small>Collection 001　 /　 Style edit</small><h1>{active[0]}</h1><p>{active[2]}</p><a className="active" href={"/studio?look="+active[1]}>Try the look ↗</a></div></div></>}<div className="pieces">{sections.map(([name])=><a key={name} className={name===current?'active':''} href={'/styles/'+name.toLowerCase()}>{name}</a>)}</div></section>
-return <section className="pad"><div className="row"><h2>Shop by style</h2><a href="/collection">All pieces ↗</a></div><div className="styles">{sections.map(([name,n])=><a key={name} href={'/styles/'+name.toLowerCase()}><img loading="lazy" src={editorial(n)} alt={name+" editorial"}/><div className="row">{name}<span>↗</span></div></a>)}</div></section>
+if(compact||current)return <section className={current?'pad styleTitle':'styleTitle'}>{active&&<><div className="sectionLead"><a href={"/studio?look="+active[1]}><img src={campaignShot(active[1])} alt={active[0]}/></a><div><small>Collection 001　 /　 Style edit</small><h1>{active[0]}</h1><p>{active[2]}</p><a className="active" href={"/studio?look="+active[1]}>Try the look ↗</a></div></div></>}<div className="pieces">{sections.map(([name])=><a key={name} className={name===current?'active':''} href={'/styles/'+name.toLowerCase()}>{name}</a>)}</div></section>
+return <section className="pad"><div className="row"><h2>Shop by style</h2><a href="/collection">All pieces ↗</a></div><div className="styles">{sections.map(([name,n])=><a key={name} href={'/styles/'+name.toLowerCase()}><img loading="lazy" src={campaignShot(n)} alt={name+" editorial"}/><div className="row">{name}<span>↗</span></div></a>)}</div></section>
 }
