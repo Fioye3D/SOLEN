@@ -29,7 +29,7 @@ import {
   texture,
 } from "./looks";
 import { Directory, BrandPage } from "./brand-directory";
-import { Fitting, Lab } from "./fitting";
+import { Fitting, Lab, fitPhoto } from "./fitting";
 import { label } from "./data";
 const initial = {
   bag: [] as Item[],
@@ -285,7 +285,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
     "&length=" +
     (v.length || "Regular");
   function select(x: Item) {
-    if (product && view === 4 && x.color !== v.color) mode(0);
+    if (product && x.color !== v.color && view) mode(view===4?0:1);
     if (studio && !look.some((y) => y.id === x.id)) open(findLook(x.id), x);
     else if ((studio || lab) && look.some((y) => y.id === x.id)) {
       update({ look: look.map((y) => (y.id === x.id ? x : y)) });
@@ -314,7 +314,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
         {p.palette.map((c) => (
           <button
             key={c}
-            aria-label={c}
+            aria-label={c} aria-pressed={c===chosenColor}
             className={"swatch " + (c === chosenColor ? "chosen" : "")}
             style={{ background: colors[c] }}
             onClick={() => {
@@ -397,6 +397,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
     </div>
   );
   const index=findLook(v.id)
+  const wornPhoto = fitPhoto(index,outfit(index,v));
   const scene = (
     <Fitting
       compact galleryPose={view===2?"Stride":view===3?"Back":"Front"}
@@ -625,7 +626,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
 <div className="imageRail">
 <button aria-label="Item only" aria-pressed={!view} onClick={()=>mode(0)}>{shot(p.id,v.color)}Item only</button>
 {p.id<103 && looks[index].includes(p.id) && <button aria-label="Editorial" aria-pressed={view===4} onClick={()=>mode(4)}><img src={campaignShot(index)} alt=""/>Editorial</button>}
-{p.id<103 && ["Front","Stride","Back"].map((name,i)=><button key={name} aria-label={name} aria-pressed={view===i+1} onClick={()=>mode(i+1)}><img src={photo(index).replace('/looks/',i===0?'/looks/':i===1?'/looks/turn-':'/looks/back-')} alt=""/></button>)}
+{p.id<103 && (wornPhoto?["Front"]:["Front","Stride","Back"]).map((name,i)=><button key={name} aria-label={name} aria-pressed={view===i+1} onClick={()=>mode(i+1)}><img src={wornPhoto||photo(index).replace('/looks/',i===0?'/looks/':i===1?'/looks/turn-':'/looks/back-')} alt=""/></button>)}
 </div>
 <div className="primary">{view===4?<img className="campaignPortrait" src={campaignShot(index)} alt={"Editorial styling for "+p.name}/>:view?scene:<button className="zoomButton" aria-label="Enlarge product photo" onClick={()=>zoom.current?.showModal()}>
   {shot(p.id,v.color)}<ZoomIn/></button>}</div></div>

@@ -20,7 +20,7 @@ for (const file of fs.readdirSync("public/looks"))
     path: "public/looks/" + file,
     changes: ["Grid extraction", "WebP conversion"],
   });
-for (const folder of ["pieces","editorial"]) {
+for (const folder of ["pieces","editorial","fits"]) {
   for (const file of fs.readdirSync("public/"+folder).sort()) {
     if (!file.endsWith(".webp")) continue;
     list.push({...list[0], name:file, path:"public/"+folder+"/"+file,

@@ -9,34 +9,32 @@ async function image(src:string) {
   return img;
 }
 
-// Prepare the entire pose before swapping frames. No client-side dye filter.
-async function composePose(src:string, items:Item[]) {
-  const base=src.replace("/looks/","/variants/").replace(".webp","");
-  const [photo,mask]=await Promise.all([image(src.replace("/looks/","/hd/")),image(base+".png")]);
+// The label map is used only for picking. Every displayed pixel comes from one photo.
+async function composePose(src:string, variant:string) {
+  const [photo,mask]=await Promise.all([
+    image(variant || src.replace("/looks/","/hd/")),
+    image(src.replace("/looks/","/variants/").replace(".webp",".png"))
+  ]);
   const w=photo.naturalWidth,h=photo.naturalHeight;
   const frame=document.createElement("canvas");
   frame.width=w;
   frame.height=h;
   const g=frame.getContext("2d",{willReadFrequently:true})!;
-  g.imageSmoothingEnabled=false; g.drawImage(mask,0,0,w,h); g.imageSmoothingEnabled=true;
+  g.imageSmoothingEnabled=false;
+  g.drawImage(mask,0,0,w,h);
   const labels=g.getImageData(0,0,w,h).data;
   const owners=new Uint8Array(w*h);
-  const counts=items.map(()=>0);
-  for(let i=0;i<owners.length;i++){
-    const owner=labels[i*4]/64;
-    owners[i]=owner;
-    if(owner) counts[owner-1]++;
-  }
-  const layers=await Promise.all(items.map(async(x,i)=>{
-    const palette=P[x.id].palette;
-    if(!counts[i] || x.color===palette[0])return null;
-    if(!palette.includes(x.color))return null;
-    try { return await image(base+"-"+i+"-"+x.color+".webp"); }
-    catch { counts[i]=0; return null; }
-  }));
+  for(let i=0;i<owners.length;i++) owners[i]=labels[i*4]/64;
   g.drawImage(photo,0,0);
-  for(const layer of layers) if(layer) g.drawImage(layer,0,0,w,h);
-  return {frame,w,h,owners,counts};
+  return {frame,w,h,owners};
+}
+
+export function fitPhoto(n:number, items:Item[]){
+  const parts=[22,23,83,84].includes(n)
+    ? [items[0],{...items[0],color:items[0].bottomColor||P[items[0].id].palette[0]}]
+    : items;
+  if(parts.every(x=>x.color===P[x.id].palette[0])) return "";
+  return "/fits/"+String(n+1).padStart(2,"0")+"-"+parts.map(x=>x.color).join("-")+".webp";
 }
 
 type Props = {
@@ -63,14 +61,15 @@ export function Fitting({
   const [pose,setPose]=useState("Front")
   const [files,available]=useState<string[]>([])
   const [failed,fail]=useState("")
-  const options=["Front","Stride","Back"]
+  const variant=fitPhoto(n,items);
+  const options=variant?["Front"]:["Front","Stride","Back"]
   const source=(p:string)=>photo(n).replace("/looks/","/looks/"+(p==="Front"?"":p==="Back"?"back-":"turn-"))
   const exists=(p:string)=>p==="Front"||files.includes(source(p).slice(7))
-  const current=galleryPose|| (exists(pose)&&failed!==source(pose)?pose:"Front")
+  const current=variant?"Front":galleryPose|| (exists(pose)&&failed!==source(pose)?pose:"Front")
   const src=source(current)
   useEffect(()=>{fetch('/poses.json',{cache:'no-cache'}).then(r=>r.json()).then(available).catch(()=>{})},[])
   const hit = useRef<Awaited<ReturnType<typeof composePose>> | null>(null);
-  const [missing, setMissing] = useState<number[]>([]);
+  const [unavailable, setUnavailable] = useState(false);
   const [height, H] = useState(174),
     [body, B] = useState("M"),
     [compare, C] = useState(""),
@@ -83,22 +82,19 @@ export function Fitting({
   }, [compact]);
   useEffect(() => {
     let active = true;
-    const first = items[0];
-    const layers = split ? [first, {
-      ...first, color:first.bottomColor || P[first.id].palette[0]
-    }] : items;
-    composePose(src,layers).then(result=>{
+    R(false);
+    setUnavailable(false);
+    composePose(src,variant).then(result=>{
         if (!active || !canvas.current) return;
         const target=canvas.current;
         target.width=result.w;
         target.height=result.h;
         target.getContext("2d")!.drawImage(result.frame,0,0,target.width,target.height);
         hit.current = result;
-        setMissing(items.filter((_,i)=>!result.counts[i]).map(x=>x.id));
         R(true);
-      }).catch(()=>{ if(active) fail(src); });
+      }).catch(()=>{ if(active){fail(src);setUnavailable(true);} });
     return () => { active=false; };
-  }, [items, src, split]);
+  }, [src, variant]);
   const size = selected.size,
     delta = sizes.indexOf(size) - sizes.indexOf(body);
   const file = (summary = false) => {
@@ -157,7 +153,11 @@ export function Fitting({
           else if (items[owner-1]) pick(items[owner-1]);
         }}
       />
-      {compare && (
+      {unavailable && <div role="status" className="photoError">
+        <img className="piecePhoto" src={"/pieces/"+selected.id+"-"+selected.color+".webp"} alt={selected.name+" in "+selected.color}/>
+        Item only · This outfit photo is unavailable.
+      </div>}
+      {compare && ready && (
         <img className="pinned" alt="Pinned comparison" src={compare} />
       )}
 
@@ -246,7 +246,6 @@ export function Fitting({
           UK sizes are approximate.
         </p>
         </details>
-        {missing.includes(selected.id) && <p role="status">This piece has no separate color preview in this view. Try another pose.</p>}
         <button className="row" disabled={!ready} onClick={() => C(compare ? "" : file())}>
           {compare ? "Clear comparison" : "Pin left half"} +
         </button>
@@ -264,7 +263,7 @@ export function Fitting({
         </button>
       </div>
       <div className="modelPhoto">{display}
-<div className="posebar" aria-label="Model pose">{options.filter(exists).map(p=><button key={p} disabled={!ready} aria-pressed={current===p} onClick={()=>{if(current!==p){C("");R(false);setPose(p);sessionStorage.setItem("solen-pose",p)}}}><img alt="" src={source(p)} />{p}</button>)}</div></div>
+<div className="posebar" aria-label="Model pose">{options.filter(exists).map(p=><button key={p} disabled={!ready} aria-pressed={current===p} onClick={()=>{if(current!==p){C("");R(false);setPose(p);sessionStorage.setItem("solen-pose",p)}}}><img alt="" src={variant||source(p)} />{p}</button>)}{variant && <small>Other poses available in original colours</small>}</div></div>
     </>
   );
 }

@@ -21,7 +21,9 @@ With the local server running on port 3010 and Microsoft Edge installed, run `no
 | [![Studio with a model and fit controls](docs/preview/studio.jpg)](docs/preview/studio.jpg) | [![Fabric viewer with lighting and zoom controls](docs/preview/fabric.jpg)](docs/preview/fabric.jpg) |
 | Select pieces directly, compare colors and save height, size and length. Pin a comparison and save the preview. | Explore SOLEN Designs. Zoom into a textile and rotate the light to see its weave and surface detail. |
 
-[Compare the black shirt on Look 73](docs/preview/shirt.jpg). Each alternate color uses a separate transparent garment file for the selected view. The fitting room keeps the original pose and the Material Lab only shows SOLEN Designs.
+Studio loads one complete generated photograph for each alternate outfit colour combination. Original colours support front, stride and back views. Choosing an alternate colour switches to a front view. Reset all colours to return to the other poses. Garment masks are used only to select pieces. Generated images may vary in lighting, detail and fit. The Material Lab only shows SOLEN Designs.
+
+Run `node scripts/check-fits.mjs` to verify the 420 alternate front views against the product palettes and outfit definitions.
 
 The sample catalog includes **103 pieces**, **90 looks** and **270 pose images** across Corporate, Casual, Streetwear, Sport and Experimental. The searchable directory has 182 entries including SOLEN Designs and Unbranded.
 
