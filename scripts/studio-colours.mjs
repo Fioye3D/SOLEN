@@ -21,7 +21,7 @@ try {
         const canvas=document.querySelector(".modelPhoto canvas");
         if(!canvas || canvas.style.opacity!=="1")return false;
         const image=new Image();
-        image.src=path;
+        image.src="/api/portrait?src="+path;
         await image.decode();
         if(canvas.width!==image.naturalWidth)return false;
         const expected=document.createElement("canvas");
@@ -37,6 +37,14 @@ try {
     await page.locator(".pieces button").nth(1).click();
     await color("Olive");
     await checkPhoto("/fits/01-Black-Olive.webp");
+    const url=await page.getByText("View 4K ↗").getAttribute("href");
+    assert.ok(url.endsWith("/fits/01-Black-Olive.webp"));
+    assert.equal(await page.evaluate(async url=>{
+      const img=new Image();
+      img.src=url;
+      await img.decode();
+      return img.naturalHeight;
+    },url),3840);
     assert.equal(await page.locator(".posebar button").count(),1);
     const frame=await canvas.boundingBox();
     assert.ok(Math.abs(frame.width/frame.height-.75)<.01);

@@ -11,8 +11,9 @@ async function image(src:string) {
 
 // The label map is used only for picking. Every displayed pixel comes from one photo.
 async function composePose(src:string, variant:string) {
+  const original=variant || src.replace("/looks/","/hd/");
   const [photo,mask]=await Promise.all([
-    image(variant || src.replace("/looks/","/hd/")),
+    image("/api/portrait?src="+original).catch(()=>image(original)),
     image(src.replace("/looks/","/variants/").replace(".webp",".png"))
   ]);
   const w=photo.naturalWidth,h=photo.naturalHeight;
@@ -67,6 +68,7 @@ export function Fitting({
   const exists=(p:string)=>p==="Front"||files.includes(source(p).slice(7))
   const current=variant?"Front":galleryPose|| (exists(pose)&&failed!==source(pose)?pose:"Front")
   const src=source(current)
+  const fullPhoto="/api/portrait?size=4k&src="+(variant||src.replace("/looks/","/hd/"));
   useEffect(()=>{fetch('/poses.json',{cache:'no-cache'}).then(r=>r.json()).then(available).catch(()=>{})},[])
   const hit = useRef<Awaited<ReturnType<typeof composePose>> | null>(null);
   const [unavailable, setUnavailable] = useState(false);
@@ -154,7 +156,7 @@ export function Fitting({
         }}
       />
       {unavailable && <div role="status" className="photoError">
-        <img className="piecePhoto" src={"/pieces/"+selected.id+"-"+selected.color+".webp"} alt={selected.name+" in "+selected.color}/>
+        <img className="piecePhoto" src={"/pieces/"+selected.id+"-"+selected.color+".webp"} alt={P[selected.id].name+" in "+selected.color}/>
         Item only · This outfit photo is unavailable.
       </div>}
       {compare && ready && (
@@ -246,6 +248,10 @@ export function Fitting({
           UK sizes are approximate.
         </p>
         </details>
+        {ready && <div className="row">
+          <a href={fullPhoto} target="_blank" rel="noopener">View 4K ↗</a>
+          <a href={fullPhoto} download={"SOLEN-"+(n+1)+"-"+current+"-4K.webp"}>Download 4K ↓</a>
+        </div>}
         <button className="row" disabled={!ready} onClick={() => C(compare ? "" : file())}>
           {compare ? "Clear comparison" : "Pin left half"} +
         </button>

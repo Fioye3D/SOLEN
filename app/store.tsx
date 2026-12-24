@@ -628,7 +628,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
 {p.id<103 && looks[index].includes(p.id) && <button aria-label="Editorial" aria-pressed={view===4} onClick={()=>mode(4)}><img src={campaignShot(index)} alt=""/>Editorial</button>}
 {p.id<103 && (wornPhoto?["Front"]:["Front","Stride","Back"]).map((name,i)=><button key={name} aria-label={name} aria-pressed={view===i+1} onClick={()=>mode(i+1)}><img src={wornPhoto||photo(index).replace('/looks/',i===0?'/looks/':i===1?'/looks/turn-':'/looks/back-')} alt=""/></button>)}
 </div>
-<div className="primary">{view===4?<img className="campaignPortrait" src={campaignShot(index)} alt={"Editorial styling for "+p.name}/>:view?scene:<button className="zoomButton" aria-label="Enlarge product photo" onClick={()=>zoom.current?.showModal()}>
+<div className="primary">{view===4?<a className="editorialZoom" href={"/api/portrait?size=4k&src="+campaignShot(index)} target="_blank" rel="noopener" aria-label="Open 4K editorial photo"><img className="campaignPortrait" src={"/api/portrait?src="+campaignShot(index)} alt={"Editorial styling for "+p.name}/></a>:view?scene:<button className="zoomButton" aria-label="Enlarge product photo" onClick={()=>zoom.current?.showModal()}>
   {shot(p.id,v.color)}<ZoomIn/></button>}</div></div>
 <dialog className="zoomPhoto" aria-label={p.name} ref={zoom}>
   <button aria-label="Close enlarged photo" onClick={()=>zoom.current?.close()}><X/></button>
