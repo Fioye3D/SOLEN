@@ -1048,7 +1048,21 @@ function Flag({code}:{code:string}){
   return <img className="countryFlag" src={"/flags/"+code.toLowerCase()+".svg"} alt=""/>;
 }
 
+const authUrl="https://aycofwbntzwvjlazqaow.supabase.co";
+const publishableKey="sb_publishable_04N1msqs3-BQYrBoq4pt5g_XnO8LiAT";
+function accountReturn(){
+  return location.origin+(location.hostname==="fioye3d.github.io"?"/SOLEN/":"/");
+}
 function Account(){
+  const [providers,setProviders]=useState({google:false,phone:false});
+  const [sms,setSms]=useState(false);
+  const [phone,setPhone]=useState("");
+  function showAccount(){
+    dialog.current?.showModal();
+    fetch(authUrl+"/auth/v1/settings",{headers:{apikey:publishableKey},cache:"no-store"})
+      .then(r=>r.json()).then(({external})=>setProviders({google:!!external.google,phone:!!external.phone}))
+      .catch(()=>setMessage("Could not load additional sign-in options."));
+  }
   const dialog=useRef<HTMLDialogElement>(null);
   const auth=useRef<ReturnType<typeof createClient>["auth"] | null>(null);
   const [email,setEmail]=useState("");
@@ -1056,19 +1070,37 @@ function Account(){
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState("");
   useEffect(()=>{
-    const client=auth.current??=createClient("https://aycofwbntzwvjlazqaow.supabase.co","sb_publishable_04N1msqs3-BQYrBoq4pt5g_XnO8LiAT").auth;
-    const {data}=client.onAuthStateChange((_,session)=>setEmail(session?.user.email||""));
+    const client=auth.current??=createClient(authUrl,publishableKey).auth;
+    const {data}=client.onAuthStateChange((_,session)=>setEmail(session?.user.email||session?.user.phone||""));
     return ()=>data.subscription.unsubscribe();
   },[]);
   return <>
-    <button aria-label={email?"My account":"Sign in"} onClick={()=>dialog.current?.showModal()}><UserRound/></button>
-    <dialog className="accountBox" ref={dialog} aria-label="SOLEN account" onClose={()=>{setMessage("");setRegister(false);dialog.current?.querySelector("form")?.reset()}}>
+    <button aria-label={email?"My account":"Sign in"} onClick={showAccount}><UserRound/></button>
+    <dialog className="accountBox" ref={dialog} aria-label="SOLEN account" onClose={()=>{setMessage("");setRegister(false);setSms(false);setPhone("");dialog.current?.querySelector("form")?.reset()}}>
       <div className="row">SOLEN<button aria-label="Close account" onClick={()=>dialog.current?.close()}><X/></button></div>
-      <h2>{email?"My account":register?"Create account":"Sign in"}</h2>
+      <h2>{email?"My account":sms?(phone?"Enter your code":"Sign in by phone"):register?"Create account":"Sign in"}</h2>
       {email?<><p>{email}</p><button className="authSubmit" onClick={async()=>{
         const result=await auth.current?.signOut({scope:"local"});
         setMessage(result?.error?.message||"");
-      }}>Sign out</button></>:<>
+      }}>Sign out</button></>:sms?
+        <form key={phone||"request"} onSubmit={async e=>{
+          e.preventDefault();
+          if(!auth.current||busy)return;
+          const value=String(new FormData(e.currentTarget).get("value")).replace(/\s/g,"");
+          setBusy(true);setMessage("");
+          try{
+            const result=phone?await auth.current.verifyOtp({phone,token:value,type:"sms"}):await auth.current.signInWithOtp({phone:value});
+            if(result.error)setMessage(result.error.message);
+            else if(!phone)setPhone(value);
+            else setSms(false);
+          }catch{setMessage("Could not connect. Please try again.")}
+          finally{setBusy(false)}
+        }}>
+          {phone?<label>Code sent to {phone}<input name="value" inputMode="numeric" autoComplete="one-time-code" required pattern="[0-9]{4,10}"/></label>:
+          <label>Phone with country code<input name="value" type="tel" autoComplete="tel" placeholder="+234…" pattern="[+][1-9][0-9 ]{6,20}" required/></label>}
+          <button className="authSubmit" disabled={busy}>{busy?"Please wait…":phone?"Verify code":"Send SMS code"}</button>
+          <button type="button" disabled={busy} onClick={()=>{if(phone)setPhone("");else setSms(false);setMessage("")}}>Back</button>
+        </form>:<>
         <form onSubmit={async e=>{
           e.preventDefault();
           if(!auth.current||busy)return;
@@ -1077,7 +1109,7 @@ function Account(){
           const credentials={email:String(fields.get("email")).trim(),password:String(fields.get("password"))};
           setBusy(true);setMessage("");
           try{
-            const result=register?await auth.current.signUp({...credentials,options:{emailRedirectTo:location.origin+location.pathname}}):await auth.current.signInWithPassword(credentials);
+            const result=register?await auth.current.signUp({...credentials,options:{emailRedirectTo:accountReturn()}}):await auth.current.signInWithPassword(credentials);
             if(result.error)setMessage(result.error.message);
             else {form.reset();if(!result.data.session)setMessage("Check your email for a confirmation link.")}
           }catch{setMessage("Unable to connect. Please try again.")}
@@ -1088,8 +1120,15 @@ function Account(){
           <button className="authSubmit" disabled={busy}>{busy?"Please wait…":register?"Create account":"Sign in with email"}</button>
           <button type="button" disabled={busy} onClick={()=>{setRegister(!register);setMessage("")}}>{register?"Already registered? Sign in":"Create an account"}</button>
         </form>
-        <button className="provider" disabled>Google <small>Unavailable</small></button>
-        <button className="provider" disabled><Smartphone size={16}/> Phone number <small>Unavailable</small></button>
+        <button className="provider" disabled={!providers.google||busy} onClick={async()=>{
+          setBusy(true);setMessage("");
+          try{
+            const result=await auth.current?.signInWithOAuth({provider:"google",options:{redirectTo:accountReturn()}});
+            if(result?.error)setMessage(result.error.message);
+          }catch{setMessage("Unable to open Google sign-in.")}
+          finally{setBusy(false)}
+        }}>Continue with Google {!providers.google&&<small>Unavailable</small>}</button>
+        <button className="provider" disabled={!providers.phone||busy} onClick={()=>{setSms(true);setMessage("")}}><Smartphone size={16}/> Phone number {!providers.phone&&<small>Unavailable</small>}</button>
       </>}
       <p role="status">{message}</p>
     </dialog>
