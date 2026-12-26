@@ -1,5 +1,11 @@
 # SOLEN
 
+[Visit the public storefront](https://fioye3d.github.io/SOLEN/)
+
+The GitHub Pages preview runs independently of the development computer. It uses the bundled catalogue, browser storage, and browser-side 4K resizing. Checkout is simulated. The full Next.js server and Supabase integration remain available in the main project.
+
+To refresh the static build, run `pnpm build` followed by `node scripts/pages.mjs` with Node 24. Publish the contents of `tools/pages` to the root of the `gh-pages` branch. Changes to `main` alone do not update the preview.
+
 **A multi-brand fashion store with a photographic fitting room.** Start with a complete outfit, select a piece, compare its fit across three poses, then look closely at the fabric under adjustable light.
 
 [Tech stack](#tech-stack) · [Quick start](#quick-start) · [Database](#database) · [Architecture](#architecture) · [Contributing](CONTRIBUTING.md) · [Creative credits](docs/maintenance.md#creative-references)
