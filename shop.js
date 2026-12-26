@@ -53443,7 +53443,21 @@ function Shop({ catalog, market }) {
 function Flag({ code }) {
     return store_element("img", { className: "countryFlag", src: "/flags/" + code.toLowerCase() + ".svg", alt: "" });
 }
+const authUrl = "https://aycofwbntzwvjlazqaow.supabase.co";
+const publishableKey = "sb_publishable_04N1msqs3-BQYrBoq4pt5g_XnO8LiAT";
+function accountReturn() {
+    return location.origin + (location.hostname === "fioye3d.github.io" ? "/SOLEN/" : "/");
+}
 function Account() {
+    const [providers, setProviders] = (0,react.useState)({ google: false, phone: false });
+    const [sms, setSms] = (0,react.useState)(false);
+    const [phone, setPhone] = (0,react.useState)("");
+    function showAccount() {
+        dialog.current?.showModal();
+        fetch(authUrl + "/auth/v1/settings", { headers: { apikey: publishableKey }, cache: "no-store" })
+            .then(r => r.json()).then(({ external }) => setProviders({ google: !!external.google, phone: !!external.phone }))
+            .catch(() => setMessage("Could not load additional sign-in options."));
+    }
     const dialog = (0,react.useRef)(null);
     const auth = (0,react.useRef)(null);
     const [email, setEmail] = (0,react.useState)("");
@@ -53451,25 +53465,60 @@ function Account() {
     const [busy, setBusy] = (0,react.useState)(false);
     const [message, setMessage] = (0,react.useState)("");
     (0,react.useEffect)(() => {
-        const client = auth.current ??= createClient("https://aycofwbntzwvjlazqaow.supabase.co", "sb_publishable_04N1msqs3-BQYrBoq4pt5g_XnO8LiAT").auth;
-        const { data } = client.onAuthStateChange((_, session) => setEmail(session?.user.email || ""));
+        const client = auth.current ??= createClient(authUrl, publishableKey).auth;
+        const { data } = client.onAuthStateChange((_, session) => setEmail(session?.user.email || session?.user.phone || ""));
         return () => data.subscription.unsubscribe();
     }, []);
     return store_element(react.Fragment, null,
-        store_element("button", { "aria-label": email ? "My account" : "Sign in", onClick: () => dialog.current?.showModal() },
+        store_element("button", { "aria-label": email ? "My account" : "Sign in", onClick: showAccount },
             store_element(UserRound, null)),
-        store_element("dialog", { className: "accountBox", ref: dialog, "aria-label": "SOLEN account", onClose: () => { setMessage(""); setRegister(false); dialog.current?.querySelector("form")?.reset(); } },
+        store_element("dialog", { className: "accountBox", ref: dialog, "aria-label": "SOLEN account", onClose: () => { setMessage(""); setRegister(false); setSms(false); setPhone(""); dialog.current?.querySelector("form")?.reset(); } },
             store_element("div", { className: "row" },
                 "SOLEN",
                 store_element("button", { "aria-label": "Close account", onClick: () => dialog.current?.close() },
                     store_element(X, null))),
-            store_element("h2", null, email ? "My account" : register ? "Create account" : "Sign in"),
+            store_element("h2", null, email ? "My account" : sms ? (phone ? "Enter your code" : "Sign in by phone") : register ? "Create account" : "Sign in"),
             email ? store_element(react.Fragment, null,
                 store_element("p", null, email),
                 store_element("button", { className: "authSubmit", onClick: async () => {
                         const result = await auth.current?.signOut({ scope: "local" });
                         setMessage(result?.error?.message || "");
-                    } }, "Sign out")) : store_element(react.Fragment, null,
+                    } }, "Sign out")) : sms ?
+                store_element("form", { key: phone || "request", onSubmit: async (e) => {
+                        e.preventDefault();
+                        if (!auth.current || busy)
+                            return;
+                        const value = String(new FormData(e.currentTarget).get("value")).replace(/\s/g, "");
+                        setBusy(true);
+                        setMessage("");
+                        try {
+                            const result = phone ? await auth.current.verifyOtp({ phone, token: value, type: "sms" }) : await auth.current.signInWithOtp({ phone: value });
+                            if (result.error)
+                                setMessage(result.error.message);
+                            else if (!phone)
+                                setPhone(value);
+                            else
+                                setSms(false);
+                        }
+                        catch {
+                            setMessage("Could not connect. Please try again.");
+                        }
+                        finally {
+                            setBusy(false);
+                        }
+                    } },
+                    phone ? store_element("label", null,
+                        "Code sent to ",
+                        phone,
+                        store_element("input", { name: "value", inputMode: "numeric", autoComplete: "one-time-code", required: true, pattern: "[0-9]{4,10}" })) :
+                        store_element("label", null,
+                            "Phone with country code",
+                            store_element("input", { name: "value", type: "tel", autoComplete: "tel", placeholder: "+234\u2026", pattern: "[+][1-9][0-9 ]{6,20}", required: true })),
+                    store_element("button", { className: "authSubmit", disabled: busy }, busy ? "Please wait…" : phone ? "Verify code" : "Send SMS code"),
+                    store_element("button", { type: "button", disabled: busy, onClick: () => { if (phone)
+                            setPhone("");
+                        else
+                            setSms(false); setMessage(""); } }, "Back")) : store_element(react.Fragment, null,
                 store_element("form", { onSubmit: async (e) => {
                         e.preventDefault();
                         if (!auth.current || busy)
@@ -53480,7 +53529,7 @@ function Account() {
                         setBusy(true);
                         setMessage("");
                         try {
-                            const result = register ? await auth.current.signUp({ ...credentials, options: { emailRedirectTo: location.origin + location.pathname } }) : await auth.current.signInWithPassword(credentials);
+                            const result = register ? await auth.current.signUp({ ...credentials, options: { emailRedirectTo: accountReturn() } }) : await auth.current.signInWithPassword(credentials);
                             if (result.error)
                                 setMessage(result.error.message);
                             else {
@@ -53505,13 +53554,27 @@ function Account() {
                         store_element("input", { name: "password", type: "password", autoComplete: register ? "new-password" : "current-password", minLength: register ? 8 : undefined, required: true })),
                     store_element("button", { className: "authSubmit", disabled: busy }, busy ? "Please wait…" : register ? "Create account" : "Sign in with email"),
                     store_element("button", { type: "button", disabled: busy, onClick: () => { setRegister(!register); setMessage(""); } }, register ? "Already registered? Sign in" : "Create an account")),
-                store_element("button", { className: "provider", disabled: true },
-                    "Google ",
-                    store_element("small", null, "Unavailable")),
-                store_element("button", { className: "provider", disabled: true },
+                store_element("button", { className: "provider", disabled: !providers.google || busy, onClick: async () => {
+                        setBusy(true);
+                        setMessage("");
+                        try {
+                            const result = await auth.current?.signInWithOAuth({ provider: "google", options: { redirectTo: accountReturn() } });
+                            if (result?.error)
+                                setMessage(result.error.message);
+                        }
+                        catch {
+                            setMessage("Unable to open Google sign-in.");
+                        }
+                        finally {
+                            setBusy(false);
+                        }
+                    } },
+                    "Continue with Google ",
+                    !providers.google && store_element("small", null, "Unavailable")),
+                store_element("button", { className: "provider", disabled: !providers.phone || busy, onClick: () => { setSms(true); setMessage(""); } },
                     store_element(Smartphone, { size: 16 }),
                     " Phone number ",
-                    store_element("small", null, "Unavailable"))),
+                    !providers.phone && store_element("small", null, "Unavailable"))),
             store_element("p", { role: "status" }, message)));
 }
 
