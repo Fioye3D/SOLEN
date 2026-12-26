@@ -161,3 +161,61 @@ footer summary{padding:0}
   .fitting .modelPhoto{position:relative;top:auto}
   .checkout .row:has(.piecePhoto){display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12px}
 }
+.collectionTitle,.viewerNav,.viewMode,.viewerSizes{display:flex;align-items:center;gap:16px}
+.collectionTitle{justify-content:space-between}
+.collectionTitle button{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid}
+.catalogue .toolbar{position:sticky;top:0;background:#faf9f6f5;backdrop-filter:blur(14px);z-index:3;border-bottom:1px solid #17140f14;margin-bottom:14px}
+.viewMode{margin-left:auto}
+.viewMode button{padding:8px 0;color:#726f6b;border-bottom:1px solid transparent}
+.viewMode [aria-pressed=true]{color:#171410;border-color:currentColor}
+.modelGrid .cardPhoto .onBody{opacity:1}
+.gridshop article>.expandPiece{left:10px;right:auto;top:10px}
+.collectionViewer[open]{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(360px,1fr);width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;background:#f7f5f0}
+.viewerPhoto{position:relative;min-height:0;background:#e3dfd7;touch-action:pan-y}
+.viewerFrame,.viewerFrame img{width:100%;height:100%;object-fit:contain}
+.viewerFrame{position:absolute;inset:0}
+.viewerFrame:has(img:not(.piecePhoto)){background-position:center;background-size:cover}
+.viewerFrame img:not(.piecePhoto){backdrop-filter:blur(32px) brightness(.68)}
+.viewerPhoto button,.viewerNav button{border-radius:50%;background:#faf9f6;color:#151413;width:44px;height:44px}
+.viewerPhoto button{position:absolute;left:24px;top:24px}
+.viewerPhoto .switchPhoto{top:auto;bottom:24px;width:auto;padding:0 20px;border-radius:30px}
+.viewerPanel{display:flex;flex-direction:column;padding:4vw;overflow:auto}
+.viewerNav span{margin-right:auto;font-variant-numeric:tabular-nums}
+.viewerNav button{background:transparent;border:1px solid #14110d42}
+.viewerPanel progress{width:100%;height:2px;margin:20px 0 32px;accent-color:#221f19}
+.viewerPanel progress::-webkit-progress-bar{background:#d9d6d0}
+.viewerPanel progress::-webkit-progress-value{background:#221f19}
+.viewerInfo{margin:auto 0}
+.viewerInfo h2{font-size:clamp(32px,4vw,78px);margin:14px 0}
+.viewerBuy{margin:32px 0 12px}
+.viewerSizes{gap:6px;flex-wrap:wrap}
+.viewerSizes button{min-width:42px;padding:12px 8px;border:1px solid #2223}
+.viewerSizes button:hover{background:#151413;color:#fff}
+.viewerInfo .row{margin-top:18px;border-top:1px solid #2223}
+.viewerInfo [role=status]{min-height:22px}
+@media(prefers-reduced-motion:no-preference){
+ .viewerFrame{animation:appear .4s ease-out}
+ .viewerPanel progress::-webkit-progress-value{transition:width .35s}
+ .collectionViewer[open] .viewerInfo{animation:rise .5s ease-out}
+}
+@media(hover:hover){
+ .modelGrid .cardPhoto:hover .onBody{opacity:0}
+ .gridshop article>.expandPiece{opacity:0;transition:opacity .2s}
+ .gridshop article:is(:hover,:focus-within) .expandPiece{opacity:1}
+}
+@media(max-width:780px){
+ .collectionTitle button{font-size:12px;gap:6px}
+ .catalogue .toolbar{gap:10px;font-size:12px}
+ .catalogue .toolbar:has(.viewMode)>span{display:none}
+ .viewMode{gap:10px}
+ .gridshop article>.expandPiece{left:5px;top:5px}
+ .collectionViewer[open]{grid-template-columns:1fr;grid-template-rows:52dvh auto;overflow:auto}
+ .viewerPhoto button{left:12px;top:12px}
+ .viewerPhoto .switchPhoto{bottom:12px;height:36px;font-size:12px}
+ .viewerPanel{overflow:visible;padding:12px 5vw 32px}
+ .viewerPanel progress{margin:10px 0 14px}
+ .viewerInfo h2{margin:5px 0;font-size:28px}
+ .viewerInfo p{display:none}
+ .viewerBuy{margin:14px 0 8px}
+ .viewerSizes button{min-width:36px;flex:auto}
+}

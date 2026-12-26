@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState, useRef } from "react";
 import {
-  SlidersHorizontal, ZoomIn, Heart,
+  SlidersHorizontal, ZoomIn, Heart, Maximize2,
   ShoppingBag,
   Menu,
   X,
@@ -243,14 +243,20 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
       </button>
     );
   }
-  function grid(ids: number[]) {
+  const [onModel, showModels] = useState(false);
+  const [focusIndex, focus] = useState(0);
+  const [pieceOnly, setPieceOnly] = useState(false);
+  const [added, setAdded] = useState("");
+  const viewer = useRef<HTMLDialogElement>(null);
+  const gesture = useRef([0,0]);
+  function grid(ids: number[], browse=false) {
     return ids.length ? (
       <div className="gridshop">
-        {ids.map((i) => (
+        {ids.map((i,position) => (
           <article key={i}>
             <a href={"/product/" + P[i].slug}>
-              <div className="cardPhoto">{shot(i)}
-                {i<103 && looks[findLook(i)]?.includes(i) && <img loading="lazy" className="onBody" alt="" src={campaignShot(findLook(i))}/>}
+              <div className="cardPhoto">{shot(i,browse&&tone?tone:undefined)}
+                {!(browse&&tone) && i<103 && looks[findLook(i)]?.includes(i) && <img loading="lazy" className="onBody" alt="" src={campaignShot(findLook(i))}/>}
               </div>
               <div className="row">
                 <span><small>{P[i].brand}</small><br/>{P[i].name}</span>
@@ -258,12 +264,16 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
               </div>
             </a>
             {heart(i)}
+            {browse && <button className="expandPiece" aria-label={"Explore "+P[i].name}
+              onClick={()=>{setQuick(null);focus(position);setPieceOnly(false);setAdded("");viewer.current?.showModal()}}>
+              <Maximize2/>
+            </button>}
             <button className="quick" aria-label={"Quick add "+P[i].name} aria-expanded={quick===i}
               onClick={()=>setQuick(quick===i?null:i)}>{quick===i?<X/>:<Plus/>}</button>
             {quick===i && <div className="quickPanel">
-              <small>{P[i].palette[0]} · Select size</small>
+              <small>{browse&&tone?tone:P[i].palette[0]} · Select size</small>
               <div>{P[i].sizes.map(size=><button key={size} onClick={()=>{
-                add([{...item(i),size}]); setQuick(null)
+                add([{...item(i),size,color:browse&&tone?tone:P[i].palette[0]}]); setQuick(null)
               }}>{size==="OS"?"One size":size}</button>)}</div>
             </div>}
           </article>
@@ -432,6 +442,15 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
         .toLowerCase()
         .includes(search.trim().toLowerCase()),
   ).sort((a,b)=>sort==="low"?a.price-b.price:sort==="high"?b.price-a.price:sort==="new"?b.id-a.id:0);
+  const featured = filtered[focusIndex] || filtered[0];
+  const featuredLook = featured && findLook(featured.id);
+  const hasLook = featured && looks[featuredLook]?.includes(featured.id);
+  const featuredColor = tone || featured?.palette[0];
+  function step(direction:number) {
+    focus(i=>(i+direction+filtered.length)%filtered.length);
+    setAdded("");
+    setPieceOnly(false);
+  }
   return (
     <>
       <header className={home ? "overlay" : ""}>
@@ -569,12 +588,22 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
             {P.some(x=>brandPath(x.brand)===path) ? grid(P.filter(x=>brandPath(x.brand)===path).map(x=>x.id)) : null}
           </BrandPage>
         ) : path==="/styles" ? <><Styles/><GroupStory/><Gallery/></> : section ? <><Styles current={section}/><Gallery style={section}/><section className="pad"><h2>Shop the pieces</h2>{grid(Array.from(new Set(categories[section].flatMap(n=>looks[n]))))}</section></> : (path === "/collection" || department) ? (
-          <section className="pad catalogue">
-            <h1>{department||(sort==="new"?"New in":"Collection")}</h1>
+          <section className={"pad catalogue"+(onModel?" modelGrid":"")}>
+            <div className="collectionTitle">
+              <h1>{department||(sort==="new"?"New in":"Collection")}</h1>
+              {filtered.length>0 && <button onClick={()=>{focus(0);setPieceOnly(false);setAdded("");viewer.current?.showModal()}}>
+                <Maximize2/> Full screen
+              </button>}
+            </div>
             <div className="shopStrip"><a href="/collection">All pieces</a>{shopLinks}</div>
             <div className="toolbar">
               <button onClick={()=>filters.current?.showModal()}><SlidersHorizontal/> Filters {[cat,line,tone,search].filter(Boolean).length||""}</button>
               <span aria-live="polite">{filtered.length} pieces</span>
+              {!tone && filtered.some(x=>looks[findLook(x.id)]?.includes(x.id)) &&
+                <div className="viewMode">
+                  <button aria-pressed={!onModel} onClick={()=>showModels(false)}>Items</button>
+                  <button aria-pressed={onModel} onClick={()=>showModels(true)}>On model</button>
+                </div>}
               <select aria-label="Sort" value={sort} onChange={e=>order(e.target.value)}><option value="">Featured</option><option value="new">Newest</option><option value="low">Price ↑</option><option value="high">Price ↓</option></select>
             </div>
             <dialog ref={filters} className="filterDrawer" aria-label="Search and filter">
@@ -617,7 +646,54 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
               <button onClick={()=>{query("");range("");tint("");filter("")}}>Clear all</button>
               <button className="cta" onClick={()=>filters.current?.close()}>Show {filtered.length} pieces <ArrowRight/></button>
             </dialog>
-            {grid(filtered.map((x) => x.id))}
+            {grid(filtered.map((x) => x.id),true)}
+            <dialog ref={viewer} className="collectionViewer" aria-label="Explore collection"
+              onKeyDown={e=>{
+                if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();step(e.key==="ArrowRight"?1:-1)}
+              }}>
+              {featured && <>
+                <div className="viewerPhoto"
+                  onTouchStart={e=>{gesture.current=[e.touches[0].clientX,e.touches[0].clientY]}}
+                  onTouchEnd={e=>{
+                    const dx=e.changedTouches[0].clientX-gesture.current[0];
+                    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-gesture.current[1])) step(dx<0?1:-1);
+                  }}>
+                  <div className="viewerFrame" key={featured.id+"-"+pieceOnly}
+                    style={hasLook&&!pieceOnly&&!tone?{backgroundImage:"url("+campaignShot(featuredLook)+")"}:undefined}>
+                    {hasLook&&!pieceOnly&&!tone
+                      ? <img src={campaignShot(featuredLook)} alt={featured.name+" styled on model"}/>
+                      : shot(featured.id,featuredColor)}
+                  </div>
+                  <button className="exitViewer" aria-label="Close full screen" onClick={()=>viewer.current?.close()}><X/></button>
+                  {hasLook&&!tone && <button className="switchPhoto" onClick={()=>setPieceOnly(!pieceOnly)}>{pieceOnly?"On model":"Item only"}</button>}
+                </div>
+                <div className="viewerPanel">
+                  <div className="viewerNav">
+                    <span aria-live="polite">{String(focusIndex+1).padStart(2,"0")} / {filtered.length}</span>
+                    <button aria-label="Previous piece" onClick={()=>step(-1)}><ArrowLeft/></button>
+                    <button aria-label="Next piece" onClick={()=>step(1)}><ArrowRight/></button>
+                  </div>
+                  <progress aria-label="Collection position" max={filtered.length} value={focusIndex+1}/>
+                  <div className="viewerInfo">
+                    <small>{featured.brand}</small>
+                    <h2>{featured.name}</h2>
+                    <div>${featured.price} USD · {featured.fabric}</div>
+                    <p>{featured.detail}</p>
+                    <div className="viewerBuy">Quick add · {featuredColor}</div>
+                    <div className="viewerSizes">{featured.sizes.map(size=>
+                      <button key={size} onClick={()=>{
+                        add([{...item(featured.id),size,color:featuredColor}]);
+                        setAdded(size==="OS"?"One size":size)
+                      }}>{size==="OS"?"One size":size}</button>)}</div>
+                    <div className="row">
+                      <a href={"/product/"+featured.slug}>Product details <ArrowUpRight/></a>
+                      {heart(featured.id)}
+                    </div>
+                    <div role="status">{added && <a href="/cart">{added} added · View bag ↗</a>}</div>
+                  </div>
+                </div>
+              </>}
+            </dialog>
           </section>
         ) : product ? (
           <section className="pad">
