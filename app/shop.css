@@ -245,3 +245,26 @@ footer summary{padding:0}
 @media(max-width:1200px){.searchTrigger{min-width:0;border:0}.searchTrigger span{display:none}}
 @media(max-width:680px){.finderTop{flex-wrap:wrap;gap:12px}.finderScopes{order:3;width:100%}.finder[open]{padding:14px 4vw}.finder .row{padding:16px 0}.finderTop input{font-size:16px}.resultsRail a{flex-basis:40vw}}
 @media(prefers-reduced-motion:reduce){.finder[open]{animation:none}}
+
+.hero:is(.slide2,.slide3) .photo{object-position:70% 20%}
+.hero:is(.slide2,.slide3):after{background:linear-gradient(90deg,#0006,transparent 70%),linear-gradient(transparent 68%,#0005)}
+img.countryFlag,header:not(.overlay) img.countryFlag{display:inline-block;width:21px;height:15px;object-fit:cover;vertical-align:middle;margin-right:6px;filter:none;box-shadow:0 0 0 1px #8885}
+.regionButton small{font-size:inherit}
+.accountBox{margin:auto;padding:28px;width:min(390px,92vw);background:#faf9f6;color:#171614;border:none;font-size:14px;text-transform:none;letter-spacing:normal;text-align:left;max-height:90dvh;overflow:auto}
+.accountBox::backdrop{background:#100e0c66}
+.accountBox h2{font-size:30px;margin:20px 0}
+.accountBox form{display:grid;gap:14px;margin-bottom:22px}
+.accountBox input,.accountBox .authSubmit,.accountBox .provider{display:block;width:100%;padding:12px;border:1px solid #aaa;margin-top:6px;font-size:16px}
+.accountBox .authSubmit{background:#171614;color:white}
+.accountBox .provider{display:flex;align-items:center;gap:8px;color:#655f59;font-size:14px}
+.accountBox small{margin-left:auto}
+.accountBox svg{display:inline-block;vertical-align:middle}
+.accountBox p:not(:empty){margin:14px 0;overflow-wrap:anywhere}
+@media(max-width:1250px){header .options{gap:10px}.regionButton span{display:none}}
+@media(max-width:650px){
+ .hero:is(.slide2,.slide3):after{background:linear-gradient(#0004,transparent 34%,#000a 86%)}
+ .regionButton small{display:none}
+ .regionButton img.countryFlag{margin:0}
+ header .options{gap:8px}
+}
+@media(max-width:370px){header img:not(.countryFlag){width:72px}header .options{gap:5px}}

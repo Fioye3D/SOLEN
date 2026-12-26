@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState, useRef } from "react";
 import {
-  SlidersHorizontal, ZoomIn, Heart, Maximize2,
+  UserRound, Mail, Smartphone, SlidersHorizontal, ZoomIn, Heart, Maximize2,
   ShoppingBag,
   Menu,
   X,
@@ -15,6 +15,7 @@ import {
   Play,
 } from "lucide-react";
 import { products as defaults, item, colors, Item } from "./data";
+import { createClient } from "@supabase/supabase-js";
 import { create } from "zustand";
 import frames from "./frames.json";
 import gsap from "gsap";
@@ -136,7 +137,7 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
   const preferences=<dialog ref={regionDialog} className="filterDrawer market" aria-label="Shopping preferences">
     <div className="row"><h2>{translate("Country or region")}</h2><button aria-label="Close" onClick={()=>regionDialog.current?.close()}><X/></button></div>
     <label>{translate("Country or region")}
-      <select value={country} onChange={e=>setCountry(e.target.value)}>
+      <Flag code={country}/><select value={country} onChange={e=>setCountry(e.target.value)}>
         {Object.keys(currencies).sort((a,b)=>names.of(a)!.localeCompare(names.of(b)!,language)).map(c=><option key={c} value={c}>{names.of(c)} · {currencies[c]}</option>)}
       </select>
     </label>
@@ -194,7 +195,7 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
 
   useEffect(() => {
     if (!home || !ready || paused) return;
-    const timer = window.setTimeout(() => change(1 - slide), 4000);
+    const timer = window.setTimeout(() => change((slide + 1) % 4), 4000);
     return () => window.clearTimeout(timer);
   }, [home, ready, paused, slide]);
   const ownDesign = p.id<103 && p.brand === "SOLEN Designs";
@@ -580,10 +581,11 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
           <a href="/brands">{translate("Brands")}</a><a href="/lookbook">Lookbook</a><a href="/studio">Studio</a>
         </nav>
         <div className="options">
-          <button className="regionButton" aria-label="Shopping preferences" onClick={()=>regionDialog.current?.showModal()}>{market.country} <span>· {market.currency}</span></button>
+          <button className="regionButton" aria-label="Shopping preferences" onClick={()=>regionDialog.current?.showModal()}><Flag code={market.country}/><small>{market.country}</small> <span>· {market.currency}</span></button>
           <button className="searchTrigger" aria-label="Search" onClick={()=>{finder.current?.showModal();finder.current?.querySelector("input")?.focus()}}>
             <Search /><span>Search</span>
           </button>
+          <Account/>
           <a aria-label="Wishlist" href="/wishlist">
             <Heart />
           </a>
@@ -616,20 +618,19 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
                 onLoad={() => loaded(true)}
                 onError={() => loaded(true)}
                 key={slide}
-                src={slide ? "/campaign.webp" : "/hero.webp"}
+                src={["/hero.webp","/campaign.webp","/editorial/campaign3.webp","/editorial/campaign4.webp"][slide]}
                 alt=""
               />
               <div className="heroText">
                 <div className="eyebrow">
-                  <i /> {slide ? "Campaign 02 / Everyday" : "Campaign 01 / Form and light"}
+                  <i /> {"Campaign 0"+(slide+1)+" / "+["Form and light","Everyday","After Hours","Salt Air"][slide]}
                 </div>
                 <h1>
                   <img src="/mark.svg" alt="SOLEN" />
                 </h1>
-                <div className="tag">{slide ? "In good company." : "Shaped by light."}</div>
+                <div className="tag">{["Shaped by light.","In good company.","The city after dark.","Linen by the sea."][slide]}</div>
                 <div className="actions">
-                  <a href="/collection">
-                    {translate("Explore collection")} <ArrowUpRight />
+                  <a href={slide===2?"/womenswear":slide===3?"/menswear":"/collection"}>{slide===2?"Shop women":slide===3?"Shop men":translate("Explore collection")} <ArrowUpRight />
                   </a>
                   <a href="/studio">
                     {translate("Enter Studio")} <ArrowUpRight />
@@ -641,7 +642,7 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
                   <ArrowDown /> Scroll to explore
                 </a>
                 <div className="options">
-                  0{slide + 1} <b /> 02{" "}
+                  0{slide + 1} <b /> 04{" "}
                   <button
                     aria-label={paused ? "Play slideshow" : "Pause slideshow"}
                     onClick={() => setPaused(value => !value)}
@@ -650,11 +651,11 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
                   </button>
                   <button
                     aria-label="Previous"
-                    onClick={() => change(1 - slide)}
+                    onClick={() => change((slide + 3) % 4)}
                   >
                     <ArrowLeft />
                   </button>
-                  <button aria-label="Next" onClick={() => change(1 - slide)}>
+                  <button aria-label="Next" onClick={() => change((slide + 1) % 4)}>
                     <ArrowRight />
                   </button>
                 </div>
@@ -954,7 +955,7 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
                   ? translate("Shopping bag")
                   : "Demo checkout"}
             </h1>
-            <button onClick={()=>regionDialog.current?.showModal()}>{names.of(market.country)} · {market.currency} ⌄</button>
+            <button onClick={()=>regionDialog.current?.showModal()}><Flag code={market.country}/>{names.of(market.country)} · {market.currency} ⌄</button>
             {bag.map((x, i) => (
               <div key={i} className="row">
                 <a href={"/product/" + P[x.id].slug}>
@@ -1041,4 +1042,56 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
       )}
     </>
   );
+}
+
+function Flag({code}:{code:string}){
+  return <img className="countryFlag" src={"/flags/"+code.toLowerCase()+".svg"} alt=""/>;
+}
+
+function Account(){
+  const dialog=useRef<HTMLDialogElement>(null);
+  const auth=useRef<ReturnType<typeof createClient>["auth"] | null>(null);
+  const [email,setEmail]=useState("");
+  const [register,setRegister]=useState(false);
+  const [busy,setBusy]=useState(false);
+  const [message,setMessage]=useState("");
+  useEffect(()=>{
+    const client=auth.current??=createClient("https://aycofwbntzwvjlazqaow.supabase.co","sb_publishable_04N1msqs3-BQYrBoq4pt5g_XnO8LiAT").auth;
+    const {data}=client.onAuthStateChange((_,session)=>setEmail(session?.user.email||""));
+    return ()=>data.subscription.unsubscribe();
+  },[]);
+  return <>
+    <button aria-label={email?"My account":"Sign in"} onClick={()=>dialog.current?.showModal()}><UserRound/></button>
+    <dialog className="accountBox" ref={dialog} aria-label="SOLEN account" onClose={()=>{setMessage("");setRegister(false);dialog.current?.querySelector("form")?.reset()}}>
+      <div className="row">SOLEN<button aria-label="Close account" onClick={()=>dialog.current?.close()}><X/></button></div>
+      <h2>{email?"My account":register?"Create account":"Sign in"}</h2>
+      {email?<><p>{email}</p><button className="authSubmit" onClick={async()=>{
+        const result=await auth.current?.signOut({scope:"local"});
+        setMessage(result?.error?.message||"");
+      }}>Sign out</button></>:<>
+        <form onSubmit={async e=>{
+          e.preventDefault();
+          if(!auth.current||busy)return;
+          const form=e.currentTarget;
+          const fields=new FormData(form);
+          const credentials={email:String(fields.get("email")).trim(),password:String(fields.get("password"))};
+          setBusy(true);setMessage("");
+          try{
+            const result=register?await auth.current.signUp({...credentials,options:{emailRedirectTo:location.origin+location.pathname}}):await auth.current.signInWithPassword(credentials);
+            if(result.error)setMessage(result.error.message);
+            else {form.reset();if(!result.data.session)setMessage("Check your email for a confirmation link.")}
+          }catch{setMessage("Unable to connect. Please try again.")}
+          finally{setBusy(false)}
+        }}>
+          <label><Mail size={16}/> Gmail or email address<input name="email" type="email" autoComplete="email" required/></label>
+          <label>Password<input name="password" type="password" autoComplete={register?"new-password":"current-password"} minLength={register?8:undefined} required/></label>
+          <button className="authSubmit" disabled={busy}>{busy?"Please wait…":register?"Create account":"Sign in with email"}</button>
+          <button type="button" disabled={busy} onClick={()=>{setRegister(!register);setMessage("")}}>{register?"Already registered? Sign in":"Create an account"}</button>
+        </form>
+        <button className="provider" disabled>Google <small>Unavailable</small></button>
+        <button className="provider" disabled><Smartphone size={16}/> Phone number <small>Unavailable</small></button>
+      </>}
+      <p role="status">{message}</p>
+    </dialog>
+  </>
 }
