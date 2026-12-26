@@ -46,9 +46,9 @@ function update(v: Partial<typeof initial>) {
   try { localStorage.setItem("solen1", JSON.stringify(shop.getState())); } catch { /* Storage disabled. Keep session state. */ }
 }
 const departments = [
-  ["/menswear","Men’s wear"],["/bags","Bags"],["/shoes","Shoes"],["/accessories","Accessories"]
+  ["/womenswear","Women’s wear"],["/menswear","Men’s wear"],["/bags","Bags"],["/shoes","Shoes"],["/accessories","Accessories"]
 ];
-const shopLinks = departments.map(([url,title])=><a key={url} href={url}>{title}</a>);
+
 const links = ["Collection", "Brands", "Styles", "Studio", "Lookbook", "Material Lab", "About"];
 const nav = links.map((l) => (
   <a href={"/" + l.toLowerCase().replace(" ", "-")} key={l}>
@@ -62,7 +62,73 @@ function shot(id:number,color=defaults[id].palette[0]) {
     style={backdrop ? {backgroundImage:"linear-gradient("+backdrop.join(",")+")"} : undefined}
     alt={defaults[id].name+" in "+color}/>
 }
-export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
+import markets from "./markets.json";
+const currencies:Record<string,string>=markets.currencies;
+const zones:Record<string,string>=markets.zones;
+const translations:Record<string,string[]>={
+  "Women’s wear":["Femme","Mujer","Feminino"],"Men’s wear":["Homme","Hombre","Masculino"],
+  Bags:["Sacs","Bolsos","Bolsas"], Shoes:["Chaussures","Zapatos","Calçados"], Accessories:["Accessoires","Accesorios","Acessórios"],
+  Collection:["Collection","Colección","Coleção"],"New in":["Nouveautés","Novedades","Novidades"],Brands:["Marques","Marcas","Marcas"],
+  Shop:["Boutique","Tienda","Loja"],"Add to bag":["Ajouter au panier","Añadir a la bolsa","Adicionar à sacola"],
+  Filters:["Filtres","Filtros","Filtros"],"All pieces":["Tout","Todo","Tudo"],"Shopping bag":["Panier","Bolsa","Sacola"],
+  Checkout:["Commander","Pagar","Finalizar"],"Country or region":["Pays ou région","País o región","País ou região"],
+  Language:["Langue","Idioma","Idioma"],Apply:["Appliquer","Aplicar","Aplicar"],"Explore collection":["Voir la collection","Ver colección","Ver coleção"],
+  "Enter Studio":["Accéder au Studio","Entrar al Studio","Entrar no Studio"]
+};
+type Catalog=import("./catalog").Catalog;
+type Market={country:string;language:string;currency:string};
+export default function Store({catalog}:{catalog:Catalog}){
+  const [live,setLive]=useState<{catalog:Catalog;market:Market}|null>(null);
+  useEffect(()=>{
+    const controller=new AbortController();
+    const locale=new Intl.Locale(navigator.language||"en-US");
+    let country=zones[Intl.DateTimeFormat().resolvedOptions().timeZone]||locale.region||"US";
+    let language=locale.language;
+    try{
+      const saved=JSON.parse(localStorage.getItem("solen-market")||"null");
+      if(saved && currencies[saved.country]){country=saved.country;language=saved.language}
+    }catch{}
+    if(!["en","es","fr","pt"].includes(language))language="en";
+    const currency=currencies[country]||"USD";
+    const timer=setTimeout(()=>controller.abort(),8500);
+    let active=true;
+    fetch("https://aycofwbntzwvjlazqaow.supabase.co/functions/v1/storefront?currency="+currency,{signal:controller.signal})
+      .then(r=>r.json()).then(data=>{
+        if(data.source!=="supabase"||!Array.isArray(data.brands)||data.products.length!==defaults.length||
+          ![currency,"USD"].includes(data.currency)||data.products.some((x:{id:number;price:number},i:number)=>x.id!==i||!Number.isFinite(x.price)||x.price<0))throw Error();
+        if(active)setLive({catalog:data,market:{country,language,currency:data.currency}});
+      }).catch(()=>{if(active)setLive({catalog:{...catalog,source:"offline"},market:{country,language,currency:"USD"}})})
+      .finally(()=>clearTimeout(timer));
+    return ()=>{active=false;clearTimeout(timer);controller.abort()};
+  },[catalog]);
+  if(!live)return <main className="loadingMarket"><img src="/mark.svg" alt="SOLEN"/><progress aria-label="Loading shop"/></main>;
+  return <Shop {...live}/>;
+}
+function Shop({catalog,market}:{catalog:Catalog;market:Market}){
+  const regionDialog=useRef<HTMLDialogElement>(null);
+  const [country,setCountry]=useState(market.country);
+  const [language,setLanguage]=useState(market.language);
+  const translate=(label:string)=>translations[label]?.[["fr","es","pt"].indexOf(market.language)]||label;
+  const names=new Intl.DisplayNames([language],{type:"region"});
+  const money=(price:number)=>new Intl.NumberFormat(market.language+"-"+market.country,{style:"currency",currency:market.currency}).format(price);
+  const shopLinks=departments.map(([url,title])=><a key={url} href={url}>{translate(title)}</a>);
+  useEffect(()=>{document.documentElement.lang=market.language},[market.language]);
+  const preferences=<dialog ref={regionDialog} className="filterDrawer market" aria-label="Shopping preferences">
+    <div className="row"><h2>{translate("Country or region")}</h2><button aria-label="Close" onClick={()=>regionDialog.current?.close()}><X/></button></div>
+    <label>{translate("Country or region")}
+      <select value={country} onChange={e=>setCountry(e.target.value)}>
+        {Object.keys(currencies).sort((a,b)=>names.of(a)!.localeCompare(names.of(b)!,language)).map(c=><option key={c} value={c}>{names.of(c)} · {currencies[c]}</option>)}
+      </select>
+    </label>
+    <label>{translate("Language")}
+      <select value={language} onChange={e=>setLanguage(e.target.value)}>
+        <option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option>
+      </select>
+    </label>
+    <p>We suggest a country from your device’s time zone and language. Choose your delivery country to update prices. Unavailable currencies use USD.</p>
+    <button className="cta" onClick={()=>{localStorage.setItem("solen-market",JSON.stringify({country,language}));location.reload()}}>{translate("Apply")} · {currencies[country]} <ArrowRight/></button>
+    <a href="https://www.exchangerate-api.com/">Rates by ExchangeRate-API</a>
+  </dialog>;
   const P = useMemo(() => catalog.products.map(row => ({...defaults[row.id], ...row})), [catalog.products]);
   const brandPath=(name:string)=>"/brands/"+encodeURIComponent(name);
   function total(a: Item[]) {
@@ -260,7 +326,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
               </div>
               <div className="row">
                 <span><small>{P[i].brand}</small><br/>{P[i].name}</span>
-                <span>${P[i].price}</span>
+                <span>{money(P[i].price)}</span>
               </div>
             </a>
             {heart(i)}
@@ -319,7 +385,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
         <a href={brandPath(p.brand)}>{p.brand} ↗</a><h2>{p.name}</h2>
         {heart(v.id)}
       </div>
-      ${p.price} USD<p>{p.detail}</p>
+      {money(p.price)}<p>{p.detail}</p>
       <div className="options">
         {p.palette.map((c) => (
           <button
@@ -376,7 +442,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
         </div>
       )}
       <button className="cta" onClick={() => add([v])}>
-        Add to bag <Plus size={15} />
+        {translate("Add to bag")} <Plus size={15} />
       </button>
       {!studio && p.id<103 && (
         <a href={"/studio" + args} className="cta outline">
@@ -423,9 +489,10 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
   const section=Object.keys(categories).find(k=>path==="/styles/"+k.toLowerCase());
   const department=departments.find(([url])=>url===path)?.[1];
   const mens=[0,1,2,3,4,5,6,7,8,9,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,30,31,32,33,36,38,39,40,41,42,43,44,47,48,49,50,52,53,54,55,57,58,60,61,62,63,64,65,67,68,69,70,71,74,75,76,77,78,79,80,83,90,93,95,100,101];
+  const women=[0,1,2,3,4,5,7,8,9,12,13,14,15,16,17,18,19,20,21,23,24,25,26,30,31,32,33,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,96,97,98,99,100,101,102];
   const filtered = P.filter(
     (x) =>
-      (path==="/menswear" ? mens.includes(x.id) : path==="/bags" ? x.slot==="Bag" :
+      (path==="/womenswear" ? women.includes(x.id) : path==="/menswear" ? mens.includes(x.id) : path==="/bags" ? x.slot==="Bag" :
         path==="/shoes" ? x.slot==="Shoes" : path==="/accessories" ? ["Accessories","Cap","Socks"].includes(x.slot) : true) &&
       (!cat || cat === x.slot) &&
       (!tone || x.palette.includes(tone)) &&
@@ -453,23 +520,25 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
   }
   return (
     <>
+      {preferences}
       <header className={home ? "overlay" : ""}>
         <a href="/">
           <img src="/mark.svg" alt="Solen" />
         </a>
         <nav>
           <details className="depart" onBlur={e=>{if(e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))e.currentTarget.open=false}}>
-            <summary>Shop ⌄</summary>
+            <summary>{translate("Shop")} ⌄</summary>
             <div>
-              <section><small>Shop by category</small><a href="/collection">All pieces</a>{shopLinks}</section>
+              <section><small>Shop by category</small><a href="/collection">{translate("All pieces")}</a>{shopLinks}</section>
               <section><small>Shop by style</small>{Object.keys(categories).map(c=><a key={c} href={"/styles/"+c.toLowerCase()}>{c}</a>)}</section>
               <a href="/lookbook"><img src="/campaign.webp" alt=""/>The lookbook ↗</a>
             </div>
           </details>
-          <a href="/collection?sort=new">New in</a>
-          <a href="/brands">Brands</a><a href="/lookbook">Lookbook</a><a href="/studio">Studio</a>
+          <a href="/collection?sort=new">{translate("New in")}</a>
+          <a href="/brands">{translate("Brands")}</a><a href="/lookbook">Lookbook</a><a href="/studio">Studio</a>
         </nav>
         <div className="options">
+          <button className="regionButton" aria-label="Shopping preferences" onClick={()=>regionDialog.current?.showModal()}>{market.country} <span>· {market.currency}</span></button>
           <a aria-label="Search" href="/collection?search">
             <Search />
           </a>
@@ -488,8 +557,9 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
           </button>
         </div>
       </header>
-      {menu && <aside><a href="/collection?sort=new">New in</a>{shopLinks}{nav}</aside>}
-      <main>
+      {menu && <aside><a href="/collection?sort=new">{translate("New in")}</a>{shopLinks}{nav}</aside>}
+      <main data-source={catalog.source}>
+        {(!home && (catalog.source==="offline"||currencies[market.country]!==market.currency)) && <p className="marketNotice">Local pricing unavailable · Showing USD</p>}
         {!path ? null : home ? (
           <>
             <section className={"hero slide"+slide}>
@@ -517,10 +587,10 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
                 <div className="tag">{slide ? "In good company." : "Shaped by light."}</div>
                 <div className="actions">
                   <a href="/collection">
-                    Explore collection <ArrowUpRight />
+                    {translate("Explore collection")} <ArrowUpRight />
                   </a>
                   <a href="/studio">
-                    Enter Studio <ArrowUpRight />
+                    {translate("Enter Studio")} <ArrowUpRight />
                   </a>
                 </div>
               </div>
@@ -557,7 +627,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
               <div><small>Style guide / 01</small><h2>Personal style</h2><span>Explore five ways to dress <ArrowUpRight/></span></div>
             </a>
             <section className="edit">
-              <div className="row"><h2>New in</h2><a href="/collection?sort=new">View latest <ArrowUpRight/></a></div>
+              <div className="row"><h2>{translate("New in")}</h2><a href="/collection?sort=new">View latest <ArrowUpRight/></a></div>
               {grid([109, 106, 108, 110])}
               <div className="departments">{shopLinks}</div>
             </section>
@@ -590,14 +660,14 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
         ) : path==="/styles" ? <><Styles/><GroupStory/><Gallery/></> : section ? <><Styles current={section}/><Gallery style={section}/><section className="pad"><h2>Shop the pieces</h2>{grid(Array.from(new Set(categories[section].flatMap(n=>looks[n]))))}</section></> : (path === "/collection" || department) ? (
           <section className={"pad catalogue"+(onModel?" modelGrid":"")}>
             <div className="collectionTitle">
-              <h1>{department||(sort==="new"?"New in":"Collection")}</h1>
+              <h1>{translate(department||(sort==="new"?"New in":"Collection"))}</h1>
               {filtered.length>0 && <button onClick={()=>{focus(0);setPieceOnly(false);setAdded("");viewer.current?.showModal()}}>
                 <Maximize2/> Full screen
               </button>}
             </div>
-            <div className="shopStrip"><a href="/collection">All pieces</a>{shopLinks}</div>
+            <div className="shopStrip"><a href="/collection">{translate("All pieces")}</a>{shopLinks}</div>
             <div className="toolbar">
-              <button onClick={()=>filters.current?.showModal()}><SlidersHorizontal/> Filters {[cat,line,tone,search].filter(Boolean).length||""}</button>
+              <button onClick={()=>filters.current?.showModal()}><SlidersHorizontal/> {translate("Filters")} {[cat,line,tone,search].filter(Boolean).length||""}</button>
               <span aria-live="polite">{filtered.length} pieces</span>
               {!tone && filtered.some(x=>looks[findLook(x.id)]?.includes(x.id)) &&
                 <div className="viewMode">
@@ -677,7 +747,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
                   <div className="viewerInfo">
                     <small>{featured.brand}</small>
                     <h2>{featured.name}</h2>
-                    <div>${featured.price} USD · {featured.fabric}</div>
+                    <div>{money(featured.price)} · {featured.fabric}</div>
                     <p>{featured.detail}</p>
                     <div className="viewerBuy">Quick add · {featuredColor}</div>
                     <div className="viewerSizes">{featured.sizes.map(size=>
@@ -762,7 +832,7 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
                   {p.fabric} · Inspect material ↗
                 </a>}
                 <button className="cta" onClick={() => add(look)}>
-                  Add look　${total(look)}
+                  Add look　{money(total(look))}
                 </button>
                 <button
                   onClick={() => {
@@ -839,9 +909,10 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
               {done
                 ? "Demo complete"
                 : path === "/cart"
-                  ? "Shopping bag"
+                  ? translate("Shopping bag")
                   : "Demo checkout"}
             </h1>
+            <button onClick={()=>regionDialog.current?.showModal()}>{names.of(market.country)} · {market.currency} ⌄</button>
             {bag.map((x, i) => (
               <div key={i} className="row">
                 <a href={"/product/" + P[x.id].slug}>
@@ -871,15 +942,15 @@ export default function Store({catalog}:{catalog:import("./catalog").Catalog}) {
                     ),
                   )}
                 </div>
-                ${x.q * P[x.id].price}
+                {money(x.q * P[x.id].price)}
               </div>
             ))}
             {bag.length ? (
               <>
-                <h2>Total　${total(bag)}</h2>
+                <h2>Total　{money(total(bag))}</h2>
                 {path === "/cart" ? (
                   <a className="cta" href="/checkout">
-                    Checkout ↗
+                    {translate("Checkout")} ↗
                   </a>
                 ) : (
                   <form

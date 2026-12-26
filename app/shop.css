@@ -219,3 +219,12 @@ footer summary{padding:0}
  .viewerBuy{margin:14px 0 8px}
  .viewerSizes button{min-width:36px;flex:auto}
 }
+.loadingMarket{display:grid;place-content:center;justify-items:center;gap:22px;background:#181714;height:100svh}
+.loadingMarket img{width:180px}
+.loadingMarket progress{height:2px;accent-color:white}
+.market label{display:block;margin:26px 0}
+.market select{display:block;width:100%;font-size:16px}
+.marketNotice{margin:10px auto;text-align:center}
+.regionButton{white-space:nowrap;font-size:12px}
+@media(max-width:1120px){.regionButton span{display:none}}
+@media(max-width:650px){header .options{gap:9px}.departments{flex-wrap:wrap}.catalogue .shopStrip{scrollbar-width:thin}}

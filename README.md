@@ -2,7 +2,11 @@
 
 [Visit the public storefront](https://fioye3d.github.io/SOLEN/)
 
-The GitHub Pages preview runs independently of the development computer. It uses the bundled catalogue, browser storage, and browser-side 4K resizing. Checkout is simulated. The full Next.js server and Supabase integration remain available in the main project.
+The GitHub Pages preview loads published products and brands from the public Supabase storefront Edge Function. Database queries run with anonymous permissions. If the service is unavailable, the preview uses a bundled USD catalogue. Shopping bags and preferences stay in the browser. Checkout is simulated. Live commerce requires a merchant account and a commerce-compatible host.
+
+[Women’s wear](https://fioye3d.github.io/SOLEN/womenswear/) includes selected shared styles. The country menu uses your browser time zone and locale until you choose a delivery country. The currency follows that country where supported, with a USD fallback. Core shopping labels support English, Spanish, French and Portuguese. Product copy remains in English.
+
+Country and currency data come from [Unicode CLDR](docs/cldr-license.txt) and the public-domain IANA zone table. Conversion uses [ExchangeRate-API](https://www.exchangerate-api.com/). Run `node scripts/market-check.mjs` to test regional pricing on the public preview with Microsoft Edge.
 
 To refresh the static build, run `pnpm build` followed by `node scripts/pages.mjs` with Node 24. Publish the contents of `tools/pages` to the root of the `gh-pages` branch. Changes to `main` alone do not update the preview.
 
@@ -31,7 +35,7 @@ Studio loads one complete generated photograph for each alternate outfit colour 
 
 Run `node scripts/check-fits.mjs` to verify the 420 alternate front views against the product palettes and outfit definitions.
 
-The sample catalog includes **103 pieces**, **90 looks** and **270 pose images** across Corporate, Casual, Streetwear, Sport and Experimental. The searchable directory has 182 entries including SOLEN Designs and Unbranded.
+The sample catalog includes **112 pieces**, **90 looks** and **270 pose images** across Corporate, Casual, Streetwear, Sport and Experimental. The searchable directory has 182 entries including SOLEN Designs and Unbranded.
 
 > [!IMPORTANT]
 > This is a working prototype. Third-party directory entries do not imply stock or retail partnerships. Checkout is simulated. Sizing and recoloring are visual estimates based on generated photographs. Confirm measurements, materials and supplier rights before selling.

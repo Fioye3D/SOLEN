@@ -50,7 +50,7 @@ for(const file of ['store.tsx','looks.tsx','fitting.tsx','brand-directory.tsx','
  const js=ts.transpileModule(setup+src,{fileName:file,compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext,jsx:ts.JsxEmit.React,jsxFactory:'element',jsxFragmentFactory:'React.Fragment'}}).outputText;
  fs.writeFileSync(temp+'/'+file.split('.')[0]+'.js',js);
 }
-for(const file of ['frames.json','directory.json','brands.json'])fs.copyFileSync('app/'+file,temp+'/'+file);
+for(const file of ['markets.json','frames.json','directory.json','brands.json'])fs.copyFileSync('app/'+file,temp+'/'+file);
 fs.writeFileSync(temp+'/index.js',`
 import React from "react";
 import {createRoot} from "react-dom/client";
@@ -62,7 +62,7 @@ createRoot(document.getElementById("app")).render(React.createElement(Store,{cat
 `);
 await new Promise((resolve,reject)=>webpack({mode:"production",entry:temp+"/index.js",output:{path:out,filename:"shop.js"},optimization:{minimize:false}},(err,stats)=>err||stats.hasErrors()?reject(err||Error(stats.toString({all:false,errors:true}))):resolve()));
 const html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SOLEN — Form / Light</title><link rel="stylesheet" href="/SOLEN/shop.css"><div id="app"></div><script src="/SOLEN/shop.js"></script></html>';
-const routes=['','collection','studio','lookbook','material-lab','wishlist','cart','checkout','about','styles','brands','menswear','shoes','bags','accessories',...['corporate','casual','streetwear','sport','experimental'].map(s=>'styles/'+s),...products.map(p=>'product/'+p.slug)];
+const routes=['','collection','studio','lookbook','material-lab','wishlist','cart','checkout','about','styles','brands','menswear','womenswear','shoes','bags','accessories',...['corporate','casual','streetwear','sport','experimental'].map(s=>'styles/'+s),...products.map(p=>'product/'+p.slug)];
 for(const route of routes){
  fs.mkdirSync(path.join(out,route),{recursive:true});
  write(route+'/index.html',html);
