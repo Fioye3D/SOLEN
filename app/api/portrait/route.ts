@@ -3,7 +3,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const cache = new Map<string, Promise<ArrayBuffer>>();
-const pattern = /^\/(?:fits\/\d{2}(?:-[A-Za-z]+){1,3}|hd\/(?:back-|turn-)?\d{2}|editorial\/\d{2})\.webp$/;
+const pattern = /^\/(?:fits\/\d{2}(?:-[A-Za-z]+){1,3}|hd\/(?:back-|turn-)?\d{2}|editorial\/\d{2,3})\.webp$/;
 
 async function render(file: Buffer, height: number) {
   const output = await sharp(file)

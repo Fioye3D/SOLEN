@@ -84,15 +84,32 @@ export default function Store({catalog}:{catalog:Catalog}){
     const locale=new Intl.Locale(navigator.language||"en-US");
     let country=zones[Intl.DateTimeFormat().resolvedOptions().timeZone]||locale.region||"US";
     let language=locale.language;
+    let manual=false;
     try{
       const saved=JSON.parse(localStorage.getItem("solen-market")||"null");
-      if(saved && currencies[saved.country]){country=saved.country;language=saved.language}
+      if(saved && currencies[saved.country]){country=saved.country;language=saved.language;manual=true}
     }catch{}
     if(!["en","es","fr","pt"].includes(language))language="en";
-    const currency=currencies[country]||"USD";
+    async function locate(){
+      if(manual)return;
+      try{
+        const cached=JSON.parse(sessionStorage.getItem("solen-country")||"null");
+        if(cached && cached.until>Date.now() && currencies[cached.country]){country=cached.country;return}
+        const response=await fetch("https://api.country.is/",{credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(3000)});
+        const code=(await response.json()).country;
+        if(/^[A-Z]{2}$/.test(code)&&currencies[code]){
+          country=code;
+          sessionStorage.setItem("solen-country",JSON.stringify({country,until:Date.now()+1800000}));
+        }
+      }catch{/* Keep the device estimate when lookup is blocked. */}
+    }
+    let currency=currencies[country]||"USD";
     const timer=setTimeout(()=>controller.abort(),8500);
     let active=true;
-    fetch("https://aycofwbntzwvjlazqaow.supabase.co/functions/v1/storefront?currency="+currency,{signal:controller.signal})
+    locate().then(()=>{
+      currency=currencies[country]||"USD";
+      return fetch("https://aycofwbntzwvjlazqaow.supabase.co/functions/v1/storefront?currency="+currency,{signal:controller.signal});
+    })
       .then(r=>r.json()).then(data=>{
         if(data.source!=="supabase"||!Array.isArray(data.brands)||data.products.length!==defaults.length||
           ![currency,"USD"].includes(data.currency)||data.products.some((x:{id:number;price:number},i:number)=>x.id!==i||!Number.isFinite(x.price)||x.price<0))throw Error();
@@ -105,6 +122,9 @@ export default function Store({catalog}:{catalog:Catalog}){
   return <Shop {...live}/>;
 }
 function Shop({catalog,market}:{catalog:Catalog;market:Market}){
+  const finder=useRef<HTMLDialogElement>(null);
+  const [term,typeTerm]=useState("");
+  const [scope,scopeTo]=useState("All");
   const regionDialog=useRef<HTMLDialogElement>(null);
   const [country,setCountry]=useState(market.country);
   const [language,setLanguage]=useState(market.language);
@@ -125,8 +145,9 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
         <option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option>
       </select>
     </label>
-    <p>We suggest a country from your device’s time zone and language. Choose your delivery country to update prices. Unavailable currencies use USD.</p>
+    <p>Country.is estimates your country using your IP address. If unavailable, we use your device time zone and language. Choose your delivery country to update prices. Unavailable currencies use USD.</p>
     <button className="cta" onClick={()=>{localStorage.setItem("solen-market",JSON.stringify({country,language}));location.reload()}}>{translate("Apply")} · {currencies[country]} <ArrowRight/></button>
+    <button className="row" onClick={()=>{localStorage.removeItem("solen-market");sessionStorage.removeItem("solen-country");location.reload()}}>Detect my country automatically ↗</button>
     <a href="https://www.exchangerate-api.com/">Rates by ExchangeRate-API</a>
   </dialog>;
   const P = useMemo(() => catalog.products.map(row => ({...defaults[row.id], ...row})), [catalog.products]);
@@ -209,6 +230,7 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
       path = location.pathname,
       params = new URLSearchParams(location.search);
     route(path);
+    query(params.get("q")||"");
     range(params.get("line") || "");
     if(params.get("sort")==="new") order("new");
 
@@ -315,6 +337,11 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
   const [added, setAdded] = useState("");
   const viewer = useRef<HTMLDialogElement>(null);
   const gesture = useRef([0,0]);
+  function preview(id:number){
+    if(id>=103)return "/editorial/"+id+".webp";
+    const n=findLook(id);
+    return looks[n]?.includes(id)?campaignShot(n):"";
+  }
   function grid(ids: number[], browse=false) {
     return ids.length ? (
       <div className="gridshop">
@@ -322,7 +349,7 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
           <article key={i}>
             <a href={"/product/" + P[i].slug}>
               <div className="cardPhoto">{shot(i,browse&&tone?tone:undefined)}
-                {!(browse&&tone) && i<103 && looks[findLook(i)]?.includes(i) && <img loading="lazy" className="onBody" alt="" src={campaignShot(findLook(i))}/>}
+                {(!(browse&&tone)||tone===P[i].palette[0]) && preview(i) && <img loading="lazy" className="onBody" alt="" src={preview(i)}/>}
               </div>
               <div className="row">
                 <span><small>{P[i].brand}</small><br/>{P[i].name}</span>
@@ -490,6 +517,9 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
   const department=departments.find(([url])=>url===path)?.[1];
   const mens=[0,1,2,3,4,5,6,7,8,9,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,30,31,32,33,36,38,39,40,41,42,43,44,47,48,49,50,52,53,54,55,57,58,60,61,62,63,64,65,67,68,69,70,71,74,75,76,77,78,79,80,83,90,93,95,100,101];
   const women=[0,1,2,3,4,5,7,8,9,12,13,14,15,16,17,18,19,20,21,23,24,25,26,30,31,32,33,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,96,97,98,99,100,101,102];
+  const matches=(x:typeof p,q:string)=>q.toLowerCase().trim().split(/\s+/).every(word=>
+    [x.name,x.fabric,x.slot,x.brand,...x.palette,x.slot==="Bag"?"bags":""].join(" ").toLowerCase().includes(word));
+  const suggestions=P.filter(x=>(scope==="All" || (scope==="Women"?women:mens).includes(x.id) )&&matches(x,term)).reverse();
   const filtered = P.filter(
     (x) =>
       (path==="/womenswear" ? women.includes(x.id) : path==="/menswear" ? mens.includes(x.id) : path==="/bags" ? x.slot==="Bag" :
@@ -504,14 +534,10 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
             : line === "New forms"
               ? x.id >= 36 && x.id < 57
               : line==="Colour studies"?x.id>=57&&x.id<84:line==="Experimental"?x.id>=84&&x.id<93:x.id>=93&&x.id<103)) &&
-      [x.name, x.fabric, x.slot, x.brand]
-        .join(" ")
-        .toLowerCase()
-        .includes(search.trim().toLowerCase()),
+      matches(x,search),
   ).sort((a,b)=>sort==="low"?a.price-b.price:sort==="high"?b.price-a.price:sort==="new"?b.id-a.id:0);
   const featured = filtered[focusIndex] || filtered[0];
-  const featuredLook = featured && findLook(featured.id);
-  const hasLook = featured && looks[featuredLook]?.includes(featured.id);
+  const hasLook = featured && preview(featured.id);
   const featuredColor = tone || featured?.palette[0];
   function step(direction:number) {
     focus(i=>(i+direction+filtered.length)%filtered.length);
@@ -521,6 +547,22 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
   return (
     <>
       {preferences}
+      <dialog className="finder" aria-label="Search SOLEN" ref={finder}>
+        <div className="finderTop">
+          <div className="finderScopes">{["All","Women","Men"].map(v=><button key={v} aria-pressed={scope===v} onClick={()=>scopeTo(v)}>{v}</button>)}</div>
+          <form action={scope==="Women"?"/womenswear/":scope==="Men"?"/menswear/":"/collection/"} onSubmit={e=>{
+            e.preventDefault();
+            if(suggestions.length)finder.current?.querySelector<HTMLAnchorElement>(".seeResults")?.click()
+          }}>
+            <Search/><input type="search" value={term} onChange={e=>typeTerm(e.target.value)} aria-label="Search catalogue" placeholder="Search brands, pieces and colours"/>
+          </form>
+          <button aria-label="Close search" onClick={()=>finder.current?.close()}><X/></button>
+        </div>
+        <div className="row"><small aria-live="polite">{term?suggestions.length+" results":"New in"}</small>
+        {suggestions.length>0 && <a className="seeResults" href={(scope==="Women"?"/womenswear":scope==="Men"?"/menswear":"/collection")+"?sort=new&q="+encodeURIComponent(term)}>View all ↗</a>}</div>
+        <div className="resultsRail" key={scope+term}>{suggestions.slice(0,12).map(x=><a key={x.id} href={"/product/"+x.slug}>{shot(x.id)}<strong>{x.name}</strong>{money(x.price)}</a>)}</div>
+        {!suggestions.length && <p>Try a product name, category or colour.</p>}
+      </dialog>
       <header className={home ? "overlay" : ""}>
         <a href="/">
           <img src="/mark.svg" alt="Solen" />
@@ -539,9 +581,9 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
         </nav>
         <div className="options">
           <button className="regionButton" aria-label="Shopping preferences" onClick={()=>regionDialog.current?.showModal()}>{market.country} <span>· {market.currency}</span></button>
-          <a aria-label="Search" href="/collection?search">
-            <Search />
-          </a>
+          <button className="searchTrigger" aria-label="Search" onClick={()=>{finder.current?.showModal();finder.current?.querySelector("input")?.focus()}}>
+            <Search /><span>Search</span>
+          </button>
           <a aria-label="Wishlist" href="/wishlist">
             <Heart />
           </a>
@@ -669,7 +711,7 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
             <div className="toolbar">
               <button onClick={()=>filters.current?.showModal()}><SlidersHorizontal/> {translate("Filters")} {[cat,line,tone,search].filter(Boolean).length||""}</button>
               <span aria-live="polite">{filtered.length} pieces</span>
-              {!tone && filtered.some(x=>looks[findLook(x.id)]?.includes(x.id)) &&
+              {!tone && filtered.some(x=>preview(x.id)) &&
                 <div className="viewMode">
                   <button aria-pressed={!onModel} onClick={()=>showModels(false)}>Items</button>
                   <button aria-pressed={onModel} onClick={()=>showModels(true)}>On model</button>
@@ -729,9 +771,9 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
                     if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-gesture.current[1])) step(dx<0?1:-1);
                   }}>
                   <div className="viewerFrame" key={featured.id+"-"+pieceOnly}
-                    style={hasLook&&!pieceOnly&&!tone?{backgroundImage:"url("+campaignShot(featuredLook)+")"}:undefined}>
+                    style={hasLook&&!pieceOnly&&!tone?{backgroundImage:"url("+hasLook+")"}:undefined}>
                     {hasLook&&!pieceOnly&&!tone
-                      ? <img src={campaignShot(featuredLook)} alt={featured.name+" styled on model"}/>
+                      ? <img src={hasLook} alt={featured.name+" styled on model"}/>
                       : shot(featured.id,featuredColor)}
                   </div>
                   <button className="exitViewer" aria-label="Close full screen" onClick={()=>viewer.current?.close()}><X/></button>
@@ -771,10 +813,10 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
 <div className="productLayout"><div className="galleryPane">
 <div className="imageRail">
 <button aria-label="Item only" aria-pressed={!view} onClick={()=>mode(0)}>{shot(p.id,v.color)}Item only</button>
-{p.id<103 && looks[index].includes(p.id) && <button aria-label="Editorial" aria-pressed={view===4} onClick={()=>mode(4)}><img src={campaignShot(index)} alt=""/>Editorial</button>}
+{preview(p.id) && <button aria-label="Editorial" aria-pressed={view===4} onClick={()=>mode(4)}><img src={preview(p.id)} alt=""/>Editorial</button>}
 {p.id<103 && (wornPhoto?["Front"]:["Front","Stride","Back"]).map((name,i)=><button key={name} aria-label={name} aria-pressed={view===i+1} onClick={()=>mode(i+1)}><img src={wornPhoto||photo(index).replace('/looks/',i===0?'/looks/':i===1?'/looks/turn-':'/looks/back-')} alt=""/></button>)}
 </div>
-<div className="primary">{view===4?<a className="editorialZoom" href={"/api/portrait?size=4k&src="+campaignShot(index)} target="_blank" rel="noopener" aria-label="Open 4K editorial photo"><img className="campaignPortrait" src={"/api/portrait?src="+campaignShot(index)} alt={"Editorial styling for "+p.name}/></a>:view?scene:<button className="zoomButton" aria-label="Enlarge product photo" onClick={()=>zoom.current?.showModal()}>
+<div className="primary">{view===4?<a className="editorialZoom" href={"/api/portrait?size=4k&src="+preview(p.id)} target="_blank" rel="noopener" aria-label="Open 4K editorial photo"><img className="campaignPortrait" src={"/api/portrait?src="+preview(p.id)} alt={"Editorial styling for "+p.name}/></a>:view?scene:<button className="zoomButton" aria-label="Enlarge product photo" onClick={()=>zoom.current?.showModal()}>
   {shot(p.id,v.color)}<ZoomIn/></button>}</div></div>
 <dialog className="zoomPhoto" aria-label={p.name} ref={zoom}>
   <button aria-label="Close enlarged photo" onClick={()=>zoom.current?.close()}><X/></button>

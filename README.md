@@ -4,7 +4,7 @@
 
 The GitHub Pages preview loads published products and brands from the public Supabase storefront Edge Function. Database queries run with anonymous permissions. If the service is unavailable, the preview uses a bundled USD catalogue. Shopping bags and preferences stay in the browser. Checkout is simulated. Live commerce requires a merchant account and a commerce-compatible host.
 
-[Women’s wear](https://fioye3d.github.io/SOLEN/womenswear/) includes selected shared styles. The country menu uses your browser time zone and locale until you choose a delivery country. The currency follows that country where supported, with a USD fallback. Core shopping labels support English, Spanish, French and Portuguese. Product copy remains in English.
+[Women’s wear](https://fioye3d.github.io/SOLEN/womenswear/) includes selected shared styles. The country menu estimates your country via Country.is using your IP address, with browser time zone and locale as fallbacks. A manually selected delivery country takes priority. Automatic estimates are cached in session storage for 30 minutes. The currency follows that country where supported, with a USD fallback. Core shopping labels support English, Spanish, French and Portuguese. Product copy remains in English.
 
 Country and currency data come from [Unicode CLDR](docs/cldr-license.txt) and the public-domain IANA zone table. Conversion uses [ExchangeRate-API](https://www.exchangerate-api.com/). Run `node scripts/market-check.mjs` to test regional pricing on the public preview with Microsoft Edge.
 

@@ -228,3 +228,20 @@ footer summary{padding:0}
 .regionButton{white-space:nowrap;font-size:12px}
 @media(max-width:1120px){.regionButton span{display:none}}
 @media(max-width:650px){header .options{gap:9px}.departments{flex-wrap:wrap}.catalogue .shopStrip{scrollbar-width:thin}}
+.searchTrigger,.finderTop,.finderTop form,.finderScopes{display:flex;align-items:center;gap:12px}
+.searchTrigger{padding:9px 0;border-bottom:1px solid;min-width:110px}
+.finder[open]{margin:0;width:100%;max-width:100%;padding:28px 4vw 36px;max-height:88dvh;background:#faf9f6;animation:appear .2s ease-out}
+.finderTop{gap:24px}
+.finderScopes{gap:26px}
+.finderScopes button{padding:14px 0;border-bottom:2px solid transparent}
+.finderScopes [aria-pressed=true]{border-color:currentColor}
+.finderTop form{flex:1;margin-left:auto;max-width:560px;border-bottom:1px solid}
+.finderTop input{border:0;width:100%;min-width:0;font-size:16px}
+.finder .row{padding:28px 0 16px}
+.resultsRail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:18px}
+.resultsRail a{flex:0 0 clamp(144px,13vw,235px);scroll-snap-align:start;font-size:13px}
+.resultsRail .piecePhoto{aspect-ratio:1}
+.resultsRail strong{display:block;margin:12px 0 4px}
+@media(max-width:1200px){.searchTrigger{min-width:0;border:0}.searchTrigger span{display:none}}
+@media(max-width:680px){.finderTop{flex-wrap:wrap;gap:12px}.finderScopes{order:3;width:100%}.finder[open]{padding:14px 4vw}.finder .row{padding:16px 0}.finderTop input{font-size:16px}.resultsRail a{flex-basis:40vw}}
+@media(prefers-reduced-motion:reduce){.finder[open]{animation:none}}

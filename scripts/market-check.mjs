@@ -12,6 +12,7 @@ try{
    assert.ok((await page.locator('.regionButton').textContent()).includes(unit));
    console.log(unit,await page.locator('h1').first().innerText());
  }
+ await page.route('https://api.country.is/',route=>route.fulfill({json:{country:'NG'}}));
  await page.goto(base+'womenswear/',{waitUntil:'domcontentloaded'});
  await check('NGN');
  const card=page.locator('.gridshop article').first();
