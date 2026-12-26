@@ -20267,10 +20267,44 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
 
 //# sourceMappingURL=createLucideIcon.mjs.map
 
-;// ./node_modules/.pnpm/lucide-react@1.94.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/esm/icons/heart.mjs
+;// ./node_modules/.pnpm/lucide-react@1.94.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/esm/icons/x.mjs
 
 
 const __iconData = {
+  name: "x",
+  size: 24,
+  node: [
+    ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
+    ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
+  ]
+};
+__iconData.node;
+const X = createLucideIcon(__iconData);
+
+
+//# sourceMappingURL=x.mjs.map
+
+;// ./node_modules/.pnpm/lucide-react@1.94.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs
+
+
+const arrow_right_iconData = {
+  name: "arrow-right",
+  size: 24,
+  node: [
+    ["path", { d: "M5 12h14", key: "1ays0h" }],
+    ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
+  ]
+};
+arrow_right_iconData.node;
+const ArrowRight = createLucideIcon(arrow_right_iconData);
+
+
+//# sourceMappingURL=arrow-right.mjs.map
+
+;// ./node_modules/.pnpm/lucide-react@1.94.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/esm/icons/heart.mjs
+
+
+const heart_iconData = {
   name: "heart",
   size: 24,
   node: [
@@ -20283,8 +20317,8 @@ const __iconData = {
     ]
   ]
 };
-__iconData.node;
-const Heart = createLucideIcon(__iconData);
+heart_iconData.node;
+const Heart = createLucideIcon(heart_iconData);
 
 
 //# sourceMappingURL=heart.mjs.map
@@ -20307,23 +20341,6 @@ const Maximize2 = createLucideIcon(maximize_2_iconData);
 
 
 //# sourceMappingURL=maximize-2.mjs.map
-
-;// ./node_modules/.pnpm/lucide-react@1.94.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/esm/icons/x.mjs
-
-
-const x_iconData = {
-  name: "x",
-  size: 24,
-  node: [
-    ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
-    ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
-  ]
-};
-x_iconData.node;
-const X = createLucideIcon(x_iconData);
-
-
-//# sourceMappingURL=x.mjs.map
 
 ;// ./node_modules/.pnpm/lucide-react@1.94.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs
 
@@ -20490,23 +20507,6 @@ const ArrowLeft = createLucideIcon(arrow_left_iconData);
 
 
 //# sourceMappingURL=arrow-left.mjs.map
-
-;// ./node_modules/.pnpm/lucide-react@1.94.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs
-
-
-const arrow_right_iconData = {
-  name: "arrow-right",
-  size: 24,
-  node: [
-    ["path", { d: "M5 12h14", key: "1ays0h" }],
-    ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
-  ]
-};
-arrow_right_iconData.node;
-const ArrowRight = createLucideIcon(arrow_right_iconData);
-
-
-//# sourceMappingURL=arrow-right.mjs.map
 
 ;// ./node_modules/.pnpm/lucide-react@1.94.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
 
@@ -28121,6 +28121,8 @@ function Lab({ selected: x }) {
             ". Colors are digital approximations."));
 }
 
+;// ./tools/pages-src/markets.json
+const markets_namespaceObject = /*#__PURE__*/JSON.parse('{"q":{"AC":"SHP","AD":"EUR","AE":"AED","AF":"AFN","AG":"XCD","AI":"XCD","AL":"ALL","AM":"AMD","AO":"AOA","AR":"ARS","AS":"USD","AT":"EUR","AU":"AUD","AW":"AWG","AX":"EUR","AZ":"AZN","BA":"BAM","BB":"BBD","BD":"BDT","BE":"EUR","BF":"XOF","BG":"EUR","BH":"BHD","BI":"BIF","BJ":"XOF","BL":"EUR","BM":"BMD","BN":"BND","BO":"BOB","BQ":"USD","BR":"BRL","BS":"BSD","BT":"BTN","BV":"NOK","BW":"BWP","BY":"BYN","BZ":"BZD","CA":"CAD","CC":"AUD","CD":"CDF","CF":"XAF","CG":"XAF","CH":"CHF","CI":"XOF","CK":"NZD","CL":"CLP","CM":"XAF","CN":"CNY","CO":"COP","CR":"CRC","CU":"CUP","CV":"CVE","CW":"XCG","CX":"AUD","CY":"EUR","CZ":"CZK","DE":"EUR","DG":"USD","DJ":"DJF","DK":"DKK","DM":"XCD","DO":"DOP","DZ":"DZD","EA":"EUR","EC":"USD","EE":"EUR","EG":"EGP","EH":"MAD","ER":"ERN","ES":"EUR","ET":"ETB","EU":"EUR","FI":"EUR","FJ":"FJD","FK":"FKP","FM":"USD","FO":"DKK","FR":"EUR","GA":"XAF","GB":"GBP","GD":"XCD","GE":"GEL","GF":"EUR","GG":"GBP","GH":"GHS","GI":"GIP","GL":"DKK","GM":"GMD","GN":"GNF","GP":"EUR","GQ":"XAF","GR":"EUR","GS":"GBP","GT":"GTQ","GU":"USD","GW":"XOF","GY":"GYD","HK":"HKD","HM":"AUD","HN":"HNL","HR":"EUR","HT":"HTG","HU":"HUF","IC":"EUR","ID":"IDR","IE":"EUR","IL":"ILS","IM":"GBP","IN":"INR","IO":"USD","IQ":"IQD","IR":"IRR","IS":"ISK","IT":"EUR","JE":"GBP","JM":"JMD","JO":"JOD","JP":"JPY","KE":"KES","KG":"KGS","KH":"KHR","KI":"AUD","KM":"KMF","KN":"XCD","KP":"KPW","KR":"KRW","KW":"KWD","KY":"KYD","KZ":"KZT","LA":"LAK","LB":"LBP","LC":"XCD","LI":"CHF","LK":"LKR","LR":"LRD","LS":"ZAR","LT":"EUR","LU":"EUR","LV":"EUR","LY":"LYD","MA":"MAD","MC":"EUR","MD":"MDL","ME":"EUR","MF":"EUR","MG":"MGA","MH":"USD","MK":"MKD","ML":"XOF","MM":"MMK","MN":"MNT","MO":"MOP","MP":"USD","MQ":"EUR","MR":"MRU","MS":"XCD","MT":"EUR","MU":"MUR","MV":"MVR","MW":"MWK","MX":"MXN","MY":"MYR","MZ":"MZN","NA":"NAD","NC":"XPF","NE":"XOF","NF":"AUD","NG":"NGN","NI":"NIO","NL":"EUR","NO":"NOK","NP":"NPR","NR":"AUD","NU":"NZD","NZ":"NZD","OM":"OMR","PA":"PAB","PE":"PEN","PF":"XPF","PG":"PGK","PH":"PHP","PK":"PKR","PL":"PLN","PM":"EUR","PN":"NZD","PR":"USD","PS":"ILS","PT":"EUR","PW":"USD","PY":"PYG","QA":"QAR","RE":"EUR","RO":"RON","RS":"RSD","RU":"RUB","RW":"RWF","SA":"SAR","SB":"SBD","SC":"SCR","SD":"SDG","SE":"SEK","SG":"SGD","SH":"SHP","SI":"EUR","SJ":"NOK","SK":"EUR","SL":"SLE","SM":"EUR","SN":"XOF","SO":"SOS","SR":"SRD","SS":"SSP","ST":"STN","SV":"USD","SX":"XCG","SY":"SYP","SZ":"SZL","TA":"GBP","TC":"USD","TD":"XAF","TF":"EUR","TG":"XOF","TH":"THB","TJ":"TJS","TK":"NZD","TL":"USD","TM":"TMT","TN":"TND","TO":"TOP","TR":"TRY","TT":"TTD","TV":"AUD","TW":"TWD","TZ":"TZS","UA":"UAH","UG":"UGX","UM":"USD","US":"USD","UY":"UYU","UZ":"UZS","VA":"EUR","VC":"XCD","VE":"VES","VG":"USD","VI":"USD","VN":"VND","VU":"VUV","WF":"XPF","WS":"WST","XK":"EUR","YE":"YER","YT":"EUR","ZA":"ZAR","ZM":"ZMW","ZW":"ZWG"},"Q":{"Europe/Andorra":"AD","Asia/Dubai":"AE","Asia/Kabul":"AF","America/Antigua":"AG","America/Anguilla":"AI","Europe/Tirane":"AL","Asia/Yerevan":"AM","Africa/Luanda":"AO","America/Argentina/Buenos_Aires":"AR","America/Buenos_Aires":"AR","America/Argentina/Cordoba":"AR","America/Cordoba":"AR","America/Argentina/Salta":"AR","America/Argentina/Jujuy":"AR","America/Jujuy":"AR","America/Argentina/Tucuman":"AR","America/Argentina/Catamarca":"AR","America/Catamarca":"AR","America/Argentina/La_Rioja":"AR","America/Argentina/San_Juan":"AR","America/Argentina/Mendoza":"AR","America/Mendoza":"AR","America/Argentina/San_Luis":"AR","America/Argentina/Rio_Gallegos":"AR","America/Argentina/Ushuaia":"AR","Pacific/Pago_Pago":"AS","Europe/Vienna":"AT","Australia/Lord_Howe":"AU","Antarctica/Macquarie":"AU","Australia/Hobart":"AU","Australia/Melbourne":"AU","Australia/Sydney":"AU","Australia/Broken_Hill":"AU","Australia/Brisbane":"AU","Australia/Lindeman":"AU","Australia/Adelaide":"AU","Australia/Darwin":"AU","Australia/Perth":"AU","Australia/Eucla":"AU","America/Aruba":"AW","Europe/Mariehamn":"AX","Asia/Baku":"AZ","Europe/Sarajevo":"BA","America/Barbados":"BB","Asia/Dhaka":"BD","Europe/Brussels":"BE","Africa/Ouagadougou":"BF","Europe/Sofia":"BG","Asia/Bahrain":"BH","Africa/Bujumbura":"BI","Africa/Porto-Novo":"BJ","America/St_Barthelemy":"BL","Atlantic/Bermuda":"BM","Asia/Brunei":"BN","America/La_Paz":"BO","America/Kralendijk":"BQ","America/Noronha":"BR","America/Belem":"BR","America/Fortaleza":"BR","America/Recife":"BR","America/Araguaina":"BR","America/Maceio":"BR","America/Bahia":"BR","America/Sao_Paulo":"BR","America/Campo_Grande":"BR","America/Cuiaba":"BR","America/Santarem":"BR","America/Porto_Velho":"BR","America/Boa_Vista":"BR","America/Manaus":"BR","America/Eirunepe":"BR","America/Rio_Branco":"BR","America/Nassau":"BS","Asia/Thimphu":"BT","Africa/Gaborone":"BW","Europe/Minsk":"BY","America/Belize":"BZ","America/St_Johns":"CA","America/Halifax":"CA","America/Glace_Bay":"CA","America/Moncton":"CA","America/Goose_Bay":"CA","America/Blanc-Sablon":"CA","America/Toronto":"CA","America/Iqaluit":"CA","America/Atikokan":"CA","America/Coral_Harbour":"CA","America/Winnipeg":"CA","America/Resolute":"CA","America/Rankin_Inlet":"CA","America/Regina":"CA","America/Swift_Current":"CA","America/Edmonton":"CA","America/Cambridge_Bay":"CA","America/Inuvik":"CA","America/Vancouver":"CA","America/Creston":"CA","America/Dawson_Creek":"CA","America/Fort_Nelson":"CA","America/Whitehorse":"CA","America/Dawson":"CA","Indian/Cocos":"CC","Africa/Kinshasa":"CD","Africa/Lubumbashi":"CD","Africa/Bangui":"CF","Africa/Brazzaville":"CG","Europe/Zurich":"CH","Africa/Abidjan":"CI","Pacific/Rarotonga":"CK","America/Santiago":"CL","America/Coyhaique":"CL","America/Punta_Arenas":"CL","Pacific/Easter":"CL","Africa/Douala":"CM","Asia/Shanghai":"CN","Asia/Urumqi":"CN","America/Bogota":"CO","America/Costa_Rica":"CR","America/Havana":"CU","Atlantic/Cape_Verde":"CV","America/Curacao":"CW","Indian/Christmas":"CX","Asia/Nicosia":"CY","Asia/Famagusta":"CY","Europe/Prague":"CZ","Europe/Berlin":"DE","Europe/Busingen":"DE","Africa/Djibouti":"DJ","Europe/Copenhagen":"DK","America/Dominica":"DM","America/Santo_Domingo":"DO","Africa/Algiers":"DZ","America/Guayaquil":"EC","Pacific/Galapagos":"EC","Europe/Tallinn":"EE","Africa/Cairo":"EG","Africa/El_Aaiun":"EH","Africa/Asmara":"ER","Africa/Asmera":"ER","Europe/Madrid":"ES","Africa/Ceuta":"ES","Atlantic/Canary":"ES","Africa/Addis_Ababa":"ET","Europe/Helsinki":"FI","Pacific/Fiji":"FJ","Atlantic/Stanley":"FK","Pacific/Chuuk":"FM","Pacific/Truk":"FM","Pacific/Pohnpei":"FM","Pacific/Ponape":"FM","Pacific/Kosrae":"FM","Atlantic/Faroe":"FO","Atlantic/Faeroe":"FO","Europe/Paris":"FR","Africa/Libreville":"GA","Europe/London":"GB","America/Grenada":"GD","Asia/Tbilisi":"GE","America/Cayenne":"GF","Europe/Guernsey":"GG","Africa/Accra":"GH","Europe/Gibraltar":"GI","America/Nuuk":"GL","America/Godthab":"GL","America/Danmarkshavn":"GL","America/Scoresbysund":"GL","America/Thule":"GL","Africa/Banjul":"GM","Africa/Conakry":"GN","America/Guadeloupe":"GP","Africa/Malabo":"GQ","Europe/Athens":"GR","Atlantic/South_Georgia":"GS","America/Guatemala":"GT","Pacific/Guam":"GU","Africa/Bissau":"GW","America/Guyana":"GY","Asia/Hong_Kong":"HK","America/Tegucigalpa":"HN","Europe/Zagreb":"HR","America/Port-au-Prince":"HT","Europe/Budapest":"HU","Asia/Jakarta":"ID","Asia/Pontianak":"ID","Asia/Makassar":"ID","Asia/Jayapura":"ID","Europe/Dublin":"IE","Asia/Jerusalem":"IL","Europe/Isle_of_Man":"IM","Asia/Kolkata":"IN","Asia/Calcutta":"IN","Indian/Chagos":"IO","Asia/Baghdad":"IQ","Asia/Tehran":"IR","Atlantic/Reykjavik":"IS","Europe/Rome":"IT","Europe/Jersey":"JE","America/Jamaica":"JM","Asia/Amman":"JO","Asia/Tokyo":"JP","Africa/Nairobi":"KE","Asia/Bishkek":"KG","Asia/Phnom_Penh":"KH","Pacific/Tarawa":"KI","Pacific/Kanton":"KI","Pacific/Enderbury":"KI","Pacific/Kiritimati":"KI","Indian/Comoro":"KM","America/St_Kitts":"KN","Asia/Pyongyang":"KP","Asia/Seoul":"KR","Asia/Kuwait":"KW","America/Cayman":"KY","Asia/Almaty":"KZ","Asia/Qyzylorda":"KZ","Asia/Qostanay":"KZ","Asia/Aqtobe":"KZ","Asia/Aqtau":"KZ","Asia/Atyrau":"KZ","Asia/Oral":"KZ","Asia/Vientiane":"LA","Asia/Beirut":"LB","America/St_Lucia":"LC","Europe/Vaduz":"LI","Asia/Colombo":"LK","Africa/Monrovia":"LR","Africa/Maseru":"LS","Europe/Vilnius":"LT","Europe/Luxembourg":"LU","Europe/Riga":"LV","Africa/Tripoli":"LY","Africa/Casablanca":"MA","Europe/Monaco":"MC","Europe/Chisinau":"MD","Europe/Podgorica":"ME","America/Marigot":"MF","Indian/Antananarivo":"MG","Pacific/Majuro":"MH","Pacific/Kwajalein":"MH","Europe/Skopje":"MK","Africa/Bamako":"ML","Asia/Yangon":"MM","Asia/Rangoon":"MM","Asia/Ulaanbaatar":"MN","Asia/Hovd":"MN","Asia/Macau":"MO","Pacific/Saipan":"MP","America/Martinique":"MQ","Africa/Nouakchott":"MR","America/Montserrat":"MS","Europe/Malta":"MT","Indian/Mauritius":"MU","Indian/Maldives":"MV","Africa/Blantyre":"MW","America/Mexico_City":"MX","America/Cancun":"MX","America/Merida":"MX","America/Monterrey":"MX","America/Matamoros":"MX","America/Chihuahua":"MX","America/Ciudad_Juarez":"MX","America/Ojinaga":"MX","America/Mazatlan":"MX","America/Bahia_Banderas":"MX","America/Hermosillo":"MX","America/Tijuana":"MX","Asia/Kuala_Lumpur":"MY","Asia/Kuching":"MY","Africa/Maputo":"MZ","Africa/Windhoek":"NA","Pacific/Noumea":"NC","Africa/Niamey":"NE","Pacific/Norfolk":"NF","Africa/Lagos":"NG","America/Managua":"NI","Europe/Amsterdam":"NL","Europe/Oslo":"NO","Asia/Kathmandu":"NP","Asia/Katmandu":"NP","Pacific/Nauru":"NR","Pacific/Niue":"NU","Pacific/Auckland":"NZ","Pacific/Chatham":"NZ","Asia/Muscat":"OM","America/Panama":"PA","America/Lima":"PE","Pacific/Tahiti":"PF","Pacific/Marquesas":"PF","Pacific/Gambier":"PF","Pacific/Port_Moresby":"PG","Pacific/Bougainville":"PG","Asia/Manila":"PH","Asia/Karachi":"PK","Europe/Warsaw":"PL","America/Miquelon":"PM","Pacific/Pitcairn":"PN","America/Puerto_Rico":"PR","Asia/Gaza":"PS","Asia/Hebron":"PS","Europe/Lisbon":"PT","Atlantic/Madeira":"PT","Atlantic/Azores":"PT","Pacific/Palau":"PW","America/Asuncion":"PY","Asia/Qatar":"QA","Indian/Reunion":"RE","Europe/Bucharest":"RO","Europe/Belgrade":"RS","Europe/Kaliningrad":"RU","Europe/Moscow":"RU","Europe/Simferopol":"UA","Europe/Kirov":"RU","Europe/Volgograd":"RU","Europe/Astrakhan":"RU","Europe/Saratov":"RU","Europe/Ulyanovsk":"RU","Europe/Samara":"RU","Asia/Yekaterinburg":"RU","Asia/Omsk":"RU","Asia/Novosibirsk":"RU","Asia/Barnaul":"RU","Asia/Tomsk":"RU","Asia/Novokuznetsk":"RU","Asia/Krasnoyarsk":"RU","Asia/Irkutsk":"RU","Asia/Chita":"RU","Asia/Yakutsk":"RU","Asia/Khandyga":"RU","Asia/Vladivostok":"RU","Asia/Ust-Nera":"RU","Asia/Magadan":"RU","Asia/Sakhalin":"RU","Asia/Srednekolymsk":"RU","Asia/Kamchatka":"RU","Asia/Anadyr":"RU","Africa/Kigali":"RW","Asia/Riyadh":"SA","Pacific/Guadalcanal":"SB","Indian/Mahe":"SC","Africa/Khartoum":"SD","Europe/Stockholm":"SE","Asia/Singapore":"SG","Atlantic/St_Helena":"SH","Europe/Ljubljana":"SI","Arctic/Longyearbyen":"SJ","Europe/Bratislava":"SK","Africa/Freetown":"SL","Europe/San_Marino":"SM","Africa/Dakar":"SN","Africa/Mogadishu":"SO","America/Paramaribo":"SR","Africa/Juba":"SS","Africa/Sao_Tome":"ST","America/El_Salvador":"SV","America/Lower_Princes":"SX","Asia/Damascus":"SY","Africa/Mbabane":"SZ","America/Grand_Turk":"TC","Africa/Ndjamena":"TD","Indian/Kerguelen":"TF","Africa/Lome":"TG","Asia/Bangkok":"TH","Asia/Dushanbe":"TJ","Pacific/Fakaofo":"TK","Asia/Dili":"TL","Asia/Ashgabat":"TM","Africa/Tunis":"TN","Pacific/Tongatapu":"TO","Europe/Istanbul":"TR","America/Port_of_Spain":"TT","Pacific/Funafuti":"TV","Asia/Taipei":"TW","Africa/Dar_es_Salaam":"TZ","Europe/Kyiv":"UA","Europe/Kiev":"UA","Africa/Kampala":"UG","Pacific/Midway":"UM","Pacific/Wake":"UM","America/New_York":"US","America/Detroit":"US","America/Kentucky/Louisville":"US","America/Louisville":"US","America/Kentucky/Monticello":"US","America/Indiana/Indianapolis":"US","America/Indianapolis":"US","America/Indiana/Vincennes":"US","America/Indiana/Winamac":"US","America/Indiana/Marengo":"US","America/Indiana/Petersburg":"US","America/Indiana/Vevay":"US","America/Chicago":"US","America/Indiana/Tell_City":"US","America/Indiana/Knox":"US","America/Menominee":"US","America/North_Dakota/Center":"US","America/North_Dakota/New_Salem":"US","America/North_Dakota/Beulah":"US","America/Denver":"US","America/Boise":"US","America/Phoenix":"US","America/Los_Angeles":"US","America/Anchorage":"US","America/Juneau":"US","America/Sitka":"US","America/Metlakatla":"US","America/Yakutat":"US","America/Nome":"US","America/Adak":"US","Pacific/Honolulu":"US","America/Montevideo":"UY","Asia/Samarkand":"UZ","Asia/Tashkent":"UZ","Europe/Vatican":"VA","America/St_Vincent":"VC","America/Caracas":"VE","America/Tortola":"VG","America/St_Thomas":"VI","Asia/Ho_Chi_Minh":"VN","Asia/Saigon":"VN","Pacific/Efate":"VU","Pacific/Wallis":"WF","Pacific/Apia":"WS","Asia/Aden":"YE","Indian/Mayotte":"YT","Africa/Johannesburg":"ZA","Africa/Lusaka":"ZM","Africa/Harare":"ZW"}}');
 ;// ./tools/pages-src/store.js
 
 const store_base = '/SOLEN';
@@ -28180,9 +28182,8 @@ function update(v) {
     catch { /* Storage disabled. Keep session state. */ }
 }
 const departments = [
-    ["/menswear", "Men’s wear"], ["/bags", "Bags"], ["/shoes", "Shoes"], ["/accessories", "Accessories"]
+    ["/womenswear", "Women’s wear"], ["/menswear", "Men’s wear"], ["/bags", "Bags"], ["/shoes", "Shoes"], ["/accessories", "Accessories"]
 ];
-const shopLinks = departments.map(([url, title]) => store_element("a", { key: url, href: url }, title));
 const links = ["Collection", "Brands", "Styles", "Studio", "Lookbook", "Material Lab", "About"];
 const nav = links.map((l) => (store_element("a", { href: "/" + l.toLowerCase().replace(" ", "-"), key: l }, l)));
 function shot(id, color = products[id].palette[0]) {
@@ -28190,7 +28191,92 @@ function shot(id, color = products[id].palette[0]) {
     const backdrop = frames_namespaceObject[file];
     return store_element("img", { className: "piecePhoto", loading: "lazy", src: "/pieces/" + file, style: backdrop ? { backgroundImage: "linear-gradient(" + backdrop.join(",") + ")" } : undefined, alt: products[id].name + " in " + color });
 }
+
+const currencies = markets_namespaceObject.q;
+const zones = markets_namespaceObject.Q;
+const translations = {
+    "Women’s wear": ["Femme", "Mujer", "Feminino"], "Men’s wear": ["Homme", "Hombre", "Masculino"],
+    Bags: ["Sacs", "Bolsos", "Bolsas"], Shoes: ["Chaussures", "Zapatos", "Calçados"], Accessories: ["Accessoires", "Accesorios", "Acessórios"],
+    Collection: ["Collection", "Colección", "Coleção"], "New in": ["Nouveautés", "Novedades", "Novidades"], Brands: ["Marques", "Marcas", "Marcas"],
+    Shop: ["Boutique", "Tienda", "Loja"], "Add to bag": ["Ajouter au panier", "Añadir a la bolsa", "Adicionar à sacola"],
+    Filters: ["Filtres", "Filtros", "Filtros"], "All pieces": ["Tout", "Todo", "Tudo"], "Shopping bag": ["Panier", "Bolsa", "Sacola"],
+    Checkout: ["Commander", "Pagar", "Finalizar"], "Country or region": ["Pays ou région", "País o región", "País ou região"],
+    Language: ["Langue", "Idioma", "Idioma"], Apply: ["Appliquer", "Aplicar", "Aplicar"], "Explore collection": ["Voir la collection", "Ver colección", "Ver coleção"],
+    "Enter Studio": ["Accéder au Studio", "Entrar al Studio", "Entrar no Studio"]
+};
 function Store({ catalog }) {
+    const [live, setLive] = (0,react.useState)(null);
+    (0,react.useEffect)(() => {
+        const controller = new AbortController();
+        const locale = new Intl.Locale(navigator.language || "en-US");
+        let country = zones[Intl.DateTimeFormat().resolvedOptions().timeZone] || locale.region || "US";
+        let language = locale.language;
+        try {
+            const saved = JSON.parse(localStorage.getItem("solen-market") || "null");
+            if (saved && currencies[saved.country]) {
+                country = saved.country;
+                language = saved.language;
+            }
+        }
+        catch { }
+        if (!["en", "es", "fr", "pt"].includes(language))
+            language = "en";
+        const currency = currencies[country] || "USD";
+        const timer = setTimeout(() => controller.abort(), 8500);
+        let active = true;
+        fetch("https://aycofwbntzwvjlazqaow.supabase.co/functions/v1/storefront?currency=" + currency, { signal: controller.signal })
+            .then(r => r.json()).then(data => {
+            if (data.source !== "supabase" || !Array.isArray(data.brands) || data.products.length !== products.length ||
+                ![currency, "USD"].includes(data.currency) || data.products.some((x, i) => x.id !== i || !Number.isFinite(x.price) || x.price < 0))
+                throw Error();
+            if (active)
+                setLive({ catalog: data, market: { country, language, currency: data.currency } });
+        }).catch(() => { if (active)
+            setLive({ catalog: { ...catalog, source: "offline" }, market: { country, language, currency: "USD" } }); })
+            .finally(() => clearTimeout(timer));
+        return () => { active = false; clearTimeout(timer); controller.abort(); };
+    }, [catalog]);
+    if (!live)
+        return store_element("main", { className: "loadingMarket" },
+            store_element("img", { src: "/mark.svg", alt: "SOLEN" }),
+            store_element("progress", { "aria-label": "Loading shop" }));
+    return store_element(Shop, { ...live });
+}
+function Shop({ catalog, market }) {
+    const regionDialog = (0,react.useRef)(null);
+    const [country, setCountry] = (0,react.useState)(market.country);
+    const [language, setLanguage] = (0,react.useState)(market.language);
+    const translate = (label) => translations[label]?.[["fr", "es", "pt"].indexOf(market.language)] || label;
+    const names = new Intl.DisplayNames([language], { type: "region" });
+    const money = (price) => new Intl.NumberFormat(market.language + "-" + market.country, { style: "currency", currency: market.currency }).format(price);
+    const shopLinks = departments.map(([url, title]) => store_element("a", { key: url, href: url }, translate(title)));
+    (0,react.useEffect)(() => { document.documentElement.lang = market.language; }, [market.language]);
+    const preferences = store_element("dialog", { ref: regionDialog, className: "filterDrawer market", "aria-label": "Shopping preferences" },
+        store_element("div", { className: "row" },
+            store_element("h2", null, translate("Country or region")),
+            store_element("button", { "aria-label": "Close", onClick: () => regionDialog.current?.close() },
+                store_element(X, null))),
+        store_element("label", null,
+            translate("Country or region"),
+            store_element("select", { value: country, onChange: e => setCountry(e.target.value) }, Object.keys(currencies).sort((a, b) => names.of(a).localeCompare(names.of(b), language)).map(c => store_element("option", { key: c, value: c },
+                names.of(c),
+                " \u00B7 ",
+                currencies[c])))),
+        store_element("label", null,
+            translate("Language"),
+            store_element("select", { value: language, onChange: e => setLanguage(e.target.value) },
+                store_element("option", { value: "en" }, "English"),
+                store_element("option", { value: "fr" }, "Fran\u00E7ais"),
+                store_element("option", { value: "es" }, "Espa\u00F1ol"),
+                store_element("option", { value: "pt" }, "Portugu\u00EAs"))),
+        store_element("p", null, "We suggest a country from your device\u2019s time zone and language. Choose your delivery country to update prices. Unavailable currencies use USD."),
+        store_element("button", { className: "cta", onClick: () => { localStorage.setItem("solen-market", JSON.stringify({ country, language })); location.reload(); } },
+            translate("Apply"),
+            " \u00B7 ",
+            currencies[country],
+            " ",
+            store_element(ArrowRight, null)),
+        store_element("a", { href: "https://www.exchangerate-api.com/" }, "Rates by ExchangeRate-API"));
     const P = (0,react.useMemo)(() => catalog.products.map(row => ({ ...products[row.id], ...row })), [catalog.products]);
     const brandPath = (name) => "/brands/" + encodeURIComponent(name);
     function total(a) {
@@ -28359,9 +28445,7 @@ function Store({ catalog }) {
                         store_element("small", null, P[i].brand),
                         store_element("br", null),
                         P[i].name),
-                    store_element("span", null,
-                        "$",
-                        P[i].price))),
+                    store_element("span", null, money(P[i].price)))),
             heart(i),
             browse && store_element("button", { className: "expandPiece", "aria-label": "Explore " + P[i].name, onClick: () => { setQuick(null); focus(position); setPieceOnly(false); setAdded(""); viewer.current?.showModal(); } },
                 store_element(Maximize2, null)),
@@ -28414,9 +28498,7 @@ function Store({ catalog }) {
                 " \u2197"),
             store_element("h2", null, p.name),
             heart(v.id)),
-        "$",
-        p.price,
-        " USD",
+        money(p.price),
         store_element("p", null, p.detail),
         store_element("div", { className: "options" },
             p.palette.map((c) => (store_element("button", { key: c, "aria-label": c, "aria-pressed": c === chosenColor, className: "swatch " + (c === chosenColor ? "chosen" : ""), style: { background: colors[c] }, onClick: () => {
@@ -28436,7 +28518,8 @@ function Store({ catalog }) {
                     } }, ["Short", "Regular", "Long"].map((l) => (store_element("option", { key: l }, l))))),
             store_element("button", { onClick: () => update({ uk: !uk }) }, uk ? "Show standard" : "Show UK sizes"))),
         store_element("button", { className: "cta", onClick: () => add([v]) },
-            "Add to bag ",
+            translate("Add to bag"),
+            " ",
             store_element(Plus, { size: 15 })),
         !studio && p.id < 103 && (store_element("a", { href: "/studio" + args, className: "cta outline" }, "Try in Studio \u2197")),
         !lab && !studio && ownDesign && (store_element("a", { className: "row", href: "/material-lab" + args },
@@ -28453,7 +28536,8 @@ function Store({ catalog }) {
     const section = Object.keys(categories).find(k => path === "/styles/" + k.toLowerCase());
     const department = departments.find(([url]) => url === path)?.[1];
     const mens = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 30, 31, 32, 33, 36, 38, 39, 40, 41, 42, 43, 44, 47, 48, 49, 50, 52, 53, 54, 55, 57, 58, 60, 61, 62, 63, 64, 65, 67, 68, 69, 70, 71, 74, 75, 76, 77, 78, 79, 80, 83, 90, 93, 95, 100, 101];
-    const filtered = P.filter((x) => (path === "/menswear" ? mens.includes(x.id) : path === "/bags" ? x.slot === "Bag" :
+    const women = [0, 1, 2, 3, 4, 5, 7, 8, 9, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 96, 97, 98, 99, 100, 101, 102];
+    const filtered = P.filter((x) => (path === "/womenswear" ? women.includes(x.id) : path === "/menswear" ? mens.includes(x.id) : path === "/bags" ? x.slot === "Bag" :
         path === "/shoes" ? x.slot === "Shoes" : path === "/accessories" ? ["Accessories", "Cap", "Socks"].includes(x.slot) : true) &&
         (!cat || cat === x.slot) &&
         (!tone || x.palette.includes(tone)) &&
@@ -28479,17 +28563,20 @@ function Store({ catalog }) {
         setPieceOnly(false);
     }
     return (store_element(react.Fragment, null,
+        preferences,
         store_element("header", { className: home ? "overlay" : "" },
             store_element("a", { href: "/" },
                 store_element("img", { src: "/mark.svg", alt: "Solen" })),
             store_element("nav", null,
                 store_element("details", { className: "depart", onBlur: e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
                         e.currentTarget.open = false; } },
-                    store_element("summary", null, "Shop \u2304"),
+                    store_element("summary", null,
+                        translate("Shop"),
+                        " \u2304"),
                     store_element("div", null,
                         store_element("section", null,
                             store_element("small", null, "Shop by category"),
-                            store_element("a", { href: "/collection" }, "All pieces"),
+                            store_element("a", { href: "/collection" }, translate("All pieces")),
                             shopLinks),
                         store_element("section", null,
                             store_element("small", null, "Shop by style"),
@@ -28497,11 +28584,17 @@ function Store({ catalog }) {
                         store_element("a", { href: "/lookbook" },
                             store_element("img", { src: "/campaign.webp", alt: "" }),
                             "The lookbook \u2197"))),
-                store_element("a", { href: "/collection?sort=new" }, "New in"),
-                store_element("a", { href: "/brands" }, "Brands"),
+                store_element("a", { href: "/collection?sort=new" }, translate("New in")),
+                store_element("a", { href: "/brands" }, translate("Brands")),
                 store_element("a", { href: "/lookbook" }, "Lookbook"),
                 store_element("a", { href: "/studio" }, "Studio")),
             store_element("div", { className: "options" },
+                store_element("button", { className: "regionButton", "aria-label": "Shopping preferences", onClick: () => regionDialog.current?.showModal() },
+                    market.country,
+                    " ",
+                    store_element("span", null,
+                        "\u00B7 ",
+                        market.currency)),
                 store_element("a", { "aria-label": "Search", href: "/collection?search" },
                     store_element(Search, null)),
                 store_element("a", { "aria-label": "Wishlist", href: "/wishlist" },
@@ -28513,339 +28606,350 @@ function Store({ catalog }) {
                     ")"),
                 store_element("button", { className: "mobile", "aria-label": "Menu", "aria-expanded": menu, onClick: () => toggle(!menu) }, menu ? store_element(X, null) : store_element(Menu, null)))),
         menu && store_element("aside", null,
-            store_element("a", { href: "/collection?sort=new" }, "New in"),
+            store_element("a", { href: "/collection?sort=new" }, translate("New in")),
             shopLinks,
             nav),
-        store_element("main", null, !path ? null : home ? (store_element(react.Fragment, null,
-            store_element("section", { className: "hero slide" + slide },
-                !ready && (store_element("div", { className: "loader" },
-                    store_element("img", { src: "/mark.svg", alt: "SOLEN" }),
-                    store_element("progress", { "aria-label": "Loading campaign" }))),
-                store_element("img", { fetchPriority: "high", className: "photo", onLoad: () => loaded(true), onError: () => loaded(true), key: slide, src: slide ? "/campaign.webp" : "/hero.webp", alt: "" }),
-                store_element("div", { className: "heroText" },
-                    store_element("div", { className: "eyebrow" },
-                        store_element("i", null),
-                        " ",
-                        slide ? "Campaign 02 / Everyday" : "Campaign 01 / Form and light"),
-                    store_element("h1", null,
-                        store_element("img", { src: "/mark.svg", alt: "SOLEN" })),
-                    store_element("div", { className: "tag" }, slide ? "In good company." : "Shaped by light."),
-                    store_element("div", { className: "actions" },
+        store_element("main", { "data-source": catalog.source },
+            (!home && (catalog.source === "offline" || currencies[market.country] !== market.currency)) && store_element("p", { className: "marketNotice" }, "Local pricing unavailable \u00B7 Showing USD"),
+            !path ? null : home ? (store_element(react.Fragment, null,
+                store_element("section", { className: "hero slide" + slide },
+                    !ready && (store_element("div", { className: "loader" },
+                        store_element("img", { src: "/mark.svg", alt: "SOLEN" }),
+                        store_element("progress", { "aria-label": "Loading campaign" }))),
+                    store_element("img", { fetchPriority: "high", className: "photo", onLoad: () => loaded(true), onError: () => loaded(true), key: slide, src: slide ? "/campaign.webp" : "/hero.webp", alt: "" }),
+                    store_element("div", { className: "heroText" },
+                        store_element("div", { className: "eyebrow" },
+                            store_element("i", null),
+                            " ",
+                            slide ? "Campaign 02 / Everyday" : "Campaign 01 / Form and light"),
+                        store_element("h1", null,
+                            store_element("img", { src: "/mark.svg", alt: "SOLEN" })),
+                        store_element("div", { className: "tag" }, slide ? "In good company." : "Shaped by light."),
+                        store_element("div", { className: "actions" },
+                            store_element("a", { href: "/collection" },
+                                translate("Explore collection"),
+                                " ",
+                                store_element(ArrowUpRight, null)),
+                            store_element("a", { href: "/studio" },
+                                translate("Enter Studio"),
+                                " ",
+                                store_element(ArrowUpRight, null)))),
+                    store_element("div", { className: "base" },
+                        store_element("a", { href: "#edit" },
+                            store_element(ArrowDown, null),
+                            " Scroll to explore"),
+                        store_element("div", { className: "options" },
+                            "0",
+                            slide + 1,
+                            " ",
+                            store_element("b", null),
+                            " 02",
+                            " ",
+                            store_element("button", { "aria-label": paused ? "Play slideshow" : "Pause slideshow", onClick: () => setPaused(value => !value) }, paused ? store_element(Play, null) : store_element(Pause, null)),
+                            store_element("button", { "aria-label": "Previous", onClick: () => change(1 - slide) },
+                                store_element(ArrowLeft, null)),
+                            store_element("button", { "aria-label": "Next", onClick: () => change(1 - slide) },
+                                store_element(ArrowRight, null))))),
+                store_element("section", { id: "edit", className: "edit" },
+                    store_element("div", { className: "row" },
+                        store_element("h2", null, "The weekly edit"),
                         store_element("a", { href: "/collection" },
-                            "Explore collection ",
-                            store_element(ArrowUpRight, null)),
+                            "Shop all ",
+                            store_element(ArrowUpRight, null))),
+                    grid([0, 2, 103, 107])),
+                store_element("a", { className: "feature", href: "/styles" },
+                    store_element("img", { loading: "lazy", src: "/journal.webp", alt: "" }),
+                    store_element("div", null,
+                        store_element("small", null, "Style guide / 01"),
+                        store_element("h2", null, "Personal style"),
+                        store_element("span", null,
+                            "Explore five ways to dress ",
+                            store_element(ArrowUpRight, null)))),
+                store_element("section", { className: "edit" },
+                    store_element("div", { className: "row" },
+                        store_element("h2", null, translate("New in")),
+                        store_element("a", { href: "/collection?sort=new" },
+                            "View latest ",
+                            store_element(ArrowUpRight, null))),
+                    grid([109, 106, 108, 110]),
+                    store_element("div", { className: "departments" }, shopLinks)),
+                store_element("section", { className: "shopStory" },
+                    campaign,
+                    store_element("div", null,
+                        store_element("small", null, "SOLEN Studio"),
+                        store_element("h2", null, "Shop the look"),
+                        store_element("p", null, "Select a piece in the photograph to see it on its own, or explore complete outfits in the fitting room."),
                         store_element("a", { href: "/studio" },
                             "Enter Studio ",
                             store_element(ArrowUpRight, null)))),
-                store_element("div", { className: "base" },
-                    store_element("a", { href: "#edit" },
-                        store_element(ArrowDown, null),
-                        " Scroll to explore"),
-                    store_element("div", { className: "options" },
-                        "0",
-                        slide + 1,
-                        " ",
-                        store_element("b", null),
-                        " 02",
-                        " ",
-                        store_element("button", { "aria-label": paused ? "Play slideshow" : "Pause slideshow", onClick: () => setPaused(value => !value) }, paused ? store_element(Play, null) : store_element(Pause, null)),
-                        store_element("button", { "aria-label": "Previous", onClick: () => change(1 - slide) },
-                            store_element(ArrowLeft, null)),
-                        store_element("button", { "aria-label": "Next", onClick: () => change(1 - slide) },
-                            store_element(ArrowRight, null))))),
-            store_element("section", { id: "edit", className: "edit" },
-                store_element("div", { className: "row" },
-                    store_element("h2", null, "The weekly edit"),
-                    store_element("a", { href: "/collection" },
-                        "Shop all ",
-                        store_element(ArrowUpRight, null))),
-                grid([0, 2, 103, 107])),
-            store_element("a", { className: "feature", href: "/styles" },
-                store_element("img", { loading: "lazy", src: "/journal.webp", alt: "" }),
-                store_element("div", null,
-                    store_element("small", null, "Style guide / 01"),
-                    store_element("h2", null, "Personal style"),
-                    store_element("span", null,
-                        "Explore five ways to dress ",
-                        store_element(ArrowUpRight, null)))),
-            store_element("section", { className: "edit" },
-                store_element("div", { className: "row" },
-                    store_element("h2", null, "New in"),
-                    store_element("a", { href: "/collection?sort=new" },
-                        "View latest ",
-                        store_element(ArrowUpRight, null))),
-                grid([109, 106, 108, 110]),
-                store_element("div", { className: "departments" }, shopLinks)),
-            store_element("section", { className: "shopStory" },
-                campaign,
-                store_element("div", null,
-                    store_element("small", null, "SOLEN Studio"),
-                    store_element("h2", null, "Shop the look"),
-                    store_element("p", null, "Select a piece in the photograph to see it on its own, or explore complete outfits in the fitting room."),
-                    store_element("a", { href: "/studio" },
-                        "Enter Studio ",
-                        store_element(ArrowUpRight, null)))),
-            store_element("section", { className: "edit" },
-                store_element("div", { className: "row" },
-                    store_element("h2", null, "Material studies"),
-                    store_element("a", { href: "/material-lab" },
-                        "Visit the lab ",
-                        store_element(ArrowUpRight, null))),
-                store_element("div", { className: "stories" }, [0, 7, 6, 10].filter(i => P[i].brand === "SOLEN Designs").map(i => (store_element("a", { key: i, href: "/material-lab?id=" + i },
-                    store_element("img", { src: texture(P[i].fabric), alt: "", loading: "lazy" }),
-                    P[i].fabric,
-                    " \u2197")))),
-                recent.length > 0 && store_element(react.Fragment, null,
-                    store_element("h2", null, "Recently viewed"),
-                    grid(recent.slice(0, 4)))))) : path === "/brands" ? (store_element(Directory, { names: catalog.brands })) : path.startsWith("/brands/") ? (store_element(BrandPage, { name: catalog.brands.find(b => brandPath(b) === path) }, P.some(x => brandPath(x.brand) === path) ? grid(P.filter(x => brandPath(x.brand) === path).map(x => x.id)) : null)) : path === "/styles" ? store_element(react.Fragment, null,
-            store_element(Styles, null),
-            store_element(GroupStory, null),
-            store_element(Gallery, null)) : section ? store_element(react.Fragment, null,
-            store_element(Styles, { current: section }),
-            store_element(Gallery, { style: section }),
-            store_element("section", { className: "pad" },
-                store_element("h2", null, "Shop the pieces"),
-                grid(Array.from(new Set(categories[section].flatMap(n => looks[n])))))) : (path === "/collection" || department) ? (store_element("section", { className: "pad catalogue" + (onModel ? " modelGrid" : "") },
-            store_element("div", { className: "collectionTitle" },
-                store_element("h1", null, department || (sort === "new" ? "New in" : "Collection")),
-                filtered.length > 0 && store_element("button", { onClick: () => { focus(0); setPieceOnly(false); setAdded(""); viewer.current?.showModal(); } },
-                    store_element(Maximize2, null),
-                    " Full screen")),
-            store_element("div", { className: "shopStrip" },
-                store_element("a", { href: "/collection" }, "All pieces"),
-                shopLinks),
-            store_element("div", { className: "toolbar" },
-                store_element("button", { onClick: () => filters.current?.showModal() },
-                    store_element(SlidersHorizontal, null),
-                    " Filters ",
-                    [cat, line, tone, search].filter(Boolean).length || ""),
-                store_element("span", { "aria-live": "polite" },
-                    filtered.length,
-                    " pieces"),
-                !tone && filtered.some(x => looks[findLook(x.id)]?.includes(x.id)) &&
-                    store_element("div", { className: "viewMode" },
-                        store_element("button", { "aria-pressed": !onModel, onClick: () => showModels(false) }, "Items"),
-                        store_element("button", { "aria-pressed": onModel, onClick: () => showModels(true) }, "On model")),
-                store_element("select", { "aria-label": "Sort", value: sort, onChange: e => order(e.target.value) },
-                    store_element("option", { value: "" }, "Featured"),
-                    store_element("option", { value: "new" }, "Newest"),
-                    store_element("option", { value: "low" }, "Price \u2191"),
-                    store_element("option", { value: "high" }, "Price \u2193"))),
-            store_element("dialog", { ref: filters, className: "filterDrawer", "aria-label": "Search and filter" },
-                store_element("div", { className: "row" },
-                    store_element("h2", null, "Search & filter"),
-                    store_element("button", { "aria-label": "Close filters", onClick: () => filters.current?.close() },
-                        store_element(X, null))),
-                store_element("div", { className: "filters" },
-                    store_element("input", { "aria-label": "Search pieces", placeholder: "Search pieces, brands or materials", value: search, onChange: (e) => query(e.target.value) }),
-                    [
-                        [
-                            line,
-                            range,
-                            ["Everyday", "Form / Light", "New forms", "Colour studies", "Experimental", "Corporate"],
-                            "All lines",
-                        ],
-                        [
-                            cat,
-                            filter,
-                            Array.from(new Set(P.map((x) => x.slot))),
-                            "Category",
-                        ],
-                        [tone, tint, Object.keys(colors), "Color"],
-                    ].map(([val, fn, arr, label]) => (store_element("select", { key: String(label), "aria-label": String(label), value: String(val), onChange: (e) => fn(e.target.value) },
-                        store_element("option", { value: "" }, String(label)),
-                        arr.map((s) => (store_element("option", { key: s }, s))))))),
-                store_element("button", { onClick: () => { query(""); range(""); tint(""); filter(""); } }, "Clear all"),
-                store_element("button", { className: "cta", onClick: () => filters.current?.close() },
-                    "Show ",
-                    filtered.length,
-                    " pieces ",
-                    store_element(ArrowRight, null))),
-            grid(filtered.map((x) => x.id), true),
-            store_element("dialog", { ref: viewer, className: "collectionViewer", "aria-label": "Explore collection", onKeyDown: e => {
-                    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-                        e.preventDefault();
-                        step(e.key === "ArrowRight" ? 1 : -1);
-                    }
-                } }, featured && store_element(react.Fragment, null,
-                store_element("div", { className: "viewerPhoto", onTouchStart: e => { gesture.current = [e.touches[0].clientX, e.touches[0].clientY]; }, onTouchEnd: e => {
-                        const dx = e.changedTouches[0].clientX - gesture.current[0];
-                        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.changedTouches[0].clientY - gesture.current[1]))
-                            step(dx < 0 ? 1 : -1);
-                    } },
-                    store_element("div", { className: "viewerFrame", key: featured.id + "-" + pieceOnly, style: hasLook && !pieceOnly && !tone ? { backgroundImage: "url(" + campaignShot(featuredLook) + ")" } : undefined }, hasLook && !pieceOnly && !tone
-                        ? store_element("img", { src: campaignShot(featuredLook), alt: featured.name + " styled on model" })
-                        : shot(featured.id, featuredColor)),
-                    store_element("button", { className: "exitViewer", "aria-label": "Close full screen", onClick: () => viewer.current?.close() },
-                        store_element(X, null)),
-                    hasLook && !tone && store_element("button", { className: "switchPhoto", onClick: () => setPieceOnly(!pieceOnly) }, pieceOnly ? "On model" : "Item only")),
-                store_element("div", { className: "viewerPanel" },
-                    store_element("div", { className: "viewerNav" },
-                        store_element("span", { "aria-live": "polite" },
-                            String(focusIndex + 1).padStart(2, "0"),
-                            " / ",
-                            filtered.length),
-                        store_element("button", { "aria-label": "Previous piece", onClick: () => step(-1) },
-                            store_element(ArrowLeft, null)),
-                        store_element("button", { "aria-label": "Next piece", onClick: () => step(1) },
-                            store_element(ArrowRight, null))),
-                    store_element("progress", { "aria-label": "Collection position", max: filtered.length, value: focusIndex + 1 }),
-                    store_element("div", { className: "viewerInfo" },
-                        store_element("small", null, featured.brand),
-                        store_element("h2", null, featured.name),
-                        store_element("div", null,
-                            "$",
-                            featured.price,
-                            " USD \u00B7 ",
-                            featured.fabric),
-                        store_element("p", null, featured.detail),
-                        store_element("div", { className: "viewerBuy" },
-                            "Quick add \u00B7 ",
-                            featuredColor),
-                        store_element("div", { className: "viewerSizes" }, featured.sizes.map(size => store_element("button", { key: size, onClick: () => {
-                                add([{ ...item(featured.id), size, color: featuredColor }]);
-                                setAdded(size === "OS" ? "One size" : size);
-                            } }, size === "OS" ? "One size" : size))),
-                        store_element("div", { className: "row" },
-                            store_element("a", { href: "/product/" + featured.slug },
-                                "Product details ",
-                                store_element(ArrowUpRight, null)),
-                            heart(featured.id)),
-                        store_element("div", { role: "status" }, added && store_element("a", { href: "/cart" },
-                            added,
-                            " added \u00B7 View bag \u2197")))))))) : product ? (store_element("section", { className: "pad" },
-            store_element("div", { className: "crumbs" },
-                store_element("a", { href: "/collection" }, "Collection"),
-                " / ",
-                p.slot,
-                " / ",
-                p.name),
-            store_element("div", { className: "productLayout" },
-                store_element("div", { className: "galleryPane" },
-                    store_element("div", { className: "imageRail" },
-                        store_element("button", { "aria-label": "Item only", "aria-pressed": !view, onClick: () => mode(0) },
-                            shot(p.id, v.color),
-                            "Item only"),
-                        p.id < 103 && looks[index].includes(p.id) && store_element("button", { "aria-label": "Editorial", "aria-pressed": view === 4, onClick: () => mode(4) },
-                            store_element("img", { src: campaignShot(index), alt: "" }),
-                            "Editorial"),
-                        p.id < 103 && (wornPhoto ? ["Front"] : ["Front", "Stride", "Back"]).map((name, i) => store_element("button", { key: name, "aria-label": name, "aria-pressed": view === i + 1, onClick: () => mode(i + 1) },
-                            store_element("img", { src: wornPhoto || photo(index).replace('/looks/', i === 0 ? '/looks/' : i === 1 ? '/looks/turn-' : '/looks/back-'), alt: "" })))),
-                    store_element("div", { className: "primary" }, view === 4 ? store_element("a", { className: "editorialZoom", href: "/api/portrait?size=4k&src=" + campaignShot(index), target: "_blank", rel: "noopener", "aria-label": "Open 4K editorial photo" },
-                        store_element("img", { className: "campaignPortrait", src: "/api/portrait?src=" + campaignShot(index), alt: "Editorial styling for " + p.name })) : view ? scene : store_element("button", { className: "zoomButton", "aria-label": "Enlarge product photo", onClick: () => zoom.current?.showModal() },
-                        shot(p.id, v.color),
-                        store_element(ZoomIn, null)))),
-                store_element("dialog", { className: "zoomPhoto", "aria-label": p.name, ref: zoom },
-                    store_element("button", { "aria-label": "Close enlarged photo", onClick: () => zoom.current?.close() },
-                        store_element(X, null)),
-                    shot(p.id, v.color)),
-                store_element("div", null,
-                    details,
-                    store_element("details", { className: "info" },
-                        store_element("summary", null, "Size and fit\u3000+"),
-                        store_element("p", null,
-                            v.size === "OS" ? "One size." : label(v.size, uk) + " · " + v.length + " length.",
-                            " The Studio shows illustrative proportions. UK womenswear equivalents are provisional. Final garment measurements are pending.")),
-                    store_element("details", { className: "info" },
-                        store_element("summary", null, "Fabric and care\u3000+"),
-                        store_element("p", null,
-                            p.fabric,
-                            " \u00B7 ",
-                            ['Leather', 'Suede', 'Wool'].includes(p.fabric) ? 'Specialist care suggested.' : 'Cool wash and air dry suggested.',
-                            " Confirm care against the final label."),
-                        ownDesign && store_element("a", { href: "/material-lab" + args }, "Inspect fabric \u2197")))),
-            store_element("h2", null, p.id >= 103 ? "Similar pieces" : "Complete the look"),
-            p.id >= 103 ? grid(P.filter(x => x.id !== p.id && x.slot === p.slot).map(x => x.id).slice(0, 3)) : grid(Array.from(new Set([...looks[index], ...(p.slot === "Bottom" ? [0, 20, 11] : [12, 4, 10])])).filter(i => i !== p.id).slice(0, 3)),
-            recent.length > 1 && (store_element(react.Fragment, null,
-                store_element("h2", null, "Recently viewed"),
-                grid(recent.slice(1)))))) : studio ? (store_element(react.Fragment, null,
-            store_element("section", { className: "fitting" },
-                store_element(Fitting, { n: model, items: look, selected: v, pick: (piece, lower) => { set(piece); chooseBottom(!!lower); }, open: open, uk: uk, toggleUK: () => update({ uk: !uk }) }),
-                store_element("div", { className: "shopLook" },
+                store_element("section", { className: "edit" },
                     store_element("div", { className: "row" },
-                        store_element("small", null, "Shop this look"),
-                        store_element("a", { href: "#looks" },
-                            "All ",
-                            looks.length,
-                            " \u2193")),
-                    store_element("div", { className: "pieces" }, twoPiece ? ["Top", model === 23 ? "Shorts" : "Trousers"].map((part, i) => (store_element("button", { key: part, "aria-pressed": Number(bottom) === i, className: Number(bottom) === i ? "active" : "", onClick: () => chooseBottom(i === 1) }, part))) : look.map((x) => (store_element("button", { key: x.id, className: v.id === x.id ? "active" : "", onClick: () => set(x) }, P[x.id].name)))),
-                    store_element("a", { className: "row", href: "/product/" + p.slug + args }, "View item only \u2197"),
-                    details,
-                    ownDesign && store_element("a", { className: "inspect", href: "/material-lab" + args },
-                        store_element("img", { src: texture(p.fabric), alt: "" }),
-                        p.fabric,
-                        " \u00B7 Inspect material \u2197"),
-                    store_element("button", { className: "cta", onClick: () => add(look) },
-                        "Add look\u3000$",
-                        total(look)),
-                    store_element("button", { onClick: () => {
-                            update({ saved: [look, ...saved].slice(0, 8) });
-                            msg("Look saved");
-                        } }, "Save look +"),
-                    saved.map((a, i) => (store_element("button", { key: i, onClick: () => {
-                            const index = looks.findIndex((ids) => ids.join() === a.map((y) => y.id).join());
-                            if (index >= 0) {
-                                update({ model: index, look: a });
-                                set(a[0]);
-                            }
+                        store_element("h2", null, "Material studies"),
+                        store_element("a", { href: "/material-lab" },
+                            "Visit the lab ",
+                            store_element(ArrowUpRight, null))),
+                    store_element("div", { className: "stories" }, [0, 7, 6, 10].filter(i => P[i].brand === "SOLEN Designs").map(i => (store_element("a", { key: i, href: "/material-lab?id=" + i },
+                        store_element("img", { src: texture(P[i].fabric), alt: "", loading: "lazy" }),
+                        P[i].fabric,
+                        " \u2197")))),
+                    recent.length > 0 && store_element(react.Fragment, null,
+                        store_element("h2", null, "Recently viewed"),
+                        grid(recent.slice(0, 4)))))) : path === "/brands" ? (store_element(Directory, { names: catalog.brands })) : path.startsWith("/brands/") ? (store_element(BrandPage, { name: catalog.brands.find(b => brandPath(b) === path) }, P.some(x => brandPath(x.brand) === path) ? grid(P.filter(x => brandPath(x.brand) === path).map(x => x.id)) : null)) : path === "/styles" ? store_element(react.Fragment, null,
+                store_element(Styles, null),
+                store_element(GroupStory, null),
+                store_element(Gallery, null)) : section ? store_element(react.Fragment, null,
+                store_element(Styles, { current: section }),
+                store_element(Gallery, { style: section }),
+                store_element("section", { className: "pad" },
+                    store_element("h2", null, "Shop the pieces"),
+                    grid(Array.from(new Set(categories[section].flatMap(n => looks[n])))))) : (path === "/collection" || department) ? (store_element("section", { className: "pad catalogue" + (onModel ? " modelGrid" : "") },
+                store_element("div", { className: "collectionTitle" },
+                    store_element("h1", null, translate(department || (sort === "new" ? "New in" : "Collection"))),
+                    filtered.length > 0 && store_element("button", { onClick: () => { focus(0); setPieceOnly(false); setAdded(""); viewer.current?.showModal(); } },
+                        store_element(Maximize2, null),
+                        " Full screen")),
+                store_element("div", { className: "shopStrip" },
+                    store_element("a", { href: "/collection" }, translate("All pieces")),
+                    shopLinks),
+                store_element("div", { className: "toolbar" },
+                    store_element("button", { onClick: () => filters.current?.showModal() },
+                        store_element(SlidersHorizontal, null),
+                        " ",
+                        translate("Filters"),
+                        " ",
+                        [cat, line, tone, search].filter(Boolean).length || ""),
+                    store_element("span", { "aria-live": "polite" },
+                        filtered.length,
+                        " pieces"),
+                    !tone && filtered.some(x => looks[findLook(x.id)]?.includes(x.id)) &&
+                        store_element("div", { className: "viewMode" },
+                            store_element("button", { "aria-pressed": !onModel, onClick: () => showModels(false) }, "Items"),
+                            store_element("button", { "aria-pressed": onModel, onClick: () => showModels(true) }, "On model")),
+                    store_element("select", { "aria-label": "Sort", value: sort, onChange: e => order(e.target.value) },
+                        store_element("option", { value: "" }, "Featured"),
+                        store_element("option", { value: "new" }, "Newest"),
+                        store_element("option", { value: "low" }, "Price \u2191"),
+                        store_element("option", { value: "high" }, "Price \u2193"))),
+                store_element("dialog", { ref: filters, className: "filterDrawer", "aria-label": "Search and filter" },
+                    store_element("div", { className: "row" },
+                        store_element("h2", null, "Search & filter"),
+                        store_element("button", { "aria-label": "Close filters", onClick: () => filters.current?.close() },
+                            store_element(X, null))),
+                    store_element("div", { className: "filters" },
+                        store_element("input", { "aria-label": "Search pieces", placeholder: "Search pieces, brands or materials", value: search, onChange: (e) => query(e.target.value) }),
+                        [
+                            [
+                                line,
+                                range,
+                                ["Everyday", "Form / Light", "New forms", "Colour studies", "Experimental", "Corporate"],
+                                "All lines",
+                            ],
+                            [
+                                cat,
+                                filter,
+                                Array.from(new Set(P.map((x) => x.slot))),
+                                "Category",
+                            ],
+                            [tone, tint, Object.keys(colors), "Color"],
+                        ].map(([val, fn, arr, label]) => (store_element("select", { key: String(label), "aria-label": String(label), value: String(val), onChange: (e) => fn(e.target.value) },
+                            store_element("option", { value: "" }, String(label)),
+                            arr.map((s) => (store_element("option", { key: s }, s))))))),
+                    store_element("button", { onClick: () => { query(""); range(""); tint(""); filter(""); } }, "Clear all"),
+                    store_element("button", { className: "cta", onClick: () => filters.current?.close() },
+                        "Show ",
+                        filtered.length,
+                        " pieces ",
+                        store_element(ArrowRight, null))),
+                grid(filtered.map((x) => x.id), true),
+                store_element("dialog", { ref: viewer, className: "collectionViewer", "aria-label": "Explore collection", onKeyDown: e => {
+                        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+                            e.preventDefault();
+                            step(e.key === "ArrowRight" ? 1 : -1);
+                        }
+                    } }, featured && store_element(react.Fragment, null,
+                    store_element("div", { className: "viewerPhoto", onTouchStart: e => { gesture.current = [e.touches[0].clientX, e.touches[0].clientY]; }, onTouchEnd: e => {
+                            const dx = e.changedTouches[0].clientX - gesture.current[0];
+                            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.changedTouches[0].clientY - gesture.current[1]))
+                                step(dx < 0 ? 1 : -1);
                         } },
-                        "Restore ",
-                        i + 1))))),
-            store_element(Gallery, { open: open }))) : lab && !ownDesign ? (store_element("section", { className: "pad" }, "No SOLEN materials available.")) : lab ? (store_element("section", { className: "pad" },
-            store_element("small", null, "SOLEN Designs only"),
-            store_element("h2", null, "Material Lab"),
-            store_element("div", { className: "split" },
-                store_element("div", null,
-                    store_element(Lab, { selected: v }),
-                    store_element("div", { className: "pieces" }, [0, 7, 6, 10, 5, 36, 48].filter(i => P[i].brand === "SOLEN Designs").map((i) => (store_element("button", { key: i, onClick: () => set(item(i)) }, P[i].fabric))))),
-                details))) : path === "/lookbook" ? (store_element(react.Fragment, null,
-            store_element(GroupStory, null),
-            store_element(Gallery, null),
-            campaign,
-            store_element("a", { href: "/product/halo-jacket" },
-                store_element("img", { src: "/hero.webp", alt: "Shop Halo Jacket" })))) : path === "/about" ? (store_element("section", { className: "pad" },
-            store_element("h1", null, "Shaped by light."),
-            store_element("p", null, "SOLEN is a multi-brand fashion store. Explore independent labels, unbranded staples and our own SOLEN Designs. Our first collection follows the arc of a shadow across cloth. Collection 001 traces it through curved seams, asymmetric panels and brushed metal. Everyday brings that same line to familiar cuts."),
-            campaign)) : path === "/wishlist" ? (store_element("section", { className: "pad" },
-            store_element("h1", null, "Wishlist"),
-            grid(wish))) : (store_element("section", { className: "pad checkout" },
-            store_element("h1", null, done
-                ? "Demo complete"
-                : path === "/cart"
-                    ? "Shopping bag"
-                    : "Demo checkout"),
-            bag.map((x, i) => (store_element("div", { key: i, className: "row" },
-                store_element("a", { href: "/product/" + P[x.id].slug },
-                    shot(x.id, x.color),
-                    P[x.id].name),
-                x.color,
-                x.bottomColor && " + " + x.bottomColor,
-                " / ",
-                label(x.size, uk),
-                " ",
-                x.length,
-                store_element("div", { className: "options" }, [-1, 0, 1].map((d) => d ? (store_element("button", { key: d, onClick: () => update({
-                        bag: bag
-                            .map((b, j) => j === i ? { ...b, q: b.q + d } : b)
-                            .filter((b) => b.q),
-                    }) }, d < 0 ? "−" : "+")) : (store_element("span", { key: d }, x.q)))),
-                "$",
-                x.q * P[x.id].price))),
-            bag.length ? (store_element(react.Fragment, null,
-                store_element("h2", null,
-                    "Total\u3000$",
-                    total(bag)),
-                path === "/cart" ? (store_element("a", { className: "cta", href: "/checkout" }, "Checkout \u2197")) : (store_element("form", { onSubmit: (e) => {
-                        e.preventDefault();
-                        update({ bag: [] });
-                        finish(true);
-                    } },
-                    store_element("p", null, "Use sample details. No payment or shipment."),
-                    store_element("input", { required: true, type: "email", placeholder: "Email" }),
-                    store_element("input", { required: true, placeholder: "Delivery address" }),
-                    store_element("button", { className: "cta" }, "Place demo order"))))) : (store_element("a", { href: "/collection" },
-                done ? "No payment taken. " : "",
-                "Explore collection \u2197"))))),
+                        store_element("div", { className: "viewerFrame", key: featured.id + "-" + pieceOnly, style: hasLook && !pieceOnly && !tone ? { backgroundImage: "url(" + campaignShot(featuredLook) + ")" } : undefined }, hasLook && !pieceOnly && !tone
+                            ? store_element("img", { src: campaignShot(featuredLook), alt: featured.name + " styled on model" })
+                            : shot(featured.id, featuredColor)),
+                        store_element("button", { className: "exitViewer", "aria-label": "Close full screen", onClick: () => viewer.current?.close() },
+                            store_element(X, null)),
+                        hasLook && !tone && store_element("button", { className: "switchPhoto", onClick: () => setPieceOnly(!pieceOnly) }, pieceOnly ? "On model" : "Item only")),
+                    store_element("div", { className: "viewerPanel" },
+                        store_element("div", { className: "viewerNav" },
+                            store_element("span", { "aria-live": "polite" },
+                                String(focusIndex + 1).padStart(2, "0"),
+                                " / ",
+                                filtered.length),
+                            store_element("button", { "aria-label": "Previous piece", onClick: () => step(-1) },
+                                store_element(ArrowLeft, null)),
+                            store_element("button", { "aria-label": "Next piece", onClick: () => step(1) },
+                                store_element(ArrowRight, null))),
+                        store_element("progress", { "aria-label": "Collection position", max: filtered.length, value: focusIndex + 1 }),
+                        store_element("div", { className: "viewerInfo" },
+                            store_element("small", null, featured.brand),
+                            store_element("h2", null, featured.name),
+                            store_element("div", null,
+                                money(featured.price),
+                                " \u00B7 ",
+                                featured.fabric),
+                            store_element("p", null, featured.detail),
+                            store_element("div", { className: "viewerBuy" },
+                                "Quick add \u00B7 ",
+                                featuredColor),
+                            store_element("div", { className: "viewerSizes" }, featured.sizes.map(size => store_element("button", { key: size, onClick: () => {
+                                    add([{ ...item(featured.id), size, color: featuredColor }]);
+                                    setAdded(size === "OS" ? "One size" : size);
+                                } }, size === "OS" ? "One size" : size))),
+                            store_element("div", { className: "row" },
+                                store_element("a", { href: "/product/" + featured.slug },
+                                    "Product details ",
+                                    store_element(ArrowUpRight, null)),
+                                heart(featured.id)),
+                            store_element("div", { role: "status" }, added && store_element("a", { href: "/cart" },
+                                added,
+                                " added \u00B7 View bag \u2197")))))))) : product ? (store_element("section", { className: "pad" },
+                store_element("div", { className: "crumbs" },
+                    store_element("a", { href: "/collection" }, "Collection"),
+                    " / ",
+                    p.slot,
+                    " / ",
+                    p.name),
+                store_element("div", { className: "productLayout" },
+                    store_element("div", { className: "galleryPane" },
+                        store_element("div", { className: "imageRail" },
+                            store_element("button", { "aria-label": "Item only", "aria-pressed": !view, onClick: () => mode(0) },
+                                shot(p.id, v.color),
+                                "Item only"),
+                            p.id < 103 && looks[index].includes(p.id) && store_element("button", { "aria-label": "Editorial", "aria-pressed": view === 4, onClick: () => mode(4) },
+                                store_element("img", { src: campaignShot(index), alt: "" }),
+                                "Editorial"),
+                            p.id < 103 && (wornPhoto ? ["Front"] : ["Front", "Stride", "Back"]).map((name, i) => store_element("button", { key: name, "aria-label": name, "aria-pressed": view === i + 1, onClick: () => mode(i + 1) },
+                                store_element("img", { src: wornPhoto || photo(index).replace('/looks/', i === 0 ? '/looks/' : i === 1 ? '/looks/turn-' : '/looks/back-'), alt: "" })))),
+                        store_element("div", { className: "primary" }, view === 4 ? store_element("a", { className: "editorialZoom", href: "/api/portrait?size=4k&src=" + campaignShot(index), target: "_blank", rel: "noopener", "aria-label": "Open 4K editorial photo" },
+                            store_element("img", { className: "campaignPortrait", src: "/api/portrait?src=" + campaignShot(index), alt: "Editorial styling for " + p.name })) : view ? scene : store_element("button", { className: "zoomButton", "aria-label": "Enlarge product photo", onClick: () => zoom.current?.showModal() },
+                            shot(p.id, v.color),
+                            store_element(ZoomIn, null)))),
+                    store_element("dialog", { className: "zoomPhoto", "aria-label": p.name, ref: zoom },
+                        store_element("button", { "aria-label": "Close enlarged photo", onClick: () => zoom.current?.close() },
+                            store_element(X, null)),
+                        shot(p.id, v.color)),
+                    store_element("div", null,
+                        details,
+                        store_element("details", { className: "info" },
+                            store_element("summary", null, "Size and fit\u3000+"),
+                            store_element("p", null,
+                                v.size === "OS" ? "One size." : label(v.size, uk) + " · " + v.length + " length.",
+                                " The Studio shows illustrative proportions. UK womenswear equivalents are provisional. Final garment measurements are pending.")),
+                        store_element("details", { className: "info" },
+                            store_element("summary", null, "Fabric and care\u3000+"),
+                            store_element("p", null,
+                                p.fabric,
+                                " \u00B7 ",
+                                ['Leather', 'Suede', 'Wool'].includes(p.fabric) ? 'Specialist care suggested.' : 'Cool wash and air dry suggested.',
+                                " Confirm care against the final label."),
+                            ownDesign && store_element("a", { href: "/material-lab" + args }, "Inspect fabric \u2197")))),
+                store_element("h2", null, p.id >= 103 ? "Similar pieces" : "Complete the look"),
+                p.id >= 103 ? grid(P.filter(x => x.id !== p.id && x.slot === p.slot).map(x => x.id).slice(0, 3)) : grid(Array.from(new Set([...looks[index], ...(p.slot === "Bottom" ? [0, 20, 11] : [12, 4, 10])])).filter(i => i !== p.id).slice(0, 3)),
+                recent.length > 1 && (store_element(react.Fragment, null,
+                    store_element("h2", null, "Recently viewed"),
+                    grid(recent.slice(1)))))) : studio ? (store_element(react.Fragment, null,
+                store_element("section", { className: "fitting" },
+                    store_element(Fitting, { n: model, items: look, selected: v, pick: (piece, lower) => { set(piece); chooseBottom(!!lower); }, open: open, uk: uk, toggleUK: () => update({ uk: !uk }) }),
+                    store_element("div", { className: "shopLook" },
+                        store_element("div", { className: "row" },
+                            store_element("small", null, "Shop this look"),
+                            store_element("a", { href: "#looks" },
+                                "All ",
+                                looks.length,
+                                " \u2193")),
+                        store_element("div", { className: "pieces" }, twoPiece ? ["Top", model === 23 ? "Shorts" : "Trousers"].map((part, i) => (store_element("button", { key: part, "aria-pressed": Number(bottom) === i, className: Number(bottom) === i ? "active" : "", onClick: () => chooseBottom(i === 1) }, part))) : look.map((x) => (store_element("button", { key: x.id, className: v.id === x.id ? "active" : "", onClick: () => set(x) }, P[x.id].name)))),
+                        store_element("a", { className: "row", href: "/product/" + p.slug + args }, "View item only \u2197"),
+                        details,
+                        ownDesign && store_element("a", { className: "inspect", href: "/material-lab" + args },
+                            store_element("img", { src: texture(p.fabric), alt: "" }),
+                            p.fabric,
+                            " \u00B7 Inspect material \u2197"),
+                        store_element("button", { className: "cta", onClick: () => add(look) },
+                            "Add look\u3000",
+                            money(total(look))),
+                        store_element("button", { onClick: () => {
+                                update({ saved: [look, ...saved].slice(0, 8) });
+                                msg("Look saved");
+                            } }, "Save look +"),
+                        saved.map((a, i) => (store_element("button", { key: i, onClick: () => {
+                                const index = looks.findIndex((ids) => ids.join() === a.map((y) => y.id).join());
+                                if (index >= 0) {
+                                    update({ model: index, look: a });
+                                    set(a[0]);
+                                }
+                            } },
+                            "Restore ",
+                            i + 1))))),
+                store_element(Gallery, { open: open }))) : lab && !ownDesign ? (store_element("section", { className: "pad" }, "No SOLEN materials available.")) : lab ? (store_element("section", { className: "pad" },
+                store_element("small", null, "SOLEN Designs only"),
+                store_element("h2", null, "Material Lab"),
+                store_element("div", { className: "split" },
+                    store_element("div", null,
+                        store_element(Lab, { selected: v }),
+                        store_element("div", { className: "pieces" }, [0, 7, 6, 10, 5, 36, 48].filter(i => P[i].brand === "SOLEN Designs").map((i) => (store_element("button", { key: i, onClick: () => set(item(i)) }, P[i].fabric))))),
+                    details))) : path === "/lookbook" ? (store_element(react.Fragment, null,
+                store_element(GroupStory, null),
+                store_element(Gallery, null),
+                campaign,
+                store_element("a", { href: "/product/halo-jacket" },
+                    store_element("img", { src: "/hero.webp", alt: "Shop Halo Jacket" })))) : path === "/about" ? (store_element("section", { className: "pad" },
+                store_element("h1", null, "Shaped by light."),
+                store_element("p", null, "SOLEN is a multi-brand fashion store. Explore independent labels, unbranded staples and our own SOLEN Designs. Our first collection follows the arc of a shadow across cloth. Collection 001 traces it through curved seams, asymmetric panels and brushed metal. Everyday brings that same line to familiar cuts."),
+                campaign)) : path === "/wishlist" ? (store_element("section", { className: "pad" },
+                store_element("h1", null, "Wishlist"),
+                grid(wish))) : (store_element("section", { className: "pad checkout" },
+                store_element("h1", null, done
+                    ? "Demo complete"
+                    : path === "/cart"
+                        ? translate("Shopping bag")
+                        : "Demo checkout"),
+                store_element("button", { onClick: () => regionDialog.current?.showModal() },
+                    names.of(market.country),
+                    " \u00B7 ",
+                    market.currency,
+                    " \u2304"),
+                bag.map((x, i) => (store_element("div", { key: i, className: "row" },
+                    store_element("a", { href: "/product/" + P[x.id].slug },
+                        shot(x.id, x.color),
+                        P[x.id].name),
+                    x.color,
+                    x.bottomColor && " + " + x.bottomColor,
+                    " / ",
+                    label(x.size, uk),
+                    " ",
+                    x.length,
+                    store_element("div", { className: "options" }, [-1, 0, 1].map((d) => d ? (store_element("button", { key: d, onClick: () => update({
+                            bag: bag
+                                .map((b, j) => j === i ? { ...b, q: b.q + d } : b)
+                                .filter((b) => b.q),
+                        }) }, d < 0 ? "−" : "+")) : (store_element("span", { key: d }, x.q)))),
+                    money(x.q * P[x.id].price)))),
+                bag.length ? (store_element(react.Fragment, null,
+                    store_element("h2", null,
+                        "Total\u3000",
+                        money(total(bag))),
+                    path === "/cart" ? (store_element("a", { className: "cta", href: "/checkout" },
+                        translate("Checkout"),
+                        " \u2197")) : (store_element("form", { onSubmit: (e) => {
+                            e.preventDefault();
+                            update({ bag: [] });
+                            finish(true);
+                        } },
+                        store_element("p", null, "Use sample details. No payment or shipment."),
+                        store_element("input", { required: true, type: "email", placeholder: "Email" }),
+                        store_element("input", { required: true, placeholder: "Delivery address" }),
+                        store_element("button", { className: "cta" }, "Place demo order"))))) : (store_element("a", { href: "/collection" },
+                    done ? "No payment taken. " : "",
+                    "Explore collection \u2197"))))),
         store_element("footer", null,
             store_element("a", { href: "/" },
                 store_element("img", { src: "/mark.svg", alt: "Solen" })),
