@@ -53603,7 +53603,8 @@ function Account() {
                         finally {
                             setBusy(false);
                         }
-                    } },
+                    }, style: { background: "white", color: "#1f1f1f", justifyContent: "center", gap: 12 } },
+                    store_element("img", { src: "/google.svg", alt: "", width: 20, height: 20, style: { width: 20, height: 20, filter: "none", objectFit: "contain" } }),
                     "Continue with Google ",
                     !providers.google && store_element("small", null, "Unavailable"))),
             store_element("p", { role: "status" }, message)));
