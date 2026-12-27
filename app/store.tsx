@@ -1055,6 +1055,7 @@ function accountReturn(){
 }
 function Account(){
   const [providers,setProviders]=useState({google:false,phone:false});
+  const [reset,setReset]=useState<"request"|"update"|null>(null);
   const [sms,setSms]=useState(false);
   const [phone,setPhone]=useState("");
   function showAccount(){
@@ -1071,15 +1072,30 @@ function Account(){
   const [message,setMessage]=useState("");
   useEffect(()=>{
     const client=auth.current??=createClient(authUrl,publishableKey).auth;
-    const {data}=client.onAuthStateChange((_,session)=>setEmail(session?.user.email||session?.user.phone||""));
+    const {data}=client.onAuthStateChange((event,session)=>{setEmail(session?.user.email||session?.user.phone||"");if(event==="PASSWORD_RECOVERY"){setReset("update");dialog.current?.showModal()}});
     return ()=>data.subscription.unsubscribe();
   },[]);
   return <>
     <button aria-label={email?"My account":"Sign in"} onClick={showAccount}><UserRound/></button>
-    <dialog className="accountBox" ref={dialog} aria-label="SOLEN account" onClose={()=>{setMessage("");setRegister(false);setSms(false);setPhone("");dialog.current?.querySelector("form")?.reset()}}>
+    <dialog className="accountBox" ref={dialog} aria-label="SOLEN account" onClose={()=>{setReset(null);setMessage("");setRegister(false);setSms(false);setPhone("");dialog.current?.querySelector("form")?.reset()}}>
       <div className="row">SOLEN<button aria-label="Close account" onClick={()=>dialog.current?.close()}><X/></button></div>
-      <h2>{email?"My account":sms?(phone?"Enter your code":"Sign in by phone"):register?"Create account":"Sign in"}</h2>
-      {email?<><p>{email}</p><button className="authSubmit" onClick={async()=>{
+      <h2>{reset?"Reset password":email?"My account":sms?(phone?"Enter your code":"Sign in by phone"):register?"Create account":"Sign in"}</h2>
+      {reset?<form key={reset} onSubmit={async e=>{
+        e.preventDefault();
+        if(!auth.current||busy)return;
+        setBusy(true);setMessage("");
+        const value=String(new FormData(e.currentTarget).get("value"));
+        try{
+          const result=reset==="request"?await auth.current.resetPasswordForEmail(value.trim(),{redirectTo:accountReturn()}):await auth.current.updateUser({password:value});
+          if(result.error)setMessage(result.error.message);
+          else {setMessage(reset==="request"?"If your account exists, check your email for a reset link.":"Password updated.");setReset(null)}
+        }catch{setMessage("Unable to connect. Please try again.")}
+        finally{setBusy(false)}
+      }}>
+        {reset==="request"?<label>Email address<input name="value" type="email" autoComplete="email" required/></label>:<label>New password<input name="value" type="password" autoComplete="new-password" minLength={8} required/></label>}
+        <button className="authSubmit" disabled={busy}>{reset==="request"?"Send reset link":"Save password"}</button>
+        <button type="button" disabled={busy} onClick={()=>{setMessage("");setReset(null)}}>Back</button>
+      </form>:email?<><p>{email}</p><button disabled={busy} onClick={()=>{setReset("update");setMessage("")}}>Change password</button><button className="authSubmit" onClick={async()=>{
         const result=await auth.current?.signOut({scope:"local"});
         setMessage(result?.error?.message||"");
       }}>Sign out</button></>:sms?
@@ -1118,6 +1134,7 @@ function Account(){
           <label><Mail size={16}/> Gmail or email address<input name="email" type="email" autoComplete="email" required/></label>
           <label>Password<input name="password" type="password" autoComplete={register?"new-password":"current-password"} minLength={register?8:undefined} required/></label>
           <button className="authSubmit" disabled={busy}>{busy?"Please wait…":register?"Create account":"Sign in with email"}</button>
+          {!register&&<button type="button" disabled={busy} onClick={()=>{setReset("request");setMessage("")}}>Forgot password?</button>}
           <button type="button" disabled={busy} onClick={()=>{setRegister(!register);setMessage("")}}>{register?"Already registered? Sign in":"Create an account"}</button>
         </form>
         <button className="provider" disabled={!providers.google||busy} onClick={async()=>{
