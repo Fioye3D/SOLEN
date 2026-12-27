@@ -53450,6 +53450,7 @@ function accountReturn() {
 }
 function Account() {
     const [providers, setProviders] = (0,react.useState)({ google: false, phone: false });
+    const [reset, setReset] = (0,react.useState)(null);
     const [sms, setSms] = (0,react.useState)(false);
     const [phone, setPhone] = (0,react.useState)("");
     function showAccount() {
@@ -53466,20 +53467,53 @@ function Account() {
     const [message, setMessage] = (0,react.useState)("");
     (0,react.useEffect)(() => {
         const client = auth.current ??= createClient(authUrl, publishableKey).auth;
-        const { data } = client.onAuthStateChange((_, session) => setEmail(session?.user.email || session?.user.phone || ""));
+        const { data } = client.onAuthStateChange((event, session) => { setEmail(session?.user.email || session?.user.phone || ""); if (event === "PASSWORD_RECOVERY") {
+            setReset("update");
+            dialog.current?.showModal();
+        } });
         return () => data.subscription.unsubscribe();
     }, []);
     return store_element(react.Fragment, null,
         store_element("button", { "aria-label": email ? "My account" : "Sign in", onClick: showAccount },
             store_element(UserRound, null)),
-        store_element("dialog", { className: "accountBox", ref: dialog, "aria-label": "SOLEN account", onClose: () => { setMessage(""); setRegister(false); setSms(false); setPhone(""); dialog.current?.querySelector("form")?.reset(); } },
+        store_element("dialog", { className: "accountBox", ref: dialog, "aria-label": "SOLEN account", onClose: () => { setReset(null); setMessage(""); setRegister(false); setSms(false); setPhone(""); dialog.current?.querySelector("form")?.reset(); } },
             store_element("div", { className: "row" },
                 "SOLEN",
                 store_element("button", { "aria-label": "Close account", onClick: () => dialog.current?.close() },
                     store_element(X, null))),
-            store_element("h2", null, email ? "My account" : sms ? (phone ? "Enter your code" : "Sign in by phone") : register ? "Create account" : "Sign in"),
-            email ? store_element(react.Fragment, null,
+            store_element("h2", null, reset ? "Reset password" : email ? "My account" : sms ? (phone ? "Enter your code" : "Sign in by phone") : register ? "Create account" : "Sign in"),
+            reset ? store_element("form", { key: reset, onSubmit: async (e) => {
+                    e.preventDefault();
+                    if (!auth.current || busy)
+                        return;
+                    setBusy(true);
+                    setMessage("");
+                    const value = String(new FormData(e.currentTarget).get("value"));
+                    try {
+                        const result = reset === "request" ? await auth.current.resetPasswordForEmail(value.trim(), { redirectTo: accountReturn() }) : await auth.current.updateUser({ password: value });
+                        if (result.error)
+                            setMessage(result.error.message);
+                        else {
+                            setMessage(reset === "request" ? "If your account exists, check your email for a reset link." : "Password updated.");
+                            setReset(null);
+                        }
+                    }
+                    catch {
+                        setMessage("Unable to connect. Please try again.");
+                    }
+                    finally {
+                        setBusy(false);
+                    }
+                } },
+                reset === "request" ? store_element("label", null,
+                    "Email address",
+                    store_element("input", { name: "value", type: "email", autoComplete: "email", required: true })) : store_element("label", null,
+                    "New password",
+                    store_element("input", { name: "value", type: "password", autoComplete: "new-password", minLength: 8, required: true })),
+                store_element("button", { className: "authSubmit", disabled: busy }, reset === "request" ? "Send reset link" : "Save password"),
+                store_element("button", { type: "button", disabled: busy, onClick: () => { setMessage(""); setReset(null); } }, "Back")) : email ? store_element(react.Fragment, null,
                 store_element("p", null, email),
+                store_element("button", { disabled: busy, onClick: () => { setReset("update"); setMessage(""); } }, "Change password"),
                 store_element("button", { className: "authSubmit", onClick: async () => {
                         const result = await auth.current?.signOut({ scope: "local" });
                         setMessage(result?.error?.message || "");
@@ -53553,6 +53587,7 @@ function Account() {
                         "Password",
                         store_element("input", { name: "password", type: "password", autoComplete: register ? "new-password" : "current-password", minLength: register ? 8 : undefined, required: true })),
                     store_element("button", { className: "authSubmit", disabled: busy }, busy ? "Please wait…" : register ? "Create account" : "Sign in with email"),
+                    !register && store_element("button", { type: "button", disabled: busy, onClick: () => { setReset("request"); setMessage(""); } }, "Forgot password?"),
                     store_element("button", { type: "button", disabled: busy, onClick: () => { setRegister(!register); setMessage(""); } }, register ? "Already registered? Sign in" : "Create an account")),
                 store_element("button", { className: "provider", disabled: !providers.google || busy, onClick: async () => {
                         setBusy(true);
