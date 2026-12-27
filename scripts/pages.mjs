@@ -61,11 +61,14 @@ const catalog={brands,products:products.map(({id,name,price})=>({id,name,price,b
 createRoot(document.getElementById("app")).render(React.createElement(Store,{catalog}));
 `);
 await new Promise((resolve,reject)=>webpack({mode:"production",entry:temp+"/index.js",output:{path:out,filename:"shop.js"},optimization:{minimize:false}},(err,stats)=>err||stats.hasErrors()?reject(err||Error(stats.toString({all:false,errors:true}))):resolve()));
-const html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SOLEN — Form / Light</title><link rel="stylesheet" href="/SOLEN/shop.css"><div id="app"></div><script src="/SOLEN/shop.js"></script></html>';
+const {minify}=require('next/dist/compiled/terser');
+const compact=await minify(fs.readFileSync(out+'/shop.js','utf8'),{compress:false,mangle:true,format:{comments:'some'}});
+write('shop.js',compact.code);
+const html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/SOLEN/solen-icon.svg"><link rel="preconnect" href="https://aycofwbntzwvjlazqaow.supabase.co"><link rel="preload" href="/SOLEN/shop.js" as="script"><title>SOLEN — Form / Light</title><link rel="stylesheet" href="/SOLEN/shop.css"><div id="app"></div><script src="/SOLEN/shop.js"></script></html>';
 const routes=['','collection','studio','lookbook','material-lab','wishlist','cart','checkout','about','styles','brands','menswear','womenswear','shoes','bags','accessories',...['corporate','casual','streetwear','sport','experimental'].map(s=>'styles/'+s),...products.map(p=>'product/'+p.slug)];
 for(const route of routes){
  fs.mkdirSync(path.join(out,route),{recursive:true});
- write(route+'/index.html',html);
+ write(route+'/index.html',route?html:html.replace('<title>', '<link rel="preload" as="image" fetchpriority="high" href="/SOLEN/hero.webp"><title>'));
 }
 write('404.html',html);
 write('portrait.html',`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>SOLEN portrait</title><body style="margin:0;text-align:center;background:#151515"><canvas style="max-width:100%;max-height:100vh"></canvas><script>

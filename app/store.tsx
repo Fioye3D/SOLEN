@@ -106,6 +106,17 @@ export default function Store({catalog}:{catalog:Catalog}){
       }catch{/* Keep the device estimate when lookup is blocked. */}
     }
     let currency=currencies[country]||"USD";
+    // Display the bundled catalogue immediately. Refresh regional prices independently.
+    let cached=false;
+    try{
+      const entry=JSON.parse(sessionStorage.getItem("solen-prices-v1")||"null");
+      if(entry?.until>Date.now() && entry.language===language && entry.country===country &&
+        entry.data?.products?.length===defaults.length && entry.data.currency===currency){
+        setLive({catalog:entry.data,market:{country,language,currency}});
+        cached=true;
+      }
+    }catch{}
+    if(!cached)setLive({catalog:{...catalog,source:"pending"},market:{country,language,currency:"USD"}});
     const timer=setTimeout(()=>controller.abort(),8500);
     let active=true;
     locate().then(()=>{
@@ -115,8 +126,11 @@ export default function Store({catalog}:{catalog:Catalog}){
       .then(r=>r.json()).then(data=>{
         if(data.source!=="supabase"||!Array.isArray(data.brands)||data.products.length!==defaults.length||
           ![currency,"USD"].includes(data.currency)||data.products.some((x:{id:number;price:number},i:number)=>x.id!==i||!Number.isFinite(x.price)||x.price<0))throw Error();
-        if(active)setLive({catalog:data,market:{country,language,currency:data.currency}});
-      }).catch(()=>{if(active)setLive({catalog:{...catalog,source:"offline"},market:{country,language,currency:"USD"}})})
+        if(active){
+          setLive({catalog:data,market:{country,language,currency:data.currency}});
+          try{sessionStorage.setItem("solen-prices-v1",JSON.stringify({country,language,data,until:Date.now()+300000}))}catch{}
+        }
+      }).catch(()=>{if(active&&!cached)setLive({catalog:{...catalog,source:"offline"},market:{country,language,currency:"USD"}})})
       .finally(()=>clearTimeout(timer));
     return ()=>{active=false;clearTimeout(timer);controller.abort()};
   },[catalog]);
@@ -132,7 +146,9 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
   const [language,setLanguage]=useState(market.language);
   const translate=(label:string)=>translations[label]?.[["fr","es","pt"].indexOf(market.language)]||label;
   const names=new Intl.DisplayNames([language],{type:"region"});
-  const money=(price:number)=>new Intl.NumberFormat(market.language+"-"+market.country,{style:"currency",currency:market.currency}).format(price);
+  const prices=useMemo(()=>new Intl.NumberFormat(market.language+"-"+market.country,{style:"currency",currency:market.currency}),[market]);
+  const money=(price:number)=>catalog.source==="pending"?"…":prices.format(price);
+  useEffect(()=>{if(!regionDialog.current?.open)setCountry(market.country)},[market.country]);
   const shopLinks=departments.map(([url,title])=><a key={url} href={url}>{translate(title)}</a>);
   useEffect(()=>{document.documentElement.lang=market.language},[market.language]);
   const preferences=<dialog ref={regionDialog} className="filterDrawer market" aria-label="Shopping preferences">
@@ -195,6 +211,7 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
     syncMotion();
     motion.addEventListener("change", syncMotion);
     const nextPhoto = new Image();
+    nextPhoto.fetchPriority="low";
     nextPhoto.src = "/campaign.webp";
     return () => motion.removeEventListener("change", syncMotion);
   }, [home]);
@@ -219,7 +236,10 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
     update({ model: n, look: pieces });
     set(selected || pieces[0]);
   }
+  const initialized=useRef(false);
   useEffect(() => {
+    if(initialized.current)return;
+    initialized.current=true;
     try {
       const stored = JSON.parse(localStorage.getItem("solen1") || "{}");
       const valid = (x:Item) => x && P[x.id]?.sizes.includes(x.size) &&
@@ -357,7 +377,7 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
           <article key={i}>
             <a href={"/product/" + P[i].slug}>
               <div className="cardPhoto">{shot(i,browse&&tone?tone:undefined)}
-                {(!(browse&&tone)||tone===P[i].palette[0]) && preview(i) && <img loading="lazy" className="onBody" alt="" src={preview(i)}/>}
+                {(!(browse&&tone)||tone===P[i].palette[0]) && preview(i) && <img loading="lazy" decoding="async" fetchPriority="low" className="onBody" alt="" src={preview(i)}/>}
               </div>
               <div className="row">
                 <span><small>{P[i].brand}</small><br/>{P[i].name}</span>
@@ -611,7 +631,7 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
       </header>
       {menu && <aside><a href="/collection?sort=new">{translate("New in")}</a>{shopLinks}{nav}</aside>}
       <main data-source={catalog.source}>
-        {(!home && (catalog.source==="offline"||currencies[market.country]!==market.currency)) && <p className="marketNotice">Local pricing unavailable · Showing USD</p>}
+        {(!home && catalog.source!=="pending" && (catalog.source==="offline"||currencies[market.country]!==market.currency)) && <p className="marketNotice">Local pricing unavailable · Showing USD</p>}
         {!path ? null : home ? (
           <>
             <section className={"hero slide"+slide}>
@@ -1025,7 +1045,7 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
                     <p>{uid?"Demo order saved to your account.":"Sign in before ordering to save order history."} No payment or shipment.</p>
                     <input required type="email" placeholder="Email" />
                     <input required list="addresses" placeholder="Delivery address" /><datalist id="addresses">{addresses.map(a=><option key={a} value={a}/>)}</datalist>
-                    <button className="cta" disabled={placing}>Place demo order</button>
+                    <button className="cta" disabled={placing||catalog.source==="pending"}>Place demo order</button>
                   </form>
                 )}
               </>
