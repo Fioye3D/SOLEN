@@ -1152,7 +1152,7 @@ function Account(){
             if(result?.error)setMessage(result.error.message);
           }catch{setMessage("Unable to open Google sign-in.")}
           finally{setBusy(false)}
-        }}>Continue with Google {!providers.google&&<small>Unavailable</small>}</button>
+        }} style={{background:"white",color:"#1f1f1f",justifyContent:"center",gap:12}}><img src="/google.svg" alt="" width={20} height={20} style={{width:20,height:20,filter:"none",objectFit:"contain"}}/>Continue with Google {!providers.google&&<small>Unavailable</small>}</button>
       </>}
       <p role="status">{message}</p>
     </dialog>
