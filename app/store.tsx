@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState, useRef } from "react";
 import {
-  UserRound, Mail, Smartphone, SlidersHorizontal, ZoomIn, Heart, Maximize2,
+  UserRound, Mail,  SlidersHorizontal, ZoomIn, Heart, Maximize2,
   ShoppingBag,
   Menu,
   X,
@@ -44,6 +44,7 @@ const initial = {
 const shop = create<typeof initial>(() => initial);
 function update(v: Partial<typeof initial>) {
   shop.setState(v);
+  if(syncCart(v)){try{localStorage.setItem("solen1",JSON.stringify({...shop.getState(),bag:[],wish:[]}))}catch{} return;}
   try { localStorage.setItem("solen1", JSON.stringify(shop.getState())); } catch { /* Storage disabled. Keep session state. */ }
 }
 const departments = [
@@ -158,6 +159,11 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
 }
 
   const { bag, look, wish, recent, model, saved, uk } = shop();
+  const {uid,inventory,addresses}=member();
+  const [placing,place]=useState(false);
+  const [editName,filterEdit]=useState("");
+  const signals=[...wish,...bag.map(x=>x.id),...recent];
+  const picks=P.filter(p=>!signals.includes(p.id)&&!inventory.some(i=>i.id===p.id&&i.stock===0)).map(p=>({id:p.id,score:signals.reduce((n,id)=>n+(P[id]?.slot===p.slot?3:0)+(P[id]?.fabric===p.fabric?1:0),0)})).sort((a,b)=>b.score-a.score).slice(0,4).map(x=>x.id);
   const [ready, loaded] = useState(false);
 
   const filters = useRef<HTMLDialogElement>(null);
@@ -315,6 +321,7 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
       if (y) y.q += x.q;
       else next.push({ ...x });
     }
+    if(inventory.some(i=>i.stock!==null&&next.filter(x=>x.id===i.id).reduce((n,x)=>n+x.q,0)>i.stock)){msg("Requested quantity unavailable");return}
     update({ bag: next });
     msg("Added to bag · View bag ↗");
   }
@@ -525,6 +532,7 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
     (x) =>
       (path==="/womenswear" ? women.includes(x.id) : path==="/menswear" ? mens.includes(x.id) : path==="/bags" ? x.slot==="Bag" :
         path==="/shoes" ? x.slot==="Shoes" : path==="/accessories" ? ["Accessories","Cap","Socks"].includes(x.slot) : true) &&
+      (!editName||inventory.some(i=>i.id===x.id&&i.collection===editName)) &&
       (!cat || cat === x.slot) &&
       (!tone || x.palette.includes(tone)) &&
       (!line ||
@@ -691,6 +699,7 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
                   </a>
                 ))}
               </div>
+              <div id="personal"><h2>{signals.length?"For you":"Shop favourites"}</h2>{grid(picks)}</div>
               {recent.length>0 && <><h2>Recently viewed</h2>{grid(recent.slice(0,4))}</>}
             </section>
           </>
@@ -717,6 +726,7 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
                   <button aria-pressed={!onModel} onClick={()=>showModels(false)}>Items</button>
                   <button aria-pressed={onModel} onClick={()=>showModels(true)}>On model</button>
                 </div>}
+              {inventory.some(i=>i.collection)&&<select aria-label="Collection" value={editName} onChange={e=>filterEdit(e.target.value)}><option value="">All collections</option>{Array.from(new Set(inventory.map(i=>i.collection).filter(Boolean))).map(x=><option key={x}>{x}</option>)}</select>}
               <select aria-label="Sort" value={sort} onChange={e=>order(e.target.value)}><option value="">Featured</option><option value="new">Newest</option><option value="low">Price ↑</option><option value="high">Price ↓</option></select>
             </div>
             <dialog ref={filters} className="filterDrawer" aria-label="Search and filter">
@@ -997,16 +1007,25 @@ function Shop({catalog,market}:{catalog:Catalog;market:Market}){
                   </a>
                 ) : (
                   <form
-                    onSubmit={(e) => {
+                    onSubmit={async(e) => {
                       e.preventDefault();
+                      if(placing)return;
+                      if(uid){
+                        place(true);
+                        const {error}=await db().rpc("place_demo",{items:bag});
+                        place(false);
+                        if(error){alert(error.message);return}
+                        const {data}=await db().from("demo_orders").select("*").eq("customer",uid).order("placed",{ascending:false});
+                        if(data&&member.getState().uid===uid)patchMember({orders:data});
+                      }
                       update({ bag: [] });
                       finish(true);
                     }}
                   >
-                    <p>Use sample details. No payment or shipment.</p>
+                    <p>{uid?"Demo order saved to your account.":"Sign in before ordering to save order history."} No payment or shipment.</p>
                     <input required type="email" placeholder="Email" />
-                    <input required placeholder="Delivery address" />
-                    <button className="cta">Place demo order</button>
+                    <input required list="addresses" placeholder="Delivery address" /><datalist id="addresses">{addresses.map(a=><option key={a} value={a}/>)}</datalist>
+                    <button className="cta" disabled={placing}>Place demo order</button>
                   </form>
                 )}
               </>
@@ -1054,14 +1073,12 @@ function accountReturn(){
   return location.origin+(location.hostname==="fioye3d.github.io"?"/SOLEN/":"/");
 }
 function Account(){
-  const [providers,setProviders]=useState({google:false,phone:false});
+  const [providers,setProviders]=useState({google:false});
   const [reset,setReset]=useState<"request"|"update"|null>(null);
-  const [sms,setSms]=useState(false);
-  const [phone,setPhone]=useState("");
   function showAccount(){
     dialog.current?.showModal();
     fetch(authUrl+"/auth/v1/settings",{headers:{apikey:publishableKey},cache:"no-store"})
-      .then(r=>r.json()).then(({external})=>setProviders({google:!!external.google,phone:!!external.phone}))
+      .then(r=>r.json()).then(({external})=>setProviders({google:!!external.google}))
       .catch(()=>setMessage("Could not load additional sign-in options."));
   }
   const dialog=useRef<HTMLDialogElement>(null);
@@ -1071,15 +1088,24 @@ function Account(){
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState("");
   useEffect(()=>{
-    const client=auth.current??=createClient(authUrl,publishableKey).auth;
-    const {data}=client.onAuthStateChange((event,session)=>{setEmail(session?.user.email||session?.user.phone||"");if(event==="PASSWORD_RECOVERY"){setReset("update");dialog.current?.showModal()}});
+    const client=auth.current??=db().auth;
+    let last="";
+    db().from("inventory").select("*").then(({data})=>{if(data)patchMember({inventory:data})});
+    const {data}=client.onAuthStateChange((event,session)=>{const uid=session?.user.id||"";
+      if(uid!==last){
+        last=uid;
+        const meta=session?.user.user_metadata;
+        const pic=typeof meta?.avatar_url==="string"&&meta.avatar_url.startsWith("https://lh3.googleusercontent.com/")?meta.avatar_url:"";
+        void loadMember(uid,pic,String(meta?.full_name||""))
+      }
+      setEmail(session?.user.email||session?.user.phone||"");if(event==="PASSWORD_RECOVERY"){setReset("update");dialog.current?.showModal()}});
     return ()=>data.subscription.unsubscribe();
   },[]);
   return <>
     <button aria-label={email?"My account":"Sign in"} onClick={showAccount}><UserRound/></button>
-    <dialog className="accountBox" ref={dialog} aria-label="SOLEN account" onClose={()=>{setReset(null);setMessage("");setRegister(false);setSms(false);setPhone("");dialog.current?.querySelector("form")?.reset()}}>
+    <dialog className={"accountBox"+(email&&!reset?" signed":"")} ref={dialog} aria-label="SOLEN account" onClose={()=>{setReset(null);setMessage("");setRegister(false);dialog.current?.querySelector("form")?.reset()}}>
       <div className="row">SOLEN<button aria-label="Close account" onClick={()=>dialog.current?.close()}><X/></button></div>
-      <h2>{reset?"Reset password":email?"My account":sms?(phone?"Enter your code":"Sign in by phone"):register?"Create account":"Sign in"}</h2>
+      <h2>{reset?"Reset password":email?"My account":register?"Create account":"Sign in"}</h2>
       {reset?<form key={reset} onSubmit={async e=>{
         e.preventDefault();
         if(!auth.current||busy)return;
@@ -1095,28 +1121,10 @@ function Account(){
         {reset==="request"?<label>Email address<input name="value" type="email" autoComplete="email" required/></label>:<label>New password<input name="value" type="password" autoComplete="new-password" minLength={8} required/></label>}
         <button className="authSubmit" disabled={busy}>{reset==="request"?"Send reset link":"Save password"}</button>
         <button type="button" disabled={busy} onClick={()=>{setMessage("");setReset(null)}}>Back</button>
-      </form>:email?<><p>{email}</p><button disabled={busy} onClick={()=>{setReset("update");setMessage("")}}>Change password</button><button className="authSubmit" onClick={async()=>{
+      </form>:email?<><p>{email}</p><Dashboard/><button disabled={busy} onClick={()=>{setReset("update");setMessage("")}}>Change password</button><button className="authSubmit" onClick={async()=>{
         const result=await auth.current?.signOut({scope:"local"});
         setMessage(result?.error?.message||"");
-      }}>Sign out</button></>:sms?
-        <form key={phone||"request"} onSubmit={async e=>{
-          e.preventDefault();
-          if(!auth.current||busy)return;
-          const value=String(new FormData(e.currentTarget).get("value")).replace(/\s/g,"");
-          setBusy(true);setMessage("");
-          try{
-            const result=phone?await auth.current.verifyOtp({phone,token:value,type:"sms"}):await auth.current.signInWithOtp({phone:value});
-            if(result.error)setMessage(result.error.message);
-            else if(!phone)setPhone(value);
-            else setSms(false);
-          }catch{setMessage("Could not connect. Please try again.")}
-          finally{setBusy(false)}
-        }}>
-          {phone?<label>Code sent to {phone}<input name="value" inputMode="numeric" autoComplete="one-time-code" required pattern="[0-9]{4,10}"/></label>:
-          <label>Phone with country code<input name="value" type="tel" autoComplete="tel" placeholder="+234…" pattern="[+][1-9][0-9 ]{6,20}" required/></label>}
-          <button className="authSubmit" disabled={busy}>{busy?"Please wait…":phone?"Verify code":"Send SMS code"}</button>
-          <button type="button" disabled={busy} onClick={()=>{if(phone)setPhone("");else setSms(false);setMessage("")}}>Back</button>
-        </form>:<>
+      }}>Sign out</button></>:<>
         <form onSubmit={async e=>{
           e.preventDefault();
           if(!auth.current||busy)return;
@@ -1145,9 +1153,144 @@ function Account(){
           }catch{setMessage("Unable to open Google sign-in.")}
           finally{setBusy(false)}
         }}>Continue with Google {!providers.google&&<small>Unavailable</small>}</button>
-        <button className="provider" disabled={!providers.phone||busy} onClick={()=>{setSms(true);setMessage("")}}><Smartphone size={16}/> Phone number {!providers.phone&&<small>Unavailable</small>}</button>
       </>}
       <p role="status">{message}</p>
     </dialog>
   </>
+}
+
+type Stock={id:number;stock:number|null;collection:string};
+type Receipt={id:string;customer:string;placed:string;status:string;tracking:string;usd:number;lines:{name:string;q:number;size:string;color:string}[]};
+type Customer={id:string;name:string;joined:string};
+type Listing={id:number;name:string;brand:string;price:number};
+let connection:ReturnType<typeof connectStore>;
+function db(){return connection??=connectStore()}
+function connectStore(){return createClient(authUrl,publishableKey,{global:{fetch:(input,options)=>fetch(input,{...options,keepalive:options?.method==="PATCH"})}})}
+const emptyMember={uid:"",admin:false,name:"",avatar:"",addresses:[] as string[],orders:[] as Receipt[],notice:""};
+const member=create(()=>({...emptyMember,inventory:[] as Stock[]}));
+const patchMember=member.setState;
+let epoch=0;
+async function loadMember(id:string,avatar:string,name:string){
+  const run=++epoch;
+  const api=db();
+  const guest=shop.getState();
+  if(member.getState().uid){shop.setState(initial);try{localStorage.removeItem("solen1")}catch{}}
+  patchMember(emptyMember);
+  if(!id)return;
+  const [basket,profile,admin,orders]=await Promise.all([
+    api.from("shopping").select("*").eq("id",id).maybeSingle(),
+    api.from("shoppers").select("name").eq("id",id).maybeSingle(),
+    api.rpc("store_admin"),
+    api.from("demo_orders").select("*").eq("customer",id).order("placed",{ascending:false})
+  ]);
+  if(run!==epoch)return;
+  if(basket.error||profile.error)return patchMember({notice:"Unable to sync account. Reload to retry."});
+  if(!profile.data)await api.from("shoppers").insert({id,name:name.slice(0,80)});
+  const current=shop.getState();
+  const wish=Array.from(new Set<number>([...(basket.data?.wish||[]),...current.wish])).filter(i=>Number.isInteger(i)&&defaults[i]);
+  const bag:Item[]=(basket.data?.bag||[]).filter((x:Item)=>x&&Number.isInteger(x.id)&&defaults[x.id]?.sizes.includes(x.size)&&defaults[x.id].palette.includes(x.color)&&Number.isSafeInteger(x.q)&&x.q>0);
+  for(const x of current.bag){
+    const row=bag.find(y=>y.id===x.id&&y.size===x.size&&y.color===x.color&&y.length===x.length&&y.bottomColor===x.bottomColor);
+    if(row)row.q=Math.max(x.q,row.q);else bag.push(x);
+  }
+  if(run!==epoch)return;
+  if(!basket.data||guest.bag.length||guest.wish.length||current.bag.length||current.wish.length){
+    const result=await api.from("shopping").upsert({id,bag,wish});
+    if(run!==epoch)return;
+    if(result.error)return patchMember({notice:"Could not save shopping bag. Reload to retry."});
+  }
+  patchMember({uid:id,avatar,name:profile.data?.name||name,addresses:basket.data?.addresses||[],orders:orders.data||[],admin:admin.data===true});
+  shop.setState({bag,wish});
+  try{localStorage.setItem("solen1",JSON.stringify({...shop.getState(),bag:[],wish:[]}))}catch{}
+}
+let pending=Promise.resolve();
+function syncCart(values:Partial<typeof initial>){
+  const {uid}=member.getState();
+  if(!uid)return false;
+  if(values.bag||values.wish)pending=pending.then(async()=>{
+    if(member.getState().uid!==uid)return;
+    const {error}=await db().from("shopping").update({bag:values.bag,wish:values.wish}).eq("id",uid);
+    if(error)patchMember({notice:"Changes could not be synced. Please retry."});
+  });
+  return true;
+}
+function History({orders,manage=false}:{orders:Receipt[];manage?:boolean}){
+  return <>{!orders.length&&<p>No demo orders yet.</p>}{orders.map(o=><article key={o.id}>
+    <strong>#{o.id.slice(0,8)} · {o.status}</strong>
+    <p>{new Date(o.placed).toLocaleDateString()} · USD {Number(o.usd).toFixed(2)} · Demo</p>
+    {o.lines.map((l,i)=><div key={i}>{l.q} × {l.name} · {l.size} · {l.color}</div>)}
+    {o.tracking&&<p>Tracking · {o.tracking}</p>}
+    {manage&&<form onSubmit={async e=>{
+      e.preventDefault();const fields=Object.fromEntries(new FormData(e.currentTarget));
+      const r=await db().from("demo_orders").update(fields).eq("id",o.id).select().single();
+      if(r.error)alert(r.error.message);else location.reload()
+    }}><select aria-label="Order status" name="status" defaultValue={o.status}>{["Placed","Preparing","Dispatched","Delivered","Cancelled"].map(x=><option key={x}>{x}</option>)}</select>
+    <input name="tracking" aria-label="Tracking reference" placeholder="Tracking reference" defaultValue={o.tracking} maxLength={100}/><button>Update demo order</button></form>}
+  </article>)}</>
+}
+function Dashboard(){
+ const {uid,admin,avatar,name,addresses,orders,notice}=member();
+ const [page,select]=useState("Profile");
+ const [info,say]=useState("");
+ if(!uid)return <p>{notice||"Loading account…"}</p>;
+ async function saveAddresses(next:string[]){
+   const r=await db().from("shopping").update({addresses:next}).eq("id",uid).select().single();
+   if(!r.error)patchMember({addresses:next});
+   say(r.error?.message||"Addresses saved");
+ }
+ return <div className="desk">
+ <div className="identity">{avatar?<img referrerPolicy="no-referrer" alt="" src={avatar}/>:<UserRound/>}<strong>{name||"Welcome"}</strong></div>
+ <div className="tabs">{["Profile","Addresses","Orders",...(admin?["Manage store"]:[])].map(x=><button key={x} aria-pressed={page===x} onClick={()=>{select(x);say("")}}>{x}</button>)}</div>
+ {page==="Profile"?<><form onSubmit={async e=>{
+   e.preventDefault();const value=String(new FormData(e.currentTarget).get("name")).trim();
+   const r=await db().from("shoppers").update({name:value}).eq("id",uid).select().single();
+   if(!r.error)patchMember({name:value});say(r.error?.message||"Profile saved");
+ }}><label>Display name<input required name="name" maxLength={80} defaultValue={name}/></label><button>Save profile</button></form>
+ <div className="tabs"><a href="/wishlist">Wishlist ↗</a><a href="/cart">Shopping bag ↗</a><a href="/#personal">For you ↗</a></div></>:page==="Addresses"?<>
+ {addresses.map((a,i)=><article key={i}>{a}<button onClick={()=>saveAddresses(addresses.filter((_,n)=>n!==i))}>Remove</button></article>)}
+ <form onSubmit={async e=>{e.preventDefault();const f=e.currentTarget;const a=String(new FormData(f).get("address")).trim();if(a&&!addresses.includes(a))await saveAddresses([...addresses,a]);f.reset()}}>
+ <label>Delivery address<input name="address" required maxLength={300} placeholder="Street, city, postal code, country"/></label><button>Save address</button></form></>:page==="Orders"?<History orders={orders}/>:admin?<Management/>:null}
+ <p role="status">{notice||info}</p></div>
+}
+function Management(){
+ const [page,select]=useState("Overview"),[query,search]=useState(""),[message,notify]=useState("");
+ const [customers,setCustomers]=useState<Customer[]>([]),[orders,setOrders]=useState<Receipt[]>([]),[products,setProducts]=useState<Listing[]>([]),[brands,setBrands]=useState<{name:string;published:boolean}[]>([]);
+ const {inventory}=member();
+ useEffect(()=>{
+  const api=db();
+  Promise.all([api.from("shoppers").select("*"),api.from("demo_orders").select("*").order("placed",{ascending:false}),api.from("products").select("*").order("id"),api.from("brands").select("*").order("name")]).then(([c,o,p,b])=>{
+    if(c.error||o.error||p.error||b.error)return notify("Could not load store records");
+    setCustomers(c.data);setOrders(o.data);setProducts(p.data);setBrands(b.data)
+  })
+ },[]);
+ const matches=(v:string)=>v.toLowerCase().includes(query.toLowerCase());
+ const active=orders.filter(x=>x.status!=="Cancelled");
+ const counts=["Placed","Preparing","Dispatched","Delivered","Cancelled"].map(status=>({status,n:orders.filter(o=>o.status===status).length}));
+ function saved(error:{message:string}|null){if(error)notify(error.message);else location.reload()}
+ return <section><h3>Store management</h3>
+ <div className="tabs">{["Overview","Products","Brands","Customers","Demo orders"].map(x=><button key={x} aria-pressed={page===x} onClick={()=>{select(x);search("")}}>{x}</button>)}</div>
+ <p role="status">{message}</p>
+ {page!=="Overview"&&<input type="search" aria-label="Search records" placeholder={"Search "+page.toLowerCase()} value={query} onChange={e=>search(e.target.value)}/>}
+ {page==="Overview"?<>
+ <h3>USD {active.reduce((n,o)=>n+Number(o.usd),0).toFixed(2)}</h3><p>Demo order value · Excludes cancellations</p>
+ <p>{customers.length} customers · {products.length} products · {inventory.filter(i=>i.stock===0).length} sold out</p>
+ {counts.map(({status,n})=><article key={status}>{status} · {n}<meter min={0} max={orders.length||1} value={n}/></article>)}
+ <p>No payments collected. Revenue reporting starts with live checkout.</p></>:page==="Products"?products.map(p=>{
+ const i=inventory.find(x=>x.id===p.id);if(!i||!matches([p.id,p.name,p.brand,i.collection].join(" ")))return null;
+ return <details key={p.id}><summary>{p.name} · {i.stock??"Unset"} in stock</summary>
+ <form onSubmit={async e=>{
+ e.preventDefault();const f=new FormData(e.currentTarget);
+ const {error}=await db().from("products").update({name:f.get("name"),price:Number(f.get("price")),brand:f.get("brand")}).eq("id",p.id).select().single();
+ if(error)return notify(error.message);
+ saved((await db().from("inventory").update({stock:f.get("stock")===""?null:Number(f.get("stock")),collection:String(f.get("collection")).trim()}).eq("id",p.id).select().single()).error)
+ }}>
+ <label>Name<input name="name" required defaultValue={p.name}/></label>
+ <label>Price in USD<input name="price" type="number" min="0" step=".01" required defaultValue={p.price}/></label>
+ <label>Brand<select name="brand" defaultValue={p.brand}>{brands.filter(b=>b.published||b.name===p.brand).map(b=><option key={b.name}>{b.name}</option>)}</select></label>
+ <label>Collection<input name="collection" defaultValue={i.collection} maxLength={60}/></label>
+ <label>Units available<input type="number" min="0" name="stock" defaultValue={i.stock??""}/></label>
+ <button>Save product</button></form></details>}):page==="Brands"?<>
+ <form onSubmit={async e=>{e.preventDefault();const name=String(new FormData(e.currentTarget).get("brand")).trim();if(name)saved((await db().from("brands").insert({name,published:true})).error)}}><input aria-label="New brand" name="brand" required maxLength={60}/><button>Add brand</button></form>
+ {brands.filter(b=>matches(b.name)).map(b=><article key={b.name}>{b.name}<button disabled={b.published&&products.some(p=>p.brand===b.name)} onClick={async()=>saved((await db().from("brands").update({published:!b.published}).eq("name",b.name).select().single()).error)}>{b.published?"Unlist":"Publish"}</button></article>)}</>:page==="Customers"?customers.filter(c=>matches(c.name+" "+c.id)).map(c=><details key={c.id}><summary>{c.name||"Customer"} · {c.id.slice(0,8)}</summary>Joined {new Date(c.joined).toLocaleDateString()}<History orders={orders.filter(o=>o.customer===c.id)}/></details>):<History manage orders={orders.filter(o=>matches(o.id+" "+o.status+" "+o.customer))}/>}
+ </section>
 }

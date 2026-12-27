@@ -268,3 +268,19 @@ img.countryFlag,header:not(.overlay) img.countryFlag{display:inline-block;width:
  header .options{gap:8px}
 }
 @media(max-width:370px){header img:not(.countryFlag){width:72px}header .options{gap:5px}}
+
+.accountBox.signed{width:min(660px,94vw);overscroll-behavior:contain}
+.desk{margin:20px 0;padding:18px 0;border-block:1px solid #d4cfc5;line-height:1.5;white-space:normal}
+.desk .identity,.desk .tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.desk .identity img{width:54px;height:54px;object-fit:cover;border-radius:50%;filter:none}
+.desk .tabs{margin:18px 0;gap:6px}
+.desk button,.desk a{font-size:13px;padding:9px 12px;background:#ece8df;justify-content:center}
+.desk button[aria-pressed=true],.desk form button{background:#191816;color:white}
+.desk article,.desk details{border-bottom:1px solid #ddd7ca;padding:14px 0;overflow-wrap:anywhere}
+.desk summary{cursor:pointer}
+.desk form{margin-top:14px}
+.desk select,.desk meter{display:block;width:100%;padding:8px 0;accent-color:#655541}
+.desk h3{font-size:22px;margin:14px 0}
+.desk article>button{margin-left:10px}
+.desk button:disabled{opacity:.45}
+#personal{margin-block:48px}

@@ -107,3 +107,11 @@ Row-level security restricts visitors to published rows. The studio uses stable 
 ## Checks
 
 Run `pnpm verify` for linting, asset validation and the production build. See [Contributing](CONTRIBUTING.md) for browser checks and [Security](SECURITY.md) for handling sensitive reports.
+
+## Customer accounts and store management
+
+Open the account icon and sign in with Google or email. Google accounts use the Google profile photo when available. Customers can edit their display name, save delivery addresses, and follow demo order status. Recommendations use recently viewed products, wishlist items and bag contents. Signed-in bags and wishlists sync on page load. Guest items merge into the signed-in bag using the larger quantity for matching variants. Simultaneous edits on two devices can overwrite each other.
+
+Verified operators see **Manage store** in their account. Operator addresses belong in the restricted store_private.operators table, in lowercase. Configure membership through a trusted database administrator. Never use editable profile metadata to assign permissions. The allowlist is intentionally absent from source control.
+
+Apply the migrations in order. The storefront expects a fixed set of 112 product IDs tied to local artwork. Operators can edit those products, group them by collection and add or unlist brands. Blank inventory means untracked. Zero blocks purchases. Counts apply across variants. Demo orders check inventory but never deduct it or generate revenue. The overview reports simulated USD order value and status counts. Customer address books and shopping bags stay private, including from store operators.
