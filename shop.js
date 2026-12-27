@@ -20599,23 +20599,6 @@ const Mail = createLucideIcon(mail_iconData);
 
 //# sourceMappingURL=mail.mjs.map
 
-;// ./node_modules/.pnpm/lucide-react@1.94.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/esm/icons/smartphone.mjs
-
-
-const smartphone_iconData = {
-  name: "smartphone",
-  size: 24,
-  node: [
-    ["rect", { x: "6", y: "2", width: "12", height: "20", rx: "2", ry: "2", key: "681lq1" }],
-    ["path", { d: "M12 18h.01", key: "mhygvu" }]
-  ]
-};
-smartphone_iconData.node;
-const Smartphone = createLucideIcon(smartphone_iconData);
-
-
-//# sourceMappingURL=smartphone.mjs.map
-
 ;// ./tools/pages-src/data.js
 
 const base = '/SOLEN';
@@ -52591,6 +52574,13 @@ const initial = {
 const shop = create(() => initial);
 function update(v) {
     shop.setState(v);
+    if (syncCart(v)) {
+        try {
+            localStorage.setItem("solen1", JSON.stringify({ ...shop.getState(), bag: [], wish: [] }));
+        }
+        catch { }
+        return;
+    }
     try {
         localStorage.setItem("solen1", JSON.stringify(shop.getState()));
     }
@@ -52726,6 +52716,11 @@ function Shop({ catalog, market }) {
         return a.reduce((s, x) => s + x.q * P[x.id].price, 0);
     }
     const { bag, look, wish, recent, model, saved, uk } = shop();
+    const { uid, inventory, addresses } = member();
+    const [placing, place] = (0,react.useState)(false);
+    const [editName, filterEdit] = (0,react.useState)("");
+    const signals = [...wish, ...bag.map(x => x.id), ...recent];
+    const picks = P.filter(p => !signals.includes(p.id) && !inventory.some(i => i.id === p.id && i.stock === 0)).map(p => ({ id: p.id, score: signals.reduce((n, id) => n + (P[id]?.slot === p.slot ? 3 : 0) + (P[id]?.fabric === p.fabric ? 1 : 0), 0) })).sort((a, b) => b.score - a.score).slice(0, 4).map(x => x.id);
     const [ready, loaded] = (0,react.useState)(false);
     const filters = (0,react.useRef)(null);
     const zoom = (0,react.useRef)(null);
@@ -52863,6 +52858,10 @@ function Shop({ catalog, market }) {
             else
                 next.push({ ...x });
         }
+        if (inventory.some(i => i.stock !== null && next.filter(x => x.id === i.id).reduce((n, x) => n + x.q, 0) > i.stock)) {
+            msg("Requested quantity unavailable");
+            return;
+        }
         update({ bag: next });
         msg("Added to bag · View bag ↗");
     }
@@ -52991,6 +52990,7 @@ function Shop({ catalog, market }) {
     const suggestions = P.filter(x => (scope === "All" || (scope === "Women" ? women : mens).includes(x.id)) && matches(x, term)).reverse();
     const filtered = P.filter((x) => (path === "/womenswear" ? women.includes(x.id) : path === "/menswear" ? mens.includes(x.id) : path === "/bags" ? x.slot === "Bag" :
         path === "/shoes" ? x.slot === "Shoes" : path === "/accessories" ? ["Accessories", "Cap", "Socks"].includes(x.slot) : true) &&
+        (!editName || inventory.some(i => i.id === x.id && i.collection === editName)) &&
         (!cat || cat === x.slot) &&
         (!tone || x.palette.includes(tone)) &&
         (!line ||
@@ -53163,6 +53163,9 @@ function Shop({ catalog, market }) {
                         store_element("img", { src: texture(P[i].fabric), alt: "", loading: "lazy" }),
                         P[i].fabric,
                         " \u2197")))),
+                    store_element("div", { id: "personal" },
+                        store_element("h2", null, signals.length ? "For you" : "Shop favourites"),
+                        grid(picks)),
                     recent.length > 0 && store_element(react.Fragment, null,
                         store_element("h2", null, "Recently viewed"),
                         grid(recent.slice(0, 4)))))) : path === "/brands" ? (store_element(Directory, { names: catalog.brands })) : path.startsWith("/brands/") ? (store_element(BrandPage, { name: catalog.brands.find(b => brandPath(b) === path) }, P.some(x => brandPath(x.brand) === path) ? grid(P.filter(x => brandPath(x.brand) === path).map(x => x.id)) : null)) : path === "/styles" ? store_element(react.Fragment, null,
@@ -53196,6 +53199,9 @@ function Shop({ catalog, market }) {
                         store_element("div", { className: "viewMode" },
                             store_element("button", { "aria-pressed": !onModel, onClick: () => showModels(false) }, "Items"),
                             store_element("button", { "aria-pressed": onModel, onClick: () => showModels(true) }, "On model")),
+                    inventory.some(i => i.collection) && store_element("select", { "aria-label": "Collection", value: editName, onChange: e => filterEdit(e.target.value) },
+                        store_element("option", { value: "" }, "All collections"),
+                        Array.from(new Set(inventory.map(i => i.collection).filter(Boolean))).map(x => store_element("option", { key: x }, x))),
                     store_element("select", { "aria-label": "Sort", value: sort, onChange: e => order(e.target.value) },
                         store_element("option", { value: "" }, "Featured"),
                         store_element("option", { value: "new" }, "Newest"),
@@ -53411,15 +53417,32 @@ function Shop({ catalog, market }) {
                         money(total(bag))),
                     path === "/cart" ? (store_element("a", { className: "cta", href: "/checkout" },
                         translate("Checkout"),
-                        " \u2197")) : (store_element("form", { onSubmit: (e) => {
+                        " \u2197")) : (store_element("form", { onSubmit: async (e) => {
                             e.preventDefault();
+                            if (placing)
+                                return;
+                            if (uid) {
+                                place(true);
+                                const { error } = await db().rpc("place_demo", { items: bag });
+                                place(false);
+                                if (error) {
+                                    alert(error.message);
+                                    return;
+                                }
+                                const { data } = await db().from("demo_orders").select("*").eq("customer", uid).order("placed", { ascending: false });
+                                if (data && member.getState().uid === uid)
+                                    patchMember({ orders: data });
+                            }
                             update({ bag: [] });
                             finish(true);
                         } },
-                        store_element("p", null, "Use sample details. No payment or shipment."),
+                        store_element("p", null,
+                            uid ? "Demo order saved to your account." : "Sign in before ordering to save order history.",
+                            " No payment or shipment."),
                         store_element("input", { required: true, type: "email", placeholder: "Email" }),
-                        store_element("input", { required: true, placeholder: "Delivery address" }),
-                        store_element("button", { className: "cta" }, "Place demo order"))))) : (store_element("a", { href: "/collection" },
+                        store_element("input", { required: true, list: "addresses", placeholder: "Delivery address" }),
+                        store_element("datalist", { id: "addresses" }, addresses.map(a => store_element("option", { key: a, value: a }))),
+                        store_element("button", { className: "cta", disabled: placing }, "Place demo order"))))) : (store_element("a", { href: "/collection" },
                     done ? "No payment taken. " : "",
                     "Explore collection \u2197"))))),
         store_element("footer", null,
@@ -53449,14 +53472,12 @@ function accountReturn() {
     return location.origin + (location.hostname === "fioye3d.github.io" ? "/SOLEN/" : "/");
 }
 function Account() {
-    const [providers, setProviders] = (0,react.useState)({ google: false, phone: false });
+    const [providers, setProviders] = (0,react.useState)({ google: false });
     const [reset, setReset] = (0,react.useState)(null);
-    const [sms, setSms] = (0,react.useState)(false);
-    const [phone, setPhone] = (0,react.useState)("");
     function showAccount() {
         dialog.current?.showModal();
         fetch(authUrl + "/auth/v1/settings", { headers: { apikey: publishableKey }, cache: "no-store" })
-            .then(r => r.json()).then(({ external }) => setProviders({ google: !!external.google, phone: !!external.phone }))
+            .then(r => r.json()).then(({ external }) => setProviders({ google: !!external.google }))
             .catch(() => setMessage("Could not load additional sign-in options."));
     }
     const dialog = (0,react.useRef)(null);
@@ -53466,22 +53487,35 @@ function Account() {
     const [busy, setBusy] = (0,react.useState)(false);
     const [message, setMessage] = (0,react.useState)("");
     (0,react.useEffect)(() => {
-        const client = auth.current ??= createClient(authUrl, publishableKey).auth;
-        const { data } = client.onAuthStateChange((event, session) => { setEmail(session?.user.email || session?.user.phone || ""); if (event === "PASSWORD_RECOVERY") {
-            setReset("update");
-            dialog.current?.showModal();
-        } });
+        const client = auth.current ??= db().auth;
+        let last = "";
+        db().from("inventory").select("*").then(({ data }) => { if (data)
+            patchMember({ inventory: data }); });
+        const { data } = client.onAuthStateChange((event, session) => {
+            const uid = session?.user.id || "";
+            if (uid !== last) {
+                last = uid;
+                const meta = session?.user.user_metadata;
+                const pic = typeof meta?.avatar_url === "string" && meta.avatar_url.startsWith("https://lh3.googleusercontent.com/") ? meta.avatar_url : "";
+                void loadMember(uid, pic, String(meta?.full_name || ""));
+            }
+            setEmail(session?.user.email || session?.user.phone || "");
+            if (event === "PASSWORD_RECOVERY") {
+                setReset("update");
+                dialog.current?.showModal();
+            }
+        });
         return () => data.subscription.unsubscribe();
     }, []);
     return store_element(react.Fragment, null,
         store_element("button", { "aria-label": email ? "My account" : "Sign in", onClick: showAccount },
             store_element(UserRound, null)),
-        store_element("dialog", { className: "accountBox", ref: dialog, "aria-label": "SOLEN account", onClose: () => { setReset(null); setMessage(""); setRegister(false); setSms(false); setPhone(""); dialog.current?.querySelector("form")?.reset(); } },
+        store_element("dialog", { className: "accountBox" + (email && !reset ? " signed" : ""), ref: dialog, "aria-label": "SOLEN account", onClose: () => { setReset(null); setMessage(""); setRegister(false); dialog.current?.querySelector("form")?.reset(); } },
             store_element("div", { className: "row" },
                 "SOLEN",
                 store_element("button", { "aria-label": "Close account", onClick: () => dialog.current?.close() },
                     store_element(X, null))),
-            store_element("h2", null, reset ? "Reset password" : email ? "My account" : sms ? (phone ? "Enter your code" : "Sign in by phone") : register ? "Create account" : "Sign in"),
+            store_element("h2", null, reset ? "Reset password" : email ? "My account" : register ? "Create account" : "Sign in"),
             reset ? store_element("form", { key: reset, onSubmit: async (e) => {
                     e.preventDefault();
                     if (!auth.current || busy)
@@ -53513,46 +53547,12 @@ function Account() {
                 store_element("button", { className: "authSubmit", disabled: busy }, reset === "request" ? "Send reset link" : "Save password"),
                 store_element("button", { type: "button", disabled: busy, onClick: () => { setMessage(""); setReset(null); } }, "Back")) : email ? store_element(react.Fragment, null,
                 store_element("p", null, email),
+                store_element(Dashboard, null),
                 store_element("button", { disabled: busy, onClick: () => { setReset("update"); setMessage(""); } }, "Change password"),
                 store_element("button", { className: "authSubmit", onClick: async () => {
                         const result = await auth.current?.signOut({ scope: "local" });
                         setMessage(result?.error?.message || "");
-                    } }, "Sign out")) : sms ?
-                store_element("form", { key: phone || "request", onSubmit: async (e) => {
-                        e.preventDefault();
-                        if (!auth.current || busy)
-                            return;
-                        const value = String(new FormData(e.currentTarget).get("value")).replace(/\s/g, "");
-                        setBusy(true);
-                        setMessage("");
-                        try {
-                            const result = phone ? await auth.current.verifyOtp({ phone, token: value, type: "sms" }) : await auth.current.signInWithOtp({ phone: value });
-                            if (result.error)
-                                setMessage(result.error.message);
-                            else if (!phone)
-                                setPhone(value);
-                            else
-                                setSms(false);
-                        }
-                        catch {
-                            setMessage("Could not connect. Please try again.");
-                        }
-                        finally {
-                            setBusy(false);
-                        }
-                    } },
-                    phone ? store_element("label", null,
-                        "Code sent to ",
-                        phone,
-                        store_element("input", { name: "value", inputMode: "numeric", autoComplete: "one-time-code", required: true, pattern: "[0-9]{4,10}" })) :
-                        store_element("label", null,
-                            "Phone with country code",
-                            store_element("input", { name: "value", type: "tel", autoComplete: "tel", placeholder: "+234\u2026", pattern: "[+][1-9][0-9 ]{6,20}", required: true })),
-                    store_element("button", { className: "authSubmit", disabled: busy }, busy ? "Please wait…" : phone ? "Verify code" : "Send SMS code"),
-                    store_element("button", { type: "button", disabled: busy, onClick: () => { if (phone)
-                            setPhone("");
-                        else
-                            setSms(false); setMessage(""); } }, "Back")) : store_element(react.Fragment, null,
+                    } }, "Sign out")) : store_element(react.Fragment, null,
                 store_element("form", { onSubmit: async (e) => {
                         e.preventDefault();
                         if (!auth.current || busy)
@@ -53605,12 +53605,259 @@ function Account() {
                         }
                     } },
                     "Continue with Google ",
-                    !providers.google && store_element("small", null, "Unavailable")),
-                store_element("button", { className: "provider", disabled: !providers.phone || busy, onClick: () => { setSms(true); setMessage(""); } },
-                    store_element(Smartphone, { size: 16 }),
-                    " Phone number ",
-                    !providers.phone && store_element("small", null, "Unavailable"))),
+                    !providers.google && store_element("small", null, "Unavailable"))),
             store_element("p", { role: "status" }, message)));
+}
+let connection;
+function db() { return connection ??= connectStore(); }
+function connectStore() { return createClient(authUrl, publishableKey, { global: { fetch: (input, options) => fetch(input, { ...options, keepalive: options?.method === "PATCH" }) } }); }
+const emptyMember = { uid: "", admin: false, name: "", avatar: "", addresses: [], orders: [], notice: "" };
+const member = create(() => ({ ...emptyMember, inventory: [] }));
+const patchMember = member.setState;
+let epoch = 0;
+async function loadMember(id, avatar, name) {
+    const run = ++epoch;
+    const api = db();
+    const guest = shop.getState();
+    if (member.getState().uid) {
+        shop.setState(initial);
+        try {
+            localStorage.removeItem("solen1");
+        }
+        catch { }
+    }
+    patchMember(emptyMember);
+    if (!id)
+        return;
+    const [basket, profile, admin, orders] = await Promise.all([
+        api.from("shopping").select("*").eq("id", id).maybeSingle(),
+        api.from("shoppers").select("name").eq("id", id).maybeSingle(),
+        api.rpc("store_admin"),
+        api.from("demo_orders").select("*").eq("customer", id).order("placed", { ascending: false })
+    ]);
+    if (run !== epoch)
+        return;
+    if (basket.error || profile.error)
+        return patchMember({ notice: "Unable to sync account. Reload to retry." });
+    if (!profile.data)
+        await api.from("shoppers").insert({ id, name: name.slice(0, 80) });
+    const current = shop.getState();
+    const wish = Array.from(new Set([...(basket.data?.wish || []), ...current.wish])).filter(i => Number.isInteger(i) && products[i]);
+    const bag = (basket.data?.bag || []).filter((x) => x && Number.isInteger(x.id) && products[x.id]?.sizes.includes(x.size) && products[x.id].palette.includes(x.color) && Number.isSafeInteger(x.q) && x.q > 0);
+    for (const x of current.bag) {
+        const row = bag.find(y => y.id === x.id && y.size === x.size && y.color === x.color && y.length === x.length && y.bottomColor === x.bottomColor);
+        if (row)
+            row.q = Math.max(x.q, row.q);
+        else
+            bag.push(x);
+    }
+    if (run !== epoch)
+        return;
+    if (!basket.data || guest.bag.length || guest.wish.length || current.bag.length || current.wish.length) {
+        const result = await api.from("shopping").upsert({ id, bag, wish });
+        if (run !== epoch)
+            return;
+        if (result.error)
+            return patchMember({ notice: "Could not save shopping bag. Reload to retry." });
+    }
+    patchMember({ uid: id, avatar, name: profile.data?.name || name, addresses: basket.data?.addresses || [], orders: orders.data || [], admin: admin.data === true });
+    shop.setState({ bag, wish });
+    try {
+        localStorage.setItem("solen1", JSON.stringify({ ...shop.getState(), bag: [], wish: [] }));
+    }
+    catch { }
+}
+let pending = Promise.resolve();
+function syncCart(values) {
+    const { uid } = member.getState();
+    if (!uid)
+        return false;
+    if (values.bag || values.wish)
+        pending = pending.then(async () => {
+            if (member.getState().uid !== uid)
+                return;
+            const { error } = await db().from("shopping").update({ bag: values.bag, wish: values.wish }).eq("id", uid);
+            if (error)
+                patchMember({ notice: "Changes could not be synced. Please retry." });
+        });
+    return true;
+}
+function History({ orders, manage = false }) {
+    return store_element(react.Fragment, null,
+        !orders.length && store_element("p", null, "No demo orders yet."),
+        orders.map(o => store_element("article", { key: o.id },
+            store_element("strong", null,
+                "#",
+                o.id.slice(0, 8),
+                " \u00B7 ",
+                o.status),
+            store_element("p", null,
+                new Date(o.placed).toLocaleDateString(),
+                " \u00B7 USD ",
+                Number(o.usd).toFixed(2),
+                " \u00B7 Demo"),
+            o.lines.map((l, i) => store_element("div", { key: i },
+                l.q,
+                " \u00D7 ",
+                l.name,
+                " \u00B7 ",
+                l.size,
+                " \u00B7 ",
+                l.color)),
+            o.tracking && store_element("p", null,
+                "Tracking \u00B7 ",
+                o.tracking),
+            manage && store_element("form", { onSubmit: async (e) => {
+                    e.preventDefault();
+                    const fields = Object.fromEntries(new FormData(e.currentTarget));
+                    const r = await db().from("demo_orders").update(fields).eq("id", o.id).select().single();
+                    if (r.error)
+                        alert(r.error.message);
+                    else
+                        location.reload();
+                } },
+                store_element("select", { "aria-label": "Order status", name: "status", defaultValue: o.status }, ["Placed", "Preparing", "Dispatched", "Delivered", "Cancelled"].map(x => store_element("option", { key: x }, x))),
+                store_element("input", { name: "tracking", "aria-label": "Tracking reference", placeholder: "Tracking reference", defaultValue: o.tracking, maxLength: 100 }),
+                store_element("button", null, "Update demo order")))));
+}
+function Dashboard() {
+    const { uid, admin, avatar, name, addresses, orders, notice } = member();
+    const [page, select] = (0,react.useState)("Profile");
+    const [info, say] = (0,react.useState)("");
+    if (!uid)
+        return store_element("p", null, notice || "Loading account…");
+    async function saveAddresses(next) {
+        const r = await db().from("shopping").update({ addresses: next }).eq("id", uid).select().single();
+        if (!r.error)
+            patchMember({ addresses: next });
+        say(r.error?.message || "Addresses saved");
+    }
+    return store_element("div", { className: "desk" },
+        store_element("div", { className: "identity" },
+            avatar ? store_element("img", { referrerPolicy: "no-referrer", alt: "", src: avatar }) : store_element(UserRound, null),
+            store_element("strong", null, name || "Welcome")),
+        store_element("div", { className: "tabs" }, ["Profile", "Addresses", "Orders", ...(admin ? ["Manage store"] : [])].map(x => store_element("button", { key: x, "aria-pressed": page === x, onClick: () => { select(x); say(""); } }, x))),
+        page === "Profile" ? store_element(react.Fragment, null,
+            store_element("form", { onSubmit: async (e) => {
+                    e.preventDefault();
+                    const value = String(new FormData(e.currentTarget).get("name")).trim();
+                    const r = await db().from("shoppers").update({ name: value }).eq("id", uid).select().single();
+                    if (!r.error)
+                        patchMember({ name: value });
+                    say(r.error?.message || "Profile saved");
+                } },
+                store_element("label", null,
+                    "Display name",
+                    store_element("input", { required: true, name: "name", maxLength: 80, defaultValue: name })),
+                store_element("button", null, "Save profile")),
+            store_element("div", { className: "tabs" },
+                store_element("a", { href: "/wishlist" }, "Wishlist \u2197"),
+                store_element("a", { href: "/cart" }, "Shopping bag \u2197"),
+                store_element("a", { href: "/#personal" }, "For you \u2197"))) : page === "Addresses" ? store_element(react.Fragment, null,
+            addresses.map((a, i) => store_element("article", { key: i },
+                a,
+                store_element("button", { onClick: () => saveAddresses(addresses.filter((_, n) => n !== i)) }, "Remove"))),
+            store_element("form", { onSubmit: async (e) => { e.preventDefault(); const f = e.currentTarget; const a = String(new FormData(f).get("address")).trim(); if (a && !addresses.includes(a))
+                    await saveAddresses([...addresses, a]); f.reset(); } },
+                store_element("label", null,
+                    "Delivery address",
+                    store_element("input", { name: "address", required: true, maxLength: 300, placeholder: "Street, city, postal code, country" })),
+                store_element("button", null, "Save address"))) : page === "Orders" ? store_element(History, { orders: orders }) : admin ? store_element(Management, null) : null,
+        store_element("p", { role: "status" }, notice || info));
+}
+function Management() {
+    const [page, select] = (0,react.useState)("Overview"), [query, search] = (0,react.useState)(""), [message, notify] = (0,react.useState)("");
+    const [customers, setCustomers] = (0,react.useState)([]), [orders, setOrders] = (0,react.useState)([]), [products, setProducts] = (0,react.useState)([]), [brands, setBrands] = (0,react.useState)([]);
+    const { inventory } = member();
+    (0,react.useEffect)(() => {
+        const api = db();
+        Promise.all([api.from("shoppers").select("*"), api.from("demo_orders").select("*").order("placed", { ascending: false }), api.from("products").select("*").order("id"), api.from("brands").select("*").order("name")]).then(([c, o, p, b]) => {
+            if (c.error || o.error || p.error || b.error)
+                return notify("Could not load store records");
+            setCustomers(c.data);
+            setOrders(o.data);
+            setProducts(p.data);
+            setBrands(b.data);
+        });
+    }, []);
+    const matches = (v) => v.toLowerCase().includes(query.toLowerCase());
+    const active = orders.filter(x => x.status !== "Cancelled");
+    const counts = ["Placed", "Preparing", "Dispatched", "Delivered", "Cancelled"].map(status => ({ status, n: orders.filter(o => o.status === status).length }));
+    function saved(error) { if (error)
+        notify(error.message);
+    else
+        location.reload(); }
+    return store_element("section", null,
+        store_element("h3", null, "Store management"),
+        store_element("div", { className: "tabs" }, ["Overview", "Products", "Brands", "Customers", "Demo orders"].map(x => store_element("button", { key: x, "aria-pressed": page === x, onClick: () => { select(x); search(""); } }, x))),
+        store_element("p", { role: "status" }, message),
+        page !== "Overview" && store_element("input", { type: "search", "aria-label": "Search records", placeholder: "Search " + page.toLowerCase(), value: query, onChange: e => search(e.target.value) }),
+        page === "Overview" ? store_element(react.Fragment, null,
+            store_element("h3", null,
+                "USD ",
+                active.reduce((n, o) => n + Number(o.usd), 0).toFixed(2)),
+            store_element("p", null, "Demo order value \u00B7 Excludes cancellations"),
+            store_element("p", null,
+                customers.length,
+                " customers \u00B7 ",
+                products.length,
+                " products \u00B7 ",
+                inventory.filter(i => i.stock === 0).length,
+                " sold out"),
+            counts.map(({ status, n }) => store_element("article", { key: status },
+                status,
+                " \u00B7 ",
+                n,
+                store_element("meter", { min: 0, max: orders.length || 1, value: n }))),
+            store_element("p", null, "No payments collected. Revenue reporting starts with live checkout.")) : page === "Products" ? products.map(p => {
+            const i = inventory.find(x => x.id === p.id);
+            if (!i || !matches([p.id, p.name, p.brand, i.collection].join(" ")))
+                return null;
+            return store_element("details", { key: p.id },
+                store_element("summary", null,
+                    p.name,
+                    " \u00B7 ",
+                    i.stock ?? "Unset",
+                    " in stock"),
+                store_element("form", { onSubmit: async (e) => {
+                        e.preventDefault();
+                        const f = new FormData(e.currentTarget);
+                        const { error } = await db().from("products").update({ name: f.get("name"), price: Number(f.get("price")), brand: f.get("brand") }).eq("id", p.id).select().single();
+                        if (error)
+                            return notify(error.message);
+                        saved((await db().from("inventory").update({ stock: f.get("stock") === "" ? null : Number(f.get("stock")), collection: String(f.get("collection")).trim() }).eq("id", p.id).select().single()).error);
+                    } },
+                    store_element("label", null,
+                        "Name",
+                        store_element("input", { name: "name", required: true, defaultValue: p.name })),
+                    store_element("label", null,
+                        "Price in USD",
+                        store_element("input", { name: "price", type: "number", min: "0", step: ".01", required: true, defaultValue: p.price })),
+                    store_element("label", null,
+                        "Brand",
+                        store_element("select", { name: "brand", defaultValue: p.brand }, brands.filter(b => b.published || b.name === p.brand).map(b => store_element("option", { key: b.name }, b.name)))),
+                    store_element("label", null,
+                        "Collection",
+                        store_element("input", { name: "collection", defaultValue: i.collection, maxLength: 60 })),
+                    store_element("label", null,
+                        "Units available",
+                        store_element("input", { type: "number", min: "0", name: "stock", defaultValue: i.stock ?? "" })),
+                    store_element("button", null, "Save product")));
+        }) : page === "Brands" ? store_element(react.Fragment, null,
+            store_element("form", { onSubmit: async (e) => { e.preventDefault(); const name = String(new FormData(e.currentTarget).get("brand")).trim(); if (name)
+                    saved((await db().from("brands").insert({ name, published: true })).error); } },
+                store_element("input", { "aria-label": "New brand", name: "brand", required: true, maxLength: 60 }),
+                store_element("button", null, "Add brand")),
+            brands.filter(b => matches(b.name)).map(b => store_element("article", { key: b.name },
+                b.name,
+                store_element("button", { disabled: b.published && products.some(p => p.brand === b.name), onClick: async () => saved((await db().from("brands").update({ published: !b.published }).eq("name", b.name).select().single()).error) }, b.published ? "Unlist" : "Publish")))) : page === "Customers" ? customers.filter(c => matches(c.name + " " + c.id)).map(c => store_element("details", { key: c.id },
+            store_element("summary", null,
+                c.name || "Customer",
+                " \u00B7 ",
+                c.id.slice(0, 8)),
+            "Joined ",
+            new Date(c.joined).toLocaleDateString(),
+            store_element(History, { orders: orders.filter(o => o.customer === c.id) }))) : store_element(History, { manage: true, orders: orders.filter(o => matches(o.id + " " + o.status + " " + o.customer)) }));
 }
 
 ;// ./tools/pages-src/brands.json
